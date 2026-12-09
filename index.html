@@ -887,7 +887,7 @@ function parseOpl(t){
 }
 
 // Antwoorden (per bezoeker bewaard in deze browser)
-const LEEG=()=>({vak:[],inkoopkant:[],opl:{tekst:"",niveau:null,hand:false,richting:[]},skills:[],jaren:null,uren:null,steden:[],vorm:null,sector:[],grootte:null,branche:[],brkeuze:null,sal:null,omgeving:null,taken:[],sterk:[],talen:[],leiding:null,contract:[],diensten:null,engels:null,reizen:null,fysiek:null,impact:null,type:null,fav:[],deal:[],niv:null,skillsUnknown:false,studie:"",functie:"",medrol:[],medspec:[],medplek:[],advopl:null,advwil:null,notopl:null,rechtgebied:[],vervoer:null,salj:null,padreg:null,padrol:[],padveld:[],beeldKlaar:false,gevraagd:null});
+const LEEG=()=>({vak:[],inkoopkant:[],opl:{tekst:"",niveau:null,hand:false,richting:[]},skills:[],jaren:null,uren:null,steden:[],vorm:null,sector:[],grootte:null,branche:[],brkeuze:null,sal:null,omgeving:null,taken:[],sterk:[],talen:[],leiding:null,contract:[],diensten:null,engels:null,reizen:null,fysiek:null,impact:null,type:null,fav:[],deal:[],niv:null,skillsUnknown:false,studie:"",functie:"",medrol:[],medspec:[],medplek:[],advopl:null,advwil:null,notopl:null,rechtgebied:[],vervoer:null,salj:null,padreg:null,padrol:[],padveld:[],werkgever:"",wbranche:null,wbrHand:false,koers:null,koersbr:null,beeldKlaar:false,gevraagd:null});
 let A=LEEG(), stap=0, klaar=false;
 try{const s=JSON.parse(localStorage.getItem("valcature-v1")||"null");if(s&&s.A){A=Object.assign(LEEG(),s.A);klaar=!!s.klaar;}}catch(e){}
 const save=()=>{try{localStorage.setItem("valcature-v1",JSON.stringify({A,klaar}))}catch(e){}};
@@ -1200,6 +1200,18 @@ function padScore(j,a,add,r){const up=userPad(a);let cap=100;
   return cap;}
 const padSamenvatting=()=>{const p=padVan(A.studie||"");if(!p)return"";const P=PADEN[p];
   return [A.padreg&&P.reg?padLabel(p,"reg",A.padreg):null,...(A.padrol||[]).map(x=>padLabel(p,"rol",x)),...(A.padveld||[]).filter(x=>x!=="any").map(x=>padLabel(p,"veld",x))].filter(Boolean).join(", ");};
+/* Koers: ervaren mensen (4+ jaar) kiezen of ze in hun vak blijven of iets heel anders willen */
+const BR_RE=[[/ziekenhuis|\bumc\b|zorg|ggz|\bggd\b|huisarts|apothe|verpleeg|kliniek|revalidatie|thuiszorg|jeugdhulp|olvg|arkin|cordaan|amstelring|buurtzorg/,"zorg"],[/gemeente|provincie|ministerie|rijks|belastingdienst|politie|defensie|\buwv\b|waterschap|overheid|rechtspraak|brandweer|\bduo\b|\bsvb\b|\bcbs\b|\brivm\b/,"publiek"],[/\bbank|abn|\bing\b|rabo|verzeker|achmea|pensioen|adyen|mollie|bunq|\basr\b|nationale.nederlanden|aegon|\bdnb\b|\bafm\b|flow traders|optiver/,"finance"],[/school|universiteit|hogeschool|\broc\b|kinderopvang|college|academie|\buva\b|\bvu\b|\bhva\b/,"onderwijs"],[/bouw|aannemer|\bbam\b|heijmans|dura vermeer|installat|vastgoed|woningcorporatie|ymere|eigen haard/,"bouw"],[/\bns\b|klm|schiphol|transport|logistiek|postnl|\bdhl\b|vervoer|\bgvb\b|\bret\b|arriva|connexxion|expeditie|havenbedrijf/,"transport"],[/supermarkt|albert heijn|jumbo|lidl|aldi|restaurant|hotel|horeca|caf[eé]|catering|bakkerij|heineken|unilever|friesland|picnic|food/,"food"],[/winkel|hema|\bbol\b|coolblue|action|retail|zalando|blokker|kruidvat|ikea|mediamarkt|gamma|praxis|wehkamp/,"retail"],[/energie|vattenfall|eneco|essent|tennet|shell|alliander|liander|vandebron|greenchoice|stedin|enexis/,"energie"],[/\bnpo\b|\brtl\b|\bdpg\b|omroep|krant|uitgever|reclame|mediabureau|\bwpp\b|\bdept\b|talpa|\bnos\b|bnnvara|avrotros/,"media"],[/museum|theater|orkest|cultuur|bibliotheek|stadsschouwburg|concertgebouw|filmhuis/,"cultuur"],[/mode|fashion|g-star|scotch|\bpvh\b|tommy|zara|h&m|daily paper|filling pieces|suitsupply|we fashion/,"mode"],[/architect|interieur|ontwerpbureau|moooi|gispen/,"ontwerp"],[/kpmg|\bpwc\b|deloitte|\bey\b|accenture|capgemini|berenschot|consult|advocat|notaris|accountant|\bbdo\b|mazars|twynstra|mckinsey|\bbcg\b/,"advies"],[/software|tech|\bit\b|saas|booking|uber|google|microsoft|\bibm\b|chipsoft|exact|\basml\b|philips|tomtom|elastic|miro/,"tech"]];
+function raadBranche(t){const w=(t||"").toLowerCase().trim();if(w.length<2)return null;
+  const tel={};VAC.forEach(v=>{const o=String(v.org||"").toLowerCase().replace(/\s*\(.*?\)\s*/g," ").trim();if(v.branche&&o&&(o===w||(w.length>=4&&(o.startsWith(w)||w.startsWith(o)))))tel[v.branche]=(tel[v.branche]||0)+1;});
+  const best=Object.keys(tel).sort((x,y)=>tel[y]-tel[x])[0];if(best)return best;
+  const hit=BR_RE.find(([re])=>re.test(w));return hit?hit[1]:null;}
+const huidigVak=a=>new Set(FUNCVAK.filter(([re])=>re.test((a.functie||"").toLowerCase())).map(x=>x[1]));
+const brNaam=b=>{const o=BRANCHE_B_OPTS.find(x=>x.v===b);return o?o.l.toLowerCase():(BRANCHE[b]||b||"").toLowerCase();};
+const STEP_KOERS={kicker:"Koers",titel:"Blijf je in je vak, of wil je iets heel anders?",get hint(){const f=(A.functie||"").trim();return f?`Je bent nu ${esc(f)}${(A.werkgever||"").trim()?" bij "+esc(A.werkgever.trim()):""}.`:"Op basis van je huidige werk.";},groups:[{key:"koers",img:true,opts:[o("blijven","In hetzelfde vak","briefcase"),o("anders","Iets heel anders","rocket"),o("any","Sta voor allebei open","infinity")]}],ok:()=>!!A.koers};
+const STEP_KOERSBR={kicker:"Zelfde branche",titel:"Wil je wel in dezelfde branche blijven?",get hint(){return A.wbranche?`Je werkt nu in: ${esc(BRANCHE_B_OPTS.find(x=>x.v===A.wbranche)?.l||BRANCHE[A.wbranche]||A.wbranche)}. Ander werk, maar misschien wel in dezelfde wereld.`:"Ander werk, maar misschien wel in dezelfde wereld.";},groups:[{key:"koersbr",img:true,opts:[o("ja","Ja, zelfde branche","check"),o("nee","Nee, ook een andere branche","map"),o("any","Maakt niet uit","infinity")]}],ok:()=>!!A.koersbr};
+const brancheVast=()=>+A.jaren>=4&&A.koers==="anders"&&A.koersbr==="ja"&&!!A.wbranche;
+function herStappen(){if(MODE!=="beeld")return;const h=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(h));const pg=document.querySelector(".prog");if(pg)pg.innerHTML=STEPS.map((_,i)=>`<span class="${i<stap?"done":i===stap?"now":""}"></span>`).join("");const qn=document.querySelector(".qnum");if(qn)qn.textContent=`${stap+1} / ${STEPS.length}`;renderAsked();}
 const stepsBRaw=()=>{const med=isMed()&&A.jaren!=="student";const lawAny=!med&&isLawTekst(A.studie);const pad=!isMed()&&!lawAny?padVan(A.studie):null;const padSkip=pad?new Set(PADEN[pad].skip()):null;const law=lawAny&&A.jaren!=="student"&&isLawMaster();const out=[];const notP=law&&isNotPad();
   const adv0=law&&!notP?A.advopl:null,adv=(adv0==="wil"||adv0==="anders")?"nee":adv0,brancheVoor=law&&adv==="nee";let branche=null;
   for(const s of stepsB0()){
@@ -1217,6 +1229,7 @@ const stepsBRaw=()=>{const med=isMed()&&A.jaren!=="student";const lawAny=!med&&i
     if(med&&s.kicker==="Werkgever"){out.push(STEP_MEDPLEK);continue;}
     if(med&&s.kicker==="Branche"){out.push(STEP_MEDSPEC);continue;}
     out.push(s);
+    if(s.custom==="functie"&&+A.jaren>=4){out.push(STEP_KOERS);if(A.koers==="anders"&&A.wbranche)out.push(STEP_KOERSBR);}
     if(s.kicker==="Vakgebied"&&(A.vak||[]).includes("inkoop"))out.push(STEP_INKOOP);
     if(med&&s.custom==="studie")out.push(STEP_MEDROL);
     if(lawAny&&s.custom==="studie")out.push(STEP_RECHT);
@@ -1228,6 +1241,7 @@ const stepsBRaw=()=>{const med=isMed()&&A.jaren!=="student";const lawAny=!med&&i
 const stepsB0=()=>STEPS_B_ALL.filter(s=>!(A.jaren==="student"&&STUDENT_SKIP.has(s.kicker))&&!(s.custom==="functie"&&!(+A.jaren>=3))&&!(s.kicker==="Salaris"&&!(+A.jaren>5))&&!(s.kicker==="Sfeer"&&A.sector.length&&!A.sector.includes("any")&&!A.sector.includes("commercieel")));
 // Eerst vragen of de branche uitmaakt; alleen bij "ja" volgt de branchevraag
 const stepsB=()=>{const raw=stepsBRaw(),K=STEPS_B_ALL.find(x=>x.kicker==="Branchekeuze"),out=raw.filter(x=>x!==K);
+  if(brancheVast()&&raw.includes(STEP_KOERSBR))return out.filter(x=>x.kicker!=="Branche"); // zelfde branche als nu: branchevraag niet nodig
   const bi=out.findIndex(x=>x.kicker==="Branche");if(bi<0)return out;
   if(A.brkeuze==="nee")out.splice(bi,1,K);else out.splice(bi,0,K);return out;};
 /* Branchevraag sluit aan op het gekozen vakgebied (vraag 1): "Alles is goed" eerst, daarna de best passende branches */
@@ -1244,7 +1258,7 @@ const STEPS_B_ALL=[
  {kicker:"Opleiding",titel:"Wat is je hoogste diploma?",groups:[{key:"niv",img:true,opts:[o("MO","Middelbare school","book"),o("MBO","MBO","cap1"),o("AD","Associate degree","cap1"),o("HBO-B","Hbo-bachelor","cap2"),o("HBO-M","Hbo-master","cap2"),o("WO-B","Wo-bachelor","cap3"),o("WO-M","Wo-master","cap3")]}],ok:()=>!!A.niv},
  {kicker:"Studie",titel:"Wat heb je gestudeerd?",hint:"Typ het in je eigen woorden. Mag ook leeg.",custom:"studie",ok:()=>true},
  {kicker:"Werkervaring",titel:"Hoeveel werkervaring heb je?",hint:"Betaald werk in je vak. Bijbanen tellen half.",groups:[{key:"jaren",img:true,opts:[o("student","Ik studeer nog","book"),o("0","Starter","seedling"),o("2","1 – 2 jaar","bag"),o("4","3 – 5 jaar","briefcase"),o("7","6 – 9 jaar","chart"),o("10","10 jaar of meer","crown")]}],ok:()=>A.jaren!==null},
- {kicker:"Functie",titel:"Wat is je huidige of laatste functie?",hint:"Typ je functietitel. Dit weegt zwaar mee in je matches.",custom:"functie",ok:()=>true},
+ {kicker:"Functie",titel:"Wat is je huidige of laatste functie?",hint:"Typ je functietitel en waar je werkt. Dit weegt zwaar mee in je matches.",custom:"functie",ok:()=>true},
  {kicker:"Salaris",titel:"Wat wil je minimaal verdienen per jaar?",hint:"Bruto per jaar bij een fulltime baan, inclusief vakantiegeld.",groups:[{key:"salj",big:true,opts:[{v:"40000",l:"€ 40.000"},{v:"50000",l:"€ 50.000"},{v:"60000",l:"€ 60.000"},{v:"75000",l:"€ 75.000"},{v:"90000",l:"€ 90.000"},{v:"110000",l:"€ 110.000 of meer"},{v:"0",l:"Geen voorkeur"}]}],ok:()=>A.salj!=null},
  {kicker:"Soort werk",titel:"Hoe ziet je ideale werkdag eruit?",groups:[{key:"fysiek",img:true,opts:[o("fysiek","Actief bezig","sneaker"),o("mix","Een mix","mix"),o("bureau","Achter een bureau","desk")]}],ok:()=>!!A.fysiek},
  {kicker:"Werkplek",titel:"Waar werk je het liefst?",groups:[{key:"vorm",img:true,opts:[o("locatie","Op locatie","office"),o("hybride","Thuis én kantoor","hybride"),o("remote","Vooral thuis","house"),o("any","Maakt niet uit","infinity")]}],ok:()=>!!A.vorm},
@@ -1607,6 +1621,7 @@ function functieMatch(j,a,leidt,top){
   const esc2=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   const hit=toks.find(w=>w.length<6?new RegExp("(^|[^a-z])"+esc2(w)+"([^a-z]|$)").test(T):(T.includes(w)||T.includes(w.slice(0,6))));
   const zelfVak=fv.has(j.vak),anderVak=fv.size&&!zelfVak;
+  if(a.koers==="anders"){if(hit||zelfVak)return{cap:60,txt:`Lijkt op je huidige werk (${a.functie.trim()}), en je zoekt juist iets anders`};if(anderVak)return{p:8,nieuw:true,txt:"Ander werkveld dan nu, zoals je zoekt"};return null;}
   if(lvl>=3&&!top)return{cap:anderVak?35:50,txt:`Lager dan je huidige niveau (${a.functie.trim()})`};
   if(lvl===2&&!leidt&&!top)return{cap:anderVak?45:60,txt:`Geen leidinggevende rol, terwijl je nu ${a.functie.trim()} bent`};
   if(hit)return{p:lvl>=3&&top?24:18,txt:`Lijkt op je huidige functie (${a.functie.trim()})`};
@@ -1734,6 +1749,7 @@ function score(j,a){
   else add(1,`Het is een ${GROOTTE[j.grootte].toLowerCase()}`,"part");
   if(a.branche.includes("any")||a.branche.includes(j.branche)) add(5,`Branche: ${BRANCHE[j.branche]||"onbekend"}`,"ok");
   else add(0,`Branche: ${BRANCHE[j.branche]||"onbekend"}`,"no");
+  if(a.koersbr==="ja"&&a.wbranche&&j.branche&&j.branche!==a.wbranche){cap=Math.min(cap,65);r.push({txt:`Andere branche; je wilt in ${brNaam(a.wbranche)} blijven`,st:"no",hard:1});}
   const min=+a.sal;
   if(!min) add(6,"Geen salariswens opgegeven","ok");
   else if(!j.sal) add(3,"Salaris staat niet als maandbedrag in de vacature","part");
@@ -1769,9 +1785,12 @@ function score(j,a){
   const leidt=j.leiding===true||(j.eisen||[]).some(e=>e.k==="Leidinggeven"&&e.h)||(/\b(head|hoofd|director|directeur|chief|cto|cio|cfo|coo|vp|teamleider|team ?lead|lead|leidinggevende|manager)\b/i.test(T)&&!geenLeid);
   const top=/\b(head|hoofd|director|directeur|chief|cto|cio|cfo|coo|vp|principal|partner)\b/i.test(T)||(j.ervaring||0)>=5||(j.sal&&j.sal[1]>=6000)||(leidt&&/\bsenior\b/i.test(T));
   const senior=top||leidt||/\bsenior\b/i.test(T)||(j.ervaring||0)>=3;
+  const overstap=a.koers==="anders"&&!huidigVak(a).has(j.vak); // wil iets heel anders: geen straf voor een lagere instap in een nieuw vak
   if(!student&&jr>=7){
     const instap=/\b(junior|starter|trainee|graduate|werkstudent|stagiair|leerling)\b/i.test(T)||kc==="traineeship"||(j.eisen||[]).some(e=>/\b0\s*[-–]\s*[12]\s*jaar|net afgestudeerd|pas afgestudeerd|starter|recent afgestudeerd/i.test(e.t));
-    if(instap){cap=Math.min(cap,jr>=10?8:20);r.push({txt:"Instapfunctie voor starters; jij hebt "+(jr>=10?"10+":"veel")+" jaar ervaring",st:"no",hard:1});}
+    if(instap&&overstap){cap=Math.min(cap,70);r.push({txt:"Instapfunctie in een nieuw vak: kan een goede start zijn voor een overstap",st:"part"});}
+    else if(instap){cap=Math.min(cap,jr>=10?8:20);r.push({txt:"Instapfunctie voor starters; jij hebt "+(jr>=10?"10+":"veel")+" jaar ervaring",st:"no",hard:1});}
+    else if(overstap){if(top)add(jr>=10?12:6,"Hoge positie die past bij je ervaring","ok");}
     else if(/\b(medior|assistent|medewerker)\b/i.test(T)&&(j.ervaring||0)<3){cap=Math.min(cap,jr>=10?30:40);r.push({txt:"Instap- of uitvoerende functie; jij hebt veel werkervaring",st:"no",hard:1});}
     else if(!senior){cap=Math.min(cap,a.leiding==="ja"?45:60);r.push({txt:"Geen senior- of leidinggevende rol; past minder bij jouw ervaring",st:"no",hard:1});}
     else if(top){add(jr>=10?12:6,"Hoge positie die past bij je ervaring","ok");}
@@ -1786,7 +1805,7 @@ function score(j,a){
   const specEis=!padOk&&(j.eisen||[]).find(e=>e.h&&/\b(msc|master|bachelor|opleiding|studie|universitaire)\b/i.test(e.t)&&parseOpl(e.t).richting.length&&!/elke richting/i.test(e.t));
   if(specEis&&!(a.opl&&a.opl.richting&&a.opl.richting.length)){cap=Math.min(cap,50);r.push({txt:`Vraagt een specifieke studie (${specEis.t.toLowerCase()}); vul je studie in om dit te checken`,st:"no",hard:1});}
   if((j.eisen||[]).some(e=>e.h&&/\bphd\b|gepromoveerd|promotie/i.test(e.t))&&!/\bphd\b|promo|doctor/i.test((a.opl&&a.opl.tekst)||"")){cap=Math.min(cap,30);r.push({txt:"Vraagt een afgeronde promotie (PhD)",st:"no",hard:1});}
-  const ervTelt=fm&&fm.p&&+a.jaren>=3; // ervaring in hetzelfde werk weegt zwaarder dan je studie
+  const ervTelt=fm&&fm.p&&!fm.nieuw&&+a.jaren>=3; // ervaring in hetzelfde werk weegt zwaarder dan je studie
   if(sA&&!sA.ok&&!sMis&&!ervTelt&&!padOk){cap=Math.min(cap,55);r.push({txt:`Sluit niet direct aan op je studie (${sA.naam})`,st:"no",hard:1});}
   if(specMis&&!padOk){cap=Math.min(cap,50);r.push({txt:`Hier zoeken ze iemand uit ${SPECNAAM[j.spec]}, dat is een andere richting dan jouw studie`,st:"no",hard:1});}
   if(!sMis&&!padOk){const oplMis=(j.eisen||[]).find(e=>e.h&&!e.k&&/\b(mbo|hbo|wo|universit\w*|master|opleiding|diploma)\b/i.test(e.t)&&eisAuto(e,a)===false);
@@ -1801,8 +1820,8 @@ function score(j,a){
   if(j.vak==="inkoop"&&(a.inkoopkant||[]).length&&!a.inkoopkant.includes("any")){const k=inkKant(j),NM={food:"food & beverage",nonfood:"non-food",fashion:"fashion"};
     if(k&&a.inkoopkant.includes(k))r.push({txt:`Inkoop in ${NM[k]}, de kant die je koos`,st:"ok"});
     else if(k){cap=Math.min(cap,55);r.push({txt:`Inkoop in ${NM[k]}, niet de kant die je koos`,st:"no",hard:1});}}
-  const kern=!!((fm&&fm.p)||studieHit||(padOk&&userPad(a))||medHit);
-  const vakOk=vakHit||!!((fm&&fm.p)||medHit); // alleen je huidige functie of artsenwerk mag buiten je vakgebieden bovenaan
+  const kern=!!((fm&&fm.p&&!fm.nieuw)||(fm&&fm.nieuw&&vakHit)||studieHit||(padOk&&userPad(a))||medHit);
+  const vakOk=vakHit||!!((fm&&fm.p&&!fm.nieuw)||medHit); // alleen je huidige functie of artsenwerk mag buiten je vakgebieden bovenaan
   if(!vakOk){cap=Math.min(cap,45);r.push({txt:`Ander vakgebied (${VAKKEN[j.vak]||j.vak}) dan je koos`,st:"no",hard:1});}
   // Stad telt zwaar, maar een functie die precies past mag toch hoog blijven
   const sterk=vakHit&&kern;
@@ -1843,6 +1862,7 @@ function oplHTML(){
 function beeldA(metCheck){const ps=parseOpl(A.studie||"");
   const a=Object.assign({},A,{opl:{tekst:A.studie||"",niveau:(NIVMAP[A.niv]||[])[0]||ps.niveau,graad:(NIVMAP[A.niv]||[])[1]||ps.graad,hand:true,richting:ps.richting},grootte:A.grootte||"any",sector:A.sector.length?A.sector:["any"],branche:A.branche.length?A.branche:["any"],contract:A.contract.length?A.contract:["any"],sal:(+A.jaren>5&&A.salj&&+A.salj)?String(Math.round(+A.salj/12.96)):(A.sal===null?"0":A.sal)});
   a.salJaar=+A.jaren>5&&A.salj&&+A.salj?+A.salj:0;
+  {const raw=stepsBRaw(),kv=raw.includes(STEP_KOERS);a.koers=kv?A.koers:null;a.koersbr=kv&&a.koers==="anders"&&raw.includes(STEP_KOERSBR)?A.koersbr:null;a.wbranche=A.wbranche;if(a.koersbr==="ja"&&A.wbranche)a.branche=[A.wbranche];}
   if(metCheck){a.skillsUnknown=!(A.gevraagd&&A.gevraagd.length);}else{a.skillsUnknown=true;a.gevraagd=null;a.skills=[];}
   return a;}
 function checkHTML(){
@@ -1880,7 +1900,7 @@ function renderQuiz0(anim=true){
     return;
   }
   const s=STEPS[stap];
-  const body=s.custom==="check"?checkHTML():s.custom==="functie"?`<div class="group"><label class="glabel" for="functie-tekst">Je functie</label><input id="functie-tekst" class="text" autocomplete="off" placeholder="bijv. CTO, teamleider klantenservice, accountmanager" value="${esc(A.functie||"")}"></div>`:s.custom==="studie"?`<div class="group"><label class="glabel" for="studie-tekst">Je studie</label><input id="studie-tekst" class="text" autocomplete="off" placeholder="bijv. Social Work, Logistiek of Rechten" value="${esc(A.studie||"")}"></div>`:s.custom==="opl"?oplHTML():s.custom==="skills"?skillsHTML():s.custom==="fav"?groupHTML({key:"fav",multi:true,big:false,opts:[...new Set(VAC.map(v=>v.org))].sort((x,y)=>x.localeCompare(y,"nl")).map(o=>({v:o,l:o}))}):s.groups.map(groupHTML).join("")+(s.extra?s.extra():"");
+  const body=s.custom==="check"?checkHTML():s.custom==="functie"?`<div class="group"><label class="glabel" for="functie-tekst">Je functie</label><input id="functie-tekst" class="text" autocomplete="off" placeholder="bijv. CTO, teamleider klantenservice, accountmanager" value="${esc(A.functie||"")}"></div><div class="group"><label class="glabel" for="werkgever-tekst">Bij welke werkgever?</label><input id="werkgever-tekst" class="text" autocomplete="off" placeholder="bijv. OLVG, ING, gemeente Amsterdam" value="${esc(A.werkgever||"")}"><div class="lees" id="wbr-lees"></div></div><div class="group"><span class="glabel">Branche van je werkgever</span><div class="opts" id="wbr">${BRANCHE_B_OPTS.filter(x=>x.v!=="any").map(x=>`<button type="button" class="opt" data-key="wbranche" data-v="${x.v}" aria-pressed="${A.wbranche===x.v}">${esc(x.l)}</button>`).join("")}</div></div>`:s.custom==="studie"?`<div class="group"><label class="glabel" for="studie-tekst">Je studie</label><input id="studie-tekst" class="text" autocomplete="off" placeholder="bijv. Social Work, Logistiek of Rechten" value="${esc(A.studie||"")}"></div>`:s.custom==="opl"?oplHTML():s.custom==="skills"?skillsHTML():s.custom==="fav"?groupHTML({key:"fav",multi:true,big:false,opts:[...new Set(VAC.map(v=>v.org))].sort((x,y)=>x.localeCompare(y,"nl")).map(o=>({v:o,l:o}))}):s.groups.map(groupHTML).join("")+(s.extra?s.extra():"");
   qcard.innerHTML=`<div class="prog" aria-hidden="true">${STEPS.map((_,i)=>`<span class="${i<stap?"done":i===stap?"now":""}"></span>`).join("")}</div>
     <div class="qtop"><span class="eyebrow">${s.kicker}</span><span class="qnum">${stap+1} / ${STEPS.length}</span></div>
     <h3 class="qtitle">${s.titel}</h3>${s.hint?`<p class="qhint">${s.hint}</p>`:""}
@@ -1889,12 +1909,18 @@ function renderQuiz0(anim=true){
     <button type="button" class="btn or" id="q-verder" ${s.ok()?"":"disabled"}>${verderTekst(s)}</button></div>`;
   if(s.bind)s.bind();
   if(s.custom==="functie"){const inp=$("#functie-tekst"),upd=()=>{$("#q-verder").textContent=verderTekst(STEPS[stap]);};
-    inp.addEventListener("input",()=>{A.functie=inp.value;save();upd();});inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();verder();}});upd();}
+    inp.addEventListener("input",()=>{A.functie=inp.value;save();upd();});inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();verder();}});upd();
+    const wg=$("#werkgever-tekst");wg.addEventListener("input",()=>{A.werkgever=wg.value;if(!A.wbrHand)A.wbranche=raadBranche(wg.value);updWbr();save();herStappen();});wg.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();verder();}});updWbr();}
   if(s.custom==="studie"){const inp=$("#studie-tekst"),upd=()=>{$("#q-verder").textContent=verderTekst(STEPS[stap]);};
     inp.addEventListener("input",()=>{A.studie=inp.value;save();if(MODE==="beeld"){const h=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(h));const pg=document.querySelector(".prog");if(pg)pg.innerHTML=STEPS.map((_,i)=>`<span class="${i<stap?"done":i===stap?"now":""}"></span>`).join("");const qn=document.querySelector(".qnum");if(qn)qn.textContent=`${stap+1} / ${STEPS.length}`;}upd();});upd();}
   if(s.custom==="opl"){const inp=$("#opl-tekst");inp.addEventListener("input",()=>{A.opl.tekst=inp.value;const p=parseOpl(inp.value);A.opl.richting=p.richting;if(p.niveau&&!A.opl.hand)A.opl.niveau=p.niveau;if(!inp.value.trim()&&!A.opl.hand)A.opl.niveau=null;updOpl();save();});updOpl();}
   if(s.custom==="skills"){const inp=$("#sk-eigen");const addIt=()=>{const v=inp.value.trim();if(v&&!A.skills.some(x=>x.toLowerCase()===v.toLowerCase())){A.skills.push(v);save();renderQuiz(false);$("#sk-eigen").focus();}else inp.value="";};
     $("#sk-add").onclick=addIt;inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addIt();}});}
+}
+function updWbr(){
+  document.querySelectorAll('#wbr .opt').forEach(b=>b.setAttribute("aria-pressed",String(A.wbranche===b.dataset.v)));
+  const l=$("#wbr-lees");if(!l)return;
+  l.innerHTML=!(A.werkgever||"").trim()?"":A.wbranche?(A.wbrHand?`Branche: <span class="pill b">${esc(brNaam(A.wbranche))}</span>`:`We lezen: <span class="pill b">${esc(brNaam(A.wbranche))}</span> Klopt dit niet? Kies hieronder.`):"Kies hieronder de branche.";
 }
 function updOpl(){
   const l=$("#opl-lees");if(!l)return;
@@ -1920,6 +1946,7 @@ qcard.addEventListener("click",e=>{
 function pick(key,v,btn){
   if(key==="jaren"&&MODE==="beeld"){A.jaren=v;STEPS=stepsB();save();document.querySelectorAll('.opt[data-key="jaren"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));renderAsked();$("#q-verder").disabled=false;$("#q-verder").textContent=verderTekst(STEPS[stap]);return;}
   if(key==="oplniveau"){A.opl.niveau=v;A.opl.hand=true;updOpl();save();return;}
+  if(key==="wbranche"){A.wbranche=A.wbranche===v?null:v;A.wbrHand=!!A.wbranche;updWbr();save();herStappen();return;}
   if(key==="skills"){
     A.skills=A.skills.includes(v)?A.skills.filter(x=>x!==v):[...A.skills,v];save();
     if(btn.classList.contains("x")){renderQuiz(false);return;}
@@ -1932,7 +1959,7 @@ function pick(key,v,btn){
     A[key]=arr;}
   else A[key]=v;
   if(key==="brkeuze"&&v==="nee")A.branche=[];
-  if(MODE==="beeld"&&(key==="brkeuze"||key==="vak"||key==="niv"||key==="medrol"||key==="advopl"||key==="advwil"||key==="notopl"||key==="rechtgebied"||key==="padrol"||key==="padreg"||key==="vervoer"||key==="jaren")){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
+  if(MODE==="beeld"&&(key==="brkeuze"||key==="vak"||key==="niv"||key==="medrol"||key==="advopl"||key==="advwil"||key==="notopl"||key==="rechtgebied"||key==="padrol"||key==="padreg"||key==="vervoer"||key==="jaren"||key==="koers"||key==="koersbr")){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
   if(MODE==="beeld"&&key==="sector"){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
   save();renderQuiz(false);
   if(s.noAuto&&key==="uren"&&v!=="part"&&stap<STEPS.length-1)setTimeout(()=>{if(STEPS[stap]===s){stap++;renderQuiz();}},450);
