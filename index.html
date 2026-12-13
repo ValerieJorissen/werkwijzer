@@ -1654,7 +1654,11 @@ const advNiv=j=>{if(j.advniv)return j.advniv;const t=j.titel,e=(j.eisen||[]).map
 function rechtScore(j,a,add,r){
   if(!isLawTekst(a.opl&&a.opl.tekst||a.studie))return 100;let cap=100;const lj=isLawJob(j);
   const rg=(a.rechtgebied||[]).filter(x=>x!=="any");
-  if(rg.length&&lj){const jg=jobRecht(j);if(jg.length){const hit=jg.filter(x=>rg.includes(x));if(hit.length)add(14,`Rechtsgebied: ${hit.map(x=>RECHT[x]).join(", ")}`,"ok");else{cap=Math.min(cap,65);r.push({txt:`Rechtsgebied ${jg.map(x=>RECHT[x]).join(", ")}; dat koos je niet`,st:"no",hard:1});}}}
+  if(rg.length&&lj){const jg=jobRecht(j);if(jg.length){const hit=jg.filter(x=>rg.includes(x)),hoofd=jg[0],breed=jg.length>=4;
+    if(hit.includes(hoofd)&&!breed)add(14,`Rechtsgebied: ${hit.map(x=>RECHT[x]).join(", ")}`,"ok");
+    else if(hit.length&&breed){add(8,`Brede plek met o.a. ${hit.map(x=>RECHT[x]).join(", ")}`,"ok");cap=Math.min(cap,90);}
+    else if(hit.length){cap=Math.min(cap,60);r.push({txt:`Vooral ${RECHT[hoofd]||hoofd}; ${hit.map(x=>RECHT[x]).join(", ")} is hier bijzaak`,st:"no",hard:1});}
+    else{cap=Math.min(cap,55);r.push({txt:`Rechtsgebied ${jg.map(x=>RECHT[x]).join(", ")}; dat koos je niet`,st:"no",hard:1});}}}
   if(a.advopl==="anders"||(a.advopl==="nee"&&a.advwil==="anders")){
     if(advNiv(j)){cap=Math.min(cap,40);r.push({txt:"Advocatenfunctie, en jij wilt een andere richting op",st:"no",hard:1});}
     else if(lj)add(10,"Juridische functie buiten de advocatuur","ok");
