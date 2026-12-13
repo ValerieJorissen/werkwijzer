@@ -1218,6 +1218,7 @@ const stepsBRaw=()=>{const med=isMed()&&A.jaren!=="student";const lawAny=!med&&i
     if(law&&(adv==="bezig"||adv==="nee")&&(s.kicker==="Werkervaring"||s.custom==="functie"))continue; // advocaat-stagiaire of nog niet begonnen: ervaring niet nodig
     if(law&&(adv==="ja"||adv==="bezig")&&s.kicker==="Leidinggeven")continue;
     if(notP&&(A.notopl==="start"||A.notopl==="bezig")&&s.kicker==="Leidinggeven")continue;
+    if(lawAny&&isLawMaster()&&s.kicker==="Werktijden"){A.diensten=null;continue;}
     if(notP&&A.notopl==="start"&&(s.kicker==="Werkervaring"||s.custom==="functie"))continue;
     if(brancheVoor&&s.kicker==="Branche")continue;
     if(med&&MED_SKIP.has(s.kicker))continue;
@@ -1364,7 +1365,7 @@ function logQuiz(){
       uren:A.uren==="part"?(A.urenPw||24)+" uur":A.uren||"",
       vakgebieden:(A.vak||[]).join(", "),branches:(MODE==="swipe"?(I.branche||[]):(A.branche||[]).filter(x=>x!=="any")).join(", "),
       steden:(A.steden||[]).join(", ")+(A.vervoer?" ("+A.vervoer+")":""),werkplek:A.fysiek||"",vaardigheden:(A.skills||[]).join(", "),
-      swipes:(SW.log||[]).length||"",likes:MODE==="swipe"?likes:"",
+      beste:MODE==="swipe"?"":(top.length?top[0].p:0),swipes:(SW.log||[]).length||"",likes:MODE==="swipe"?likes:"",
       top5:top.map(x=>`${x.v.titel} (${x.v.org}) ${x.p}%`).join(" | "),
       scherm:innerWidth<700?"telefoon":"computer"};
     if((a.functie||"").trim())rij.ervaring+=" · "+a.functie.trim();
