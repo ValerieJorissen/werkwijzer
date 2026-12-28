@@ -516,6 +516,14 @@ footer .maker{margin:8px 0 0;font-size:14px;opacity:.75}
 }
 @media (max-width:700px){.gtitle{overflow-wrap:anywhere;hyphens:auto}.qtitle.gtitle{font-size:clamp(18px,6.4vw,26px)}.gniv{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gbtn{font-size:14px;padding:13px 6px;border-width:1.5px;box-shadow:0 3px 0 var(--ink);min-width:0}.qcard .opt{overflow-wrap:anywhere;hyphens:manual}.quizsec svg [stroke-width="5"]{stroke-width:2.5px}.quizsec svg [stroke-width="4"]{stroke-width:2px}.qtitle.gtitle.glang{font-size:clamp(15px,4.6vw,20px);hyphens:manual}.qcard .qnav{gap:8px}.qcard .qnav .btn{flex:1 1 0;min-width:0;white-space:normal;padding:12px 8px;font-size:13px;text-align:center;justify-content:center}}
 body.v-swipen #view-match>.hero,body.v-swipen #view-match>.marq,body.v-swipen #view-match>.how{display:none!important}
+.libox{max-width:760px;margin:24px auto 48px;background:var(--paper);border:2px solid var(--ink);border-radius:24px;padding:22px 22px 18px}
+.listap{margin:0 0 16px;padding-left:20px;line-height:1.55}.listap li{margin:2px 0}
+.lilbl{display:block;font-weight:700;margin-bottom:6px}
+#li-tekst{width:100%;box-sizing:border-box;min-height:220px;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.45;background:#fff;color:var(--ink);resize:vertical}
+.lirij{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}.lirij label.btn{cursor:pointer}
+.listat{min-height:1.4em;margin:12px 0 0;font-weight:600}.listat.fout{color:#b3261e}
+.lipriv{font-size:.88em;opacity:.75;margin:8px 0 0;line-height:1.45}
+@media (max-width:700px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tab .ico{width:40px}.tab{font-size:10.5px}.libox{padding:16px;border-radius:20px}.lirij .btn{flex:1 1 100%;justify-content:center;text-align:center}}
 </style>
 
 <header class="top">
@@ -523,6 +531,7 @@ body.v-swipen #view-match>.hero,body.v-swipen #view-match>.marq,body.v-swipen #v
     <a class="logo" href="#match" aria-label="Valcature, naar boven">VAL<span class="dot"></span>CATURE</a>
     <nav class="tabs" role="tablist" aria-label="Weergave">
       <button class="tab" role="tab" id="tab-match" data-view="match" aria-selected="true">Vind je match</button>
+      <button class="tab" role="tab" id="tab-linkedin" data-view="linkedin" aria-selected="false">LinkedIn</button>
       <button class="tab" role="tab" id="tab-vacatures" data-view="vacatures" aria-selected="false">Alle vacatures <span class="n" id="tab-n">0</span></button>
       <button class="tab" role="tab" id="tab-swipen" data-view="swipen" aria-selected="false">Swipen</button>
       <button class="tab" role="tab" id="tab-uitgelicht" data-view="uitgelicht" aria-selected="false">Uitgelicht</button>
@@ -695,6 +704,34 @@ body.v-swipen #view-match>.hero,body.v-swipen #view-match>.marq,body.v-swipen #v
     </div>
   </section>
   <div class="in"><div class="grid" id="uitgrid"></div></div>
+</main>
+
+<main id="view-linkedin" hidden>
+  <section class="vhead">
+    <div class="in">
+      <span class="eyebrow">Nieuw</span>
+      <h1 class="disp" style="margin-top:6px">Match met je LinkedIn</h1>
+      <p>Plak de tekst van je LinkedIn-profiel of upload screenshots. Valcature leest je functie, opleiding en ervaring, en laat direct zien welke vacatures bij je passen.</p>
+    </div>
+  </section>
+  <div class="in">
+    <div class="libox">
+      <ol class="listap">
+        <li>Open je eigen profiel op LinkedIn.</li>
+        <li>Kopieer de tekst van je profiel: selecteer alles en kies Kopiëren. Of maak screenshots van je ervaring en opleiding.</li>
+        <li>Plak de tekst hieronder of upload je screenshots.</li>
+      </ol>
+      <label class="lilbl" for="li-tekst">Je LinkedIn-profiel</label>
+      <textarea id="li-tekst" rows="10" placeholder="Plak hier je profiel, met je ervaring en opleiding…"></textarea>
+      <div class="lirij">
+        <button type="button" class="btn or" id="li-go">Toon mijn matches →</button>
+        <label class="btn ghost" for="li-foto">Screenshot uploaden</label>
+        <input type="file" id="li-foto" accept="image/*" multiple hidden>
+      </div>
+      <p class="listat" id="li-stat" role="status" aria-live="polite"></p>
+      <p class="lipriv">Je tekst en screenshots blijven op je eigen apparaat. Net als bij de quiz bewaren we alleen anoniem je opleiding, functie, vakgebied en jaren ervaring. Je naam bewaren we nooit.</p>
+    </div>
+  </div>
 </main>
 
 <main id="view-favorieten" hidden>
@@ -1371,7 +1408,7 @@ function logQuiz(){
     const a=huidigA(),I=SW.intro||{};
     let top=[];try{top=VAC.map(v=>({v,p:matchFor(v).pct})).sort((x,y)=>y.p-x.p).slice(0,5);}catch(e){meldFout(e,"logQuiz top5");}
     const likes=(SW.log||[]).filter(x=>x.dir==="r").length;
-    const rij={sessie:sid,modus:({beeld:"plaatjesquiz",vragen:"vragenquiz",swipe:"swipen"})[MODE]||MODE,
+    const rij={sessie:sid,modus:MODE!=="swipe"&&A.bron==="linkedin"?"linkedin":({beeld:"plaatjesquiz",vragen:"vragenquiz",swipe:"swipen"})[MODE]||MODE,
       studie:MODE==="swipe"?(I.studie||""):(a.opl&&a.opl.tekst)||A.studie||"",
       niveau:MODE==="swipe"?(I.niv||""):[a.opl&&a.opl.niveau,a.opl&&a.opl.graad].filter(Boolean).join(" "),
       ervaring:MODE==="swipe"?(I.jaren!=null?I.jaren+" jaar":""):(A.jaren==null?"":A.jaren==="student"?"student":A.jaren+" jaar"),
@@ -1729,9 +1766,12 @@ function score(j,a){
   if(kE.length&&!skU){
     let tot=0,got=0,hitN=0;
     kE.forEach(e=>{const w=e.h?2:1,has=mine.has(e.k.toLowerCase());tot+=w;if(has){got+=w;hitN++;}else if(e.h)miss.push(e.k);});
+    if(a.bron==="linkedin"){// LinkedIn noemt nooit alles wat je kunt: wat er niet staat, telt niet als gemist
+      add(7+Math.round(7*got/tot),hitN?`Uit je LinkedIn: je hebt ${hitN} van de ${kE.length} eisen die we kunnen checken`:"Check zelf de eisen: niet alles staat op je LinkedIn",hitN?"ok":"part");miss.length=0;}
+    else{
     add(Math.round(14*got/tot),`Je voldoet aan ${hitN} van de ${kE.length} eisen die we kunnen checken`,hitN===kE.length?"ok":hitN?"part":"no");
     kE.filter(e=>e.h&&!mine.has(e.k.toLowerCase())).forEach(e=>r.push({txt:`Harde eis die je mist: ${e.t}`,st:"no",hard:1}));
-    if(miss.length) cap=miss.length>=3?25:miss.length===2?40:55;
+    if(miss.length) cap=miss.length>=3?25:miss.length===2?40:55;}
   }
   if((a.talen||[]).length&&!mine.has("nederlands")&&(j.eisen||[]).some(e=>e.h&&/nederlands/i.test(e.t))){miss.push("Nederlands");cap=Math.min(cap,40);r.push({txt:"Harde eis die je mist: goed Nederlands",st:"no",hard:1});}
   else if(!a.skills.length) add(7,skU?"Vaardigheden niet gevraagd in de beeldquiz: check de eisen zelf":"Je hebt geen vaardigheden gekozen","part");
@@ -1998,6 +2038,7 @@ function pick(key,v,btn){
 }
 function verder(){
   if(stap<STEPS.length-1){stap++;renderQuiz();return;}
+  A.bron=null;
   if(MODE==="beeld"){const b=beeldA(true);A.opl=b.opl;A.grootte=b.grootte;A.sector=b.sector;A.branche=b.branche;A.contract=b.contract;A.sal=b.sal;A.skillsUnknown=b.skillsUnknown;A.beeldKlaar=true;}
   else{A.skillsUnknown=false;A.gevraagd=null;}
   klaar=true;save();renderQuiz();renderResults();renderVac();logQuiz();
@@ -2014,6 +2055,113 @@ $("#start").onclick=()=>{if(location.hash==="#swipen")location.hash="#match";els
 $("#start-swipe").onclick=()=>{location.hash="#swipen";setTimeout(()=>$("#quiz").scrollIntoView({behavior:"smooth"}),50);};
 document.querySelectorAll("[data-mode]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.mode===MODE));b.onclick=()=>{if(MODE!==b.dataset.mode)setMode(b.dataset.mode);};});
 
+/* ---------- LinkedIn inlezen: alles gebeurt in de browser, de tekst wordt niet verstuurd ---------- */
+const LI_KOP={ervaring:/^(ervaring|werkervaring|experience)$/i,opleiding:/^(opleiding|opleidingen|education)$/i,skills:/^(vaardigheden|top ?vaardigheden|skills|top ?skills)$/i,talen:/^(talen|languages)$/i,info:/^(info|over|over mij|about|samenvatting|summary)$/i,
+  overig:/^(licenties en certificaten|licenses (&|and) certifications|certificaten|certificeringen|vrijwilligerswerk|volunteering|volunteer experience|projecten|projects|aanbevelingen|recommendations|interesses|interests|activiteit|activity|onderscheidingen( en prijzen)?|honors (&|and) awards|publicaties|publications|cursussen|courses|contactgegevens|contact info|organisaties|organizations|uitgelicht|featured|analyses|analytics|resources|bronnen)$/i};
+const LI_M="(jan|feb|mrt|maa|mar|apr|mei|may|jun|jul|aug|sep|okt|oct|nov|dec)[a-z]*\\.?";
+const LI_DATUM=new RegExp("(?:"+LI_M+"\\s+)?((?:19|20)\\d\\d)\\s*[-–—~]+\\s*(?:(?:"+LI_M+"\\s+)?((?:19|20)\\d\\d)|(heden|present|nu|today|now))","i");
+const LI_MND={jan:0,feb:1,mrt:2,maa:2,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,aug:7,sep:8,okt:9,oct:9,nov:10,dec:11};
+const LI_SOORT=/(^|·|\s)(fulltime|full-time|parttime|part-time|freelance|zzp|stage|internship|bijbaan|self-employed|zelfstandig|tijdelijk|loondienst|seizoenswerk|seasonal|contract|apprenticeship|leerwerk|werkstudent)\b|·/i;
+const LI_FUNCWOORD=/(medewerker|manager|adviseur|advocaat|consultant|engineer|developer|ontwikkelaar|analist|analyst|specialist|co[oö]rdinator|assistent|assistant|officer|director|directeur|lead\b|teamleider|trainee|stagiair|intern\b|jurist|verpleegkundige|docent|leraar|teacher|designer|ontwerper|planner|controller|accountant|recruiter|owner|eigenaar|founder|oprichter|marketeer|associate|researcher|onderzoeker|\barts\b|scientist|architect|beheerder|inkoper|buyer|notaris|kandidaat|paralegal|secretar|projectleider|programmeur|monteur|technicus|werkstudent|student|counsel|partner|medior|junior|senior)/i;
+const LI_STAGE=/\b(stage|stagiair|stagiaire|intern|internship|werkstudent|working student|bijbaan|student[- ]assistent|studentassistent|vakantiewerk|zaterdaghulp|vrijwilliger|leerling)\b/i;
+const isLiStage=t=>LI_STAGE.test(t.replace(/(advocaat|notaris|notarieel|kandidaat-notaris|gerechtsauditeur|accountant)[- ]?stagiair\w*/gi,""));
+const LI_SYN={"Onderhandelen":/negotiat|onderhandel/i,"Projectmanagement":/project ?management|projectmanagement/i,"Stakeholdermanagement":/stakeholder ?management/i,"Data-analyse":/data[- ]?analy/i,
+  "Contracten":/contract (law|drafting|management|negotiation)|contractenrecht|contracten/i,"Juridisch advies":/legal advi|juridisch advies/i,"Procederen":/litigation|procederen|procesrecht/i,
+  "Leidinggeven":/leadership|people management|leidinggev|team management/i,"Recruitment":/recruit/i,"Boekhouden":/bookkeeping|boekhoud/i,"Wet- en regelgeving":/regulatory|wet- en regelgeving|compliance/i,
+  "Arbeidsrecht":/employment law|labou?r law|arbeidsrecht/i,"Coaching":/coaching/i,"Lesgeven":/teaching|lesgeven/i,"Beleidsadvies":/policy advi|beleidsadvi|policy analysis/i,"Klantcontact":/customer service|klantcontact|customer contact/i,
+  "Social media":/social media/i,"Marketing":/marketing/i,"Sales":/\bsales\b/i,"Data-analyse ":/data analysis/i,"Category management":/category management/i,"Leveranciersmanagement":/supplier management|leveranciersmanagement|vendor management/i};
+const LI_STAD={"The Hague":"Den Haag","'s-Gravenhage":"Den Haag",Hague:"Den Haag"};
+
+function leesLinkedIn(tekst){
+  const regels=String(tekst||"").replace(/\r/g,"").split("\n").map(s=>s.replace(/[\u00a0\s]+/g," ").trim()).filter(Boolean);
+  const sec={kop:[],ervaring:[],opleiding:[],skills:[],talen:[],info:[],overig:[]};let cur="kop";
+  for(const r of regels){const k=Object.keys(LI_KOP).find(k=>LI_KOP[k].test(r.replace(/[:•]+$/,"").trim()));if(k){cur=k;continue;}sec[cur].push(r);}
+  const nu=new Date(),nuM=nu.getFullYear()*12+nu.getMonth();
+  const mi=(m,y,eind)=>+y*12+(m?LI_MND[m.slice(0,3).toLowerCase()]??(eind?11:0):(eind?11:0));
+  // Werkervaring: elke regel met een periode is een functie
+  const erv=sec.ervaring.length?sec.ervaring:regels.filter(r=>!sec.opleiding.includes(r));
+  const banen=[];
+  erv.forEach((r,i)=>{const d=r.match(LI_DATUM);if(!d)return;
+    const p1=erv[i-1]||"",p2=erv[i-2]||"";
+    let titel=p1;if((LI_SOORT.test(p1)&&!LI_FUNCWOORD.test(p1))||(!LI_FUNCWOORD.test(p1)&&LI_FUNCWOORD.test(p2)))titel=p2;
+    titel=titel.split("·")[0].trim();
+    const start=mi(d[1],d[2],false),eind=d[5]?nuM:Math.min(nuM,mi(d[3],d[4],true));
+    if(eind<start||start>nuM)return;
+    banen.push({titel,start,eind,nu:!!d[5],stage:isLiStage(p1+" "+p2+" "+r)||/\bpart-?time\b/i.test(p1+" "+p2)});});
+  const vol=new Set(),half=new Set();
+  banen.forEach(b=>{for(let m=b.start;m<=b.eind;m++)(b.stage?half:vol).add(m);});
+  const maanden=vol.size+[...half].filter(m=>!vol.has(m)).length*0.5,jr=maanden/12;
+  // Opleiding
+  const oplRegels=sec.opleiding.length?sec.opleiding:regels.filter(r=>/universit|hogeschool|school of|college|\broc\b|\bmbo\b|\bhbo\b|bachelor|master|\bllm\b|\bmsc\b|\bbsc\b/i.test(r));
+  const oplTekst=oplRegels.join(" ").replace(/university of applied sciences|hogeschool|hbo-?\w*/gi," hogeschool ").replace(/rijksuniversiteit|universiteit|university|universität|erasmus|\btu (delft|eindhoven)\b/gi," universiteit ");
+  const ps=parseOpl(oplTekst);
+  const graadRe=/bachelor|master|\bmsc\b|\bbsc\b|\bllm\b|\bllb\b|\bba\b|\bma\b|\bmba\b|\bphd\b|propedeuse|associate degree|\bmbo\b|\bhbo\b|\bwo\b|beroepsopleiding|pre-?master|minor|niveau ?[1-4]/i;
+  const studRegels=oplRegels.filter(r=>graadRe.test(r)&&!LI_DATUM.test(r));
+  const studie=(studRegels.length?studRegels:oplRegels.filter(r=>!LI_DATUM.test(r)&&!/^\d/.test(r))).slice(0,2).join(" · ").slice(0,160);
+  const studieRicht=parseOpl(studie).richting;
+  let studeert=false;oplRegels.forEach(r=>{const d=r.match(LI_DATUM)||r.match(/((?:19|20)\d\d)\s*[-–—]\s*((?:19|20)\d\d)/);if(!d)return;if(d[5])studeert=true;else{const y=+(d[4]||d[2]);if(y>nu.getFullYear()||(y===nu.getFullYear()&&nu.getMonth()<7))studeert=true;}});
+  const niv=ps.niveau==="WO"?(ps.graad==="master"?"WO-M":ps.graad==="bachelor"?"WO-B":"WO"):ps.niveau==="HBO"?(ps.graad==="master"?"HBO-M":ps.graad==="bachelor"?"HBO-B":ps.graad==="ad"?"AD":"HBO"):ps.niveau;
+  // Huidige functie: de eerste baan die nu loopt en geen stage is, anders de kop onder je naam
+  const kopregel=(sec.kop[1]||"").split(/\s(?:bij|at|@)\s|\s[|•]\s/)[0].trim();
+  const huidig=banen.find(b=>b.nu&&!b.stage)||banen.find(b=>!b.stage)||banen[0];
+  let functie=(huidig&&huidig.titel)||kopregel||"";
+  if(functie&&!LI_FUNCWOORD.test(functie)&&kopregel&&LI_FUNCWOORD.test(kopregel))functie=kopregel;
+  functie=functie.slice(0,80);
+  // Vakgebieden: eerst wat je nu doet, dan je studie
+  const fl=(functie+" "+(kopregel!==functie?kopregel:"")).toLowerCase();
+  const vak=[...new Set([...FUNCVAK.filter(([re])=>re.test(fl)).map(([,v])=>v),...studieRicht,...ps.richting])].filter(v=>VAKKEN[v]).slice(0,3);
+  // Stad uit de kop (bijv. "Amsterdam, Noord-Holland, Nederland")
+  const kopT=sec.kop.slice(0,8).join(" | ")+" | "+erv.slice(0,8).join(" | ");
+  let stad=STEDEN.find(s=>new RegExp("\\b"+s+"\\b","i").test(sec.kop.slice(0,8).join(" | ")))||Object.keys(LI_STAD).filter(k=>kopT.includes(k)).map(k=>LI_STAD[k])[0]||STEDEN.find(s=>new RegExp("\\b"+s+"\\b","i").test(kopT));
+  // Talen en vaardigheden
+  const alles=regels.join("\n"),taalT=sec.talen.join(" ")||alles;
+  const talen=["Nederlands"];if(/\b(engels|english)\b/i.test(taalT)||/\b(experience|education|present)\b/i.test(alles))talen.push("Engels");
+  if(/\b(duits|german|deutsch)\b/i.test(taalT))talen.push("Duits");if(/\b(frans|french|français)\b/i.test(taalT))talen.push("Frans");
+  const alleSkills=[...new Set([...Object.values(SKILLS).flat(),...ALGEMEEN])].filter(s=>!["Nederlands","Engels","Duits","Frans"].includes(s));
+  const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const skills=alleSkills.filter(s=>new RegExp("(^|[^a-zà-ÿ])"+escR(s)+"([^a-zà-ÿ]|$)","i").test(alles));
+  [[/planner|planning/i,"Planning"],[/projectleider|project ?manager|projectmanager/i,"Projectmanagement"],[/teamleider|team ?lead|leidinggevende|(^|[^t] )manager\b|head of|hoofd /i,"Leidinggeven"]].forEach(([re,s])=>{if(re.test(functie)&&!/account ?manager/i.test(functie)&&!skills.includes(s))skills.push(s);});
+  Object.entries(LI_SYN).forEach(([s,re])=>{s=s.trim();if(re.test(alles)&&!skills.includes(s))skills.push(s);});
+  const jaren=studeert&&jr<1?"student":jr<1?"0":jr<3?"2":jr<6?"4":jr<10?"7":"10";
+  return {functie,studie,niv,niveau:ps.niveau,graad:ps.graad,jaren,jr:Math.round(jr*10)/10,vak,steden:stad?[stad]:["any"],talen,skills:skills.slice(0,20),banen:banen.length};
+}
+
+function toonLinkedIn(p){
+  A=Object.assign(LEEG(),{vak:p.vak,studie:p.studie,niv:p.niv,jaren:p.jaren,functie:p.functie,steden:p.steden,talen:p.talen,skills:p.skills,engels:p.talen.includes("Engels")?"prima":null,beeldKlaar:true,bron:"linkedin"});
+  {const bb=beeldA(true);A.opl=bb.opl;A.grootte=bb.grootte;A.sector=bb.sector;A.branche=bb.branche;A.contract=bb.contract;A.sal=bb.sal;A.skillsUnknown=bb.skillsUnknown;}
+  save();
+  if(location.hash!=="#match")location.hash="#match";
+  setMode("beeld");logQuiz();
+  setTimeout(()=>{const r=$("#resultaten");if(r)r.scrollIntoView({behavior:"smooth"});},120);
+}
+
+(function(){
+  const ta=$("#li-tekst"),st=$("#li-stat"),go=$("#li-go"),foto=$("#li-foto");if(!ta)return;
+  const zeg=(t,fout)=>{st.textContent=t;st.classList.toggle("fout",!!fout);};
+  let laadOCR=null;
+  const ocr=async files=>{files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;
+    go.disabled=true;
+    try{
+      zeg("Screenshot lezen… De eerste keer duurt dit even.");
+      if(!window.Tesseract){laadOCR=laadOCR||new Promise((ok,nok)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=()=>{laadOCR=null;nok(new Error("laden"));};document.head.appendChild(s);});await laadOCR;}
+      const w=await Tesseract.createWorker(["nld","eng"]);
+      for(let i=0;i<files.length;i++){zeg(`Screenshot ${i+1} van ${files.length} lezen…`);const {data}=await w.recognize(files[i]);ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+data.text.trim();}
+      await w.terminate();
+      zeg("Klaar met lezen. Check de tekst hieronder en klik op Toon mijn matches.");
+    }catch(e){zeg("Het lezen van de screenshot lukte niet. Plak liever de tekst van je profiel.",true);try{meldFout(e,"linkedin ocr");}catch(x){}}
+    go.disabled=false;};
+  foto.addEventListener("change",()=>{ocr(foto.files);foto.value="";});
+  ta.addEventListener("paste",e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])];if(f.some(x=>/^image\//.test(x.type))){e.preventDefault();ocr(f);}});
+  go.addEventListener("click",()=>{
+    const t=ta.value.trim();
+    if(t.length<40){zeg("Plak eerst je profiel of upload een screenshot.",true);ta.focus();return;}
+    const p=leesLinkedIn(t);
+    if(!p.vak.length){zeg("We konden niet goed lezen in welk vakgebied je werkt. Staan je functies en opleiding erin? Anders kun je de quiz doen.",true);return;}
+    zeg("Gelezen: "+[p.functie,p.studie,p.jaren==="student"?"student":p.jr+" jaar ervaring"].filter(Boolean).join(" · "));
+    toonLinkedIn(p);
+  });
+})();
+
 /* ---------- Kaarten ---------- */
 function card(v,m,best){
   const c=VAKKLEUR[v.vak]||"var(--sky)";
@@ -2027,7 +2175,7 @@ function card(v,m,best){
       const ek=e.k||(/\bnederlands\b/i.test(e.t)&&!/nationaliteit/i.test(e.t)?"Nederlands":null);
       const au=m&&!ek?eisAuto(e,huidigA()):null;
       if(m&&au!==null){if(au){st="ok";ic="✓";}else{st=e.h?"no":"pl";ic=e.h?"✕":"–";}}
-      else if(m){if(ek&&A.skillsUnknown&&!A.skills.length){st="chk";ic="?";}else if(ek){if(mine.has(ek.toLowerCase())){st="ok";ic="✓";}else{st=e.h?"no":"pl";ic=e.h?"✕":"–";}}else{st="chk";ic="?";}}
+      else if(m){if(ek&&((A.skillsUnknown&&!A.skills.length)||(A.bron==="linkedin"&&!mine.has(ek.toLowerCase())))){st="chk";ic="?";}else if(ek){if(mine.has(ek.toLowerCase())){st="ok";ic="✓";}else{st=e.h?"no":"pl";ic=e.h?"✕":"–";}}else{st="chk";ic="?";}}
       return `<li class="${st}"><i aria-hidden="true">${ic}</i><span>${esc(e.t)}</span><em>${e.h?"Eis":"Pluspunt"}</em></li>`}).join("")}</ul>${m?`<p class="elegend"><b>✓</b> heb je &nbsp; <b class="r">✕</b> mis je &nbsp; <b class="q">?</b> check zelf</p>`:""}`:`<p class="elegend">We konden de eisen niet uitlezen. Bekijk ze bij de werkgever.</p>`}</div>`;
   let sc="";
   if(m){let cls=m.pct>=75?"hi":m.pct>=50?"mid":"lo",lbl=m.pct>=75?"Sterke match":m.pct>=50?"Redelijke match":"Minder passend";
@@ -2054,7 +2202,7 @@ function renderResults0(){
   const sec=$("#resultaten");sec.hidden=!klaar;if(!klaar)return;
   const groep=x=>MODE!=="swipe"&&x.m.vakOk===false?1:0;
   const list=VAC.map(v=>({v,m:matchFor(v)})).sort((x,y)=>(groep(x)-groep(y))||(y.m.pct-x.m.pct)||((y.m.raw||0)-(x.m.raw||0)));
-  const chips=[...A.vak.map(v=>VAKKEN[v]),A.opl.niveau&&(NIVLABEL[A.opl.niveau]+(A.opl.graad?" "+GRAADLABEL[A.opl.graad].toLowerCase():"")),A.jaren==="student"?"Student":null,A.uren==="part"?(A.urenPw?A.urenPw+" uur per week":"Parttime"):A.uren==="full"?"Fulltime":A.uren==="zzp"?"Freelance / zzp":A.uren==="project"?"Op projectbasis":null,
+  const chips=[A.bron==="linkedin"&&A.functie?"Nu: "+A.functie:null,...A.vak.map(v=>VAKKEN[v]),A.opl.niveau&&(NIVLABEL[A.opl.niveau]+(A.opl.graad?" "+GRAADLABEL[A.opl.graad].toLowerCase():"")),A.jaren==="student"?"Student":null,A.uren==="part"?(A.urenPw?A.urenPw+" uur per week":"Parttime"):A.uren==="full"?"Fulltime":A.uren==="zzp"?"Freelance / zzp":A.uren==="project"?"Op projectbasis":null,
     ...(A.steden.includes("any")?["Hele Randstad"]:A.steden),...A.sector.filter(s=>s!=="any").map(s=>SECTOR[s]),A.grootte&&A.grootte!=="any"?GROOTTE[A.grootte]:null,...(A.talen||[]),...A.skills.slice(0,6),...(A.fav||[]).map(f=>"♥ "+f)].filter(Boolean);
   let ch=chips;if(MODE==="swipe"){const M=MODEL||swipeModel();ch=Object.entries(M.w).filter(([k,x])=>x>=.5&&M.n[k]>=2).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k])=>"♥ "+M.lab[k]);}
   $("#sum").innerHTML=ch.map(c=>`<span>${esc(c)}</span>`).join("");
@@ -2103,7 +2251,7 @@ function renderVac(){
 /* ---------- Tabs ---------- */
 function route(){
   const OVER_ZICHTBAAR=false;
-  const EXTRA=["uitgelicht","favorieten","werkgevers","privacy"];
+  const EXTRA=["linkedin","uitgelicht","favorieten","werkgevers","privacy"];
   const hs=location.hash.slice(1);
   const view=hs==="vacatures"?"vacatures":hs==="swipen"?"swipen":EXTRA.includes(hs)?hs:(OVER_ZICHTBAAR&&hs==="over")?"over":"match";
   $("#view-match").hidden=view!=="match"&&view!=="swipen";
@@ -2381,6 +2529,7 @@ if(klaar)stap=STEPS.length-1;
     vacatures:["Vacatures",ic('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>')],
     swipen:["Swipen",ic('<rect x="6" y="3" width="12" height="16" rx="3"/><path d="M3 8v8M21 8v8"/>')],
     uitgelicht:["Uitgelicht",ic('<path d="M12 3l2.3 5.2 5.7.5-4.3 3.8 1.3 5.5L12 15.2 7 18l1.3-5.5L4 8.7l5.7-.5z"/>')],
+    linkedin:["LinkedIn",ic('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/>')],
     favorieten:["Bewaard",ic('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')]};
   document.querySelectorAll(".tabs .tab").forEach(t=>{const k=K[t.dataset.view];if(!k)return;
     [...t.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const s=document.createElement("span");s.className="lang";s.textContent=n.textContent;t.replaceChild(s,n);}});
