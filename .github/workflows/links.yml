@@ -1,0 +1,31 @@
+name: Vacaturelinks controleren
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paginas
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Links controleren
+        run: python3 tools/check_links.py
+      - name: Pagina's bijwerken
+        run: python3 tools/maak_paginas.py
+      - name: Opslaan
+        run: |
+          git config user.name "valcature-bot"
+          git config user.email "valcature-bot@users.noreply.github.com"
+          git add -A index.html linkcheck vacatures vakgebied tips sitemap.xml
+          if git diff --cached --quiet; then echo "Niets veranderd"; exit 0; fi
+          git commit -m "Linkcontrole: dode vacatures verwijderd"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
