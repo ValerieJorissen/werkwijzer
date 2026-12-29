@@ -58,5 +58,6 @@ if veilig and dood:
 rapport = {"datum": VANDAAG, "gecontroleerd": len(R), "verwijderd": sorted(dood) if veilig else [],
     "noodrem": not veilig, "dood": [x for x in R if x["oordeel"] == "dood"], "twijfel": [x for x in R if x["oordeel"] == "twijfel"],
     "ok": sum(x["oordeel"] == "ok" for x in R)}
+import os; os.makedirs("linkcheck", exist_ok=True)
 json.dump(rapport, open("linkcheck/rapport.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(R)} gecontroleerd: {rapport['ok']} ok, {len(rapport['dood'])} dood, {len(rapport['twijfel'])} twijfel. Verwijderd: {len(rapport['verwijderd'])}" + (" (NOODREM: niets verwijderd)" if not veilig else ""))
