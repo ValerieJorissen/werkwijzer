@@ -1270,6 +1270,7 @@ const stepsBRaw=()=>{const med=isMed()&&A.jaren!=="student";const lawAny=!med&&i
     if(law&&(adv==="ja"||adv==="bezig")&&s.kicker==="Leidinggeven")continue;
     if(notP&&(A.notopl==="start"||A.notopl==="bezig")&&s.kicker==="Leidinggeven")continue;
     if(lawAny&&isLawMaster()&&s.kicker==="Werktijden"){A.diensten=null;continue;}
+    if(s.kicker==="Taal"&&(A.steden||[]).length&&A.steden.every(x=>x==="Sydney")){A.engels="graag";continue;} // in Sydney werk je in het Engels
     if(notP&&A.notopl==="start"&&(s.kicker==="Werkervaring"||s.custom==="functie"))continue;
     if(brancheVoor&&s.kicker==="Branche")continue;
     if(med&&MED_SKIP.has(s.kicker))continue;
@@ -2036,7 +2037,7 @@ function pick(key,v,btn){
     A[key]=arr;}
   else A[key]=v;
   if(key==="brkeuze"&&v==="nee")A.branche=[];
-  if(MODE==="beeld"&&(key==="brkeuze"||key==="vak"||key==="niv"||key==="medrol"||key==="advopl"||key==="advwil"||key==="notopl"||key==="rechtgebied"||key==="padrol"||key==="padreg"||key==="vervoer"||key==="jaren"||key==="koers"||key==="koersbr")){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
+  if(MODE==="beeld"&&(key==="brkeuze"||key==="vak"||key==="niv"||key==="medrol"||key==="advopl"||key==="advwil"||key==="notopl"||key==="rechtgebied"||key==="padrol"||key==="padreg"||key==="vervoer"||key==="steden"||key==="jaren"||key==="koers"||key==="koersbr")){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
   if(MODE==="beeld"&&key==="sector"){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
   save();renderQuiz(false);
   if(s.noAuto&&key==="uren"&&v!=="part"&&stap<STEPS.length-1)setTimeout(()=>{if(STEPS[stap]===s){stap++;renderQuiz();}},450);
