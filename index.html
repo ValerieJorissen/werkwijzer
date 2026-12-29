@@ -2178,7 +2178,7 @@ function card(v,m,best){
   const mine=new Set([...A.skills,...(A.talen||[]),"Nederlands"].map(s=>s.toLowerCase()));
   const u=!v.uren?null:v.uren[0]===v.uren[1]?`${v.uren[0]} uur`:`${v.uren[0]}–${v.uren[1]} uur`;
   const sal=v.sal?`<span class="tag sal">${euro(v.sal[0])} – ${euro(v.sal[1])}</span>`:v.salTekst?`<span class="tag sal">${esc(v.salTekst)}</span>`:`<span class="tag unk">Salaris niet vermeld</span>`;
-  const tags=[u?`<span class="tag">${u}</span>`:`<span class="tag unk">Uren niet vermeld</span>`,v.vorm?`<span class="tag">${WERKVORM[v.vorm]}</span>`:"",v.niveau?`<span class="tag">${v.niveau}</span>`:"",sal,v.sector?`<span class="tag">${SECTOR[v.sector]}</span>`:"",v.taal==="en"||v.taal==="nl"?`<span class="tag brief" title="In deze taal schrijf je je motivatiebrief">✉ Brief in het ${v.taal==="en"?"Engels":"Nederlands"}</span>`:"",(()=>{const k=kenmerk(v);return (k.contract?`<span class="tag">${({vast:"Vast contract",tijdelijk:"Tijdelijk",traineeship:"Traineeship",werkstudent:"Werkstudent",freelance:"Freelance",project:"Projectbasis"})[k.contract]}</span>`:"")+(k.taal==="en"?`<span class="tag">Engelstalig</span>`:"")+(k.diensten?`<span class="tag">Avond/weekend</span>`:"")+(k.type==="scaleup"?`<span class="tag">Scale-up</span>`:"")})()].join("");
+  const tags=[u?`<span class="tag">${u}</span>`:`<span class="tag unk">Uren niet vermeld</span>`,v.vorm?`<span class="tag">${WERKVORM[v.vorm]}</span>`:"",v.niveau?`<span class="tag">${v.niveau}</span>`:"",sal,v.sector?`<span class="tag">${SECTOR[v.sector]}</span>`:"",(()=>{const k=kenmerk(v);return (k.contract?`<span class="tag">${({vast:"Vast contract",tijdelijk:"Tijdelijk",traineeship:"Traineeship",werkstudent:"Werkstudent",freelance:"Freelance",project:"Projectbasis"})[k.contract]}</span>`:"")+(k.taal==="en"?`<span class="tag">Engelstalig</span>`:"")+(k.diensten?`<span class="tag">Avond/weekend</span>`:"")+(k.type==="scaleup"?`<span class="tag">Scale-up</span>`:"")})()].join("");
   const E=v.eisen||[];
   const sk=E.length?"":(v.skills||[]).map(s=>`<span class="tag sk${m&&mine.has(s.toLowerCase())?" hit":""}">${esc(s)}</span>`).join("");
   const eis=`<div class="eisen"><span class="glabel">Wat ze vragen${v.ervaring?` · minimaal ${v.ervaring} jaar ervaring`:""}</span>${E.length?`<ul>${E.map(e=>{let st="neu",ic="•";
@@ -2460,14 +2460,14 @@ function openBrief(id){
 function renderBrief(){
   const kop=`<div class="bhead"><div><span class="eyebrow">Motivatiebrief${bstap<BSTAPPEN.length?` · stap ${bstap+1} van ${BSTAPPEN.length}`:""}</span><h3>${bstap<BSTAPPEN.length?BSTAPPEN[bstap].t:"Je opzet staat klaar"}</h3><p>${esc(BJ.titel)} bij ${esc(BJ.org)}</p></div><button type="button" class="bx" id="b-close" aria-label="Sluiten">✕</button></div>`;
   if(bstap>=BSTAPPEN.length){
-    bw.innerHTML=kop+`<div class="bnote"><b>Let op: dit is alleen een opzet.</b> Werkgevers waarderen het echt als je je brief zelf schrijft. Gebruik dit als startpunt en zet het daarna in je eigen woorden, met je eigen voorbeelden.</div><p class="btip">Herschrijf de opzet hieronder in je eigen woorden. Je kunt de tekst direct aanpassen.</p>
+    bw.innerHTML=kop+`<div class="bnote"><b>Let op: dit is alleen een opzet.</b> Werkgevers waarderen het echt als je je brief zelf schrijft. Gebruik dit als startpunt en zet het daarna in je eigen woorden, met je eigen voorbeelden.</div><p class="btip">${briefEN()?"<b>Deze werkgever verwacht een Engelse brief, dus je opzet is in het Engels.</b> Schrijf je eigen stukken ook in het Engels. ":""}Herschrijf de opzet hieronder in je eigen woorden. Je kunt de tekst direct aanpassen.</p>
       <textarea id="b-letter" class="text letter" aria-label="Opzet van je motivatiebrief">${esc(maakBrief())}</textarea>
       <div class="qnav"><button type="button" class="btn ghost" id="b-back">← Antwoorden aanpassen</button>
       <span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="b-again">Andere versie</button><button type="button" class="btn or" id="b-copy">Kopieer opzet</button></span></div>`;
     return;
   }
   const s=BSTAPPEN[bstap];
-  bw.innerHTML=kop+(bstap===0?`<div class="bnote"><b>Let op: dit is alleen een opzet.</b> Werkgevers waarderen het echt als je je brief zelf schrijft. Gebruik dit als startpunt en zet het daarna in je eigen woorden, met je eigen voorbeelden.</div>`:"")+`<div class="prog" aria-hidden="true">${BSTAPPEN.map((_,i)=>`<span class="${i<bstap?"done":i===bstap?"now":""}"></span>`).join("")}</div>
+  bw.innerHTML=kop+(bstap===0&&briefEN()?`<div class="bnote"><b>Deze brief schrijf je in het Engels.</b> ${BJ.plaats==="Sydney"?"Je solliciteert in Australië.":"De vacature is in het Engels."} Vul je eigen antwoorden (je werk, je project, waarom deze baan) het liefst ook in het Engels in, dan sluit alles goed aan.</div>`:"")+(bstap===0?`<div class="bnote"><b>Let op: dit is alleen een opzet.</b> Werkgevers waarderen het echt als je je brief zelf schrijft. Gebruik dit als startpunt en zet het daarna in je eigen woorden, met je eigen voorbeelden.</div>`:"")+`<div class="prog" aria-hidden="true">${BSTAPPEN.map((_,i)=>`<span class="${i<bstap?"done":i===bstap?"now":""}"></span>`).join("")}</div>
     <p class="qhint" style="margin:0">${s.h}</p><div class="qbody anim">${s.html()}</div>
     <div class="qnav"><button type="button" class="btn ghost" id="b-prev" ${bstap?"":"disabled"}>← Vorige</button>
     <button type="button" class="btn or" id="b-next" ${s.ok()?"":"disabled"}>${bstap===BSTAPPEN.length-1?"Maak mijn brief →":"Volgende →"}</button></div>`;
@@ -2499,7 +2499,43 @@ const kies=a=>a[Math.floor(Math.random()*a.length)];
 function zin(s){s=(s||"").trim().replace(/\s+/g," ");if(!s)return"";s=s[0].toUpperCase()+s.slice(1);return /[.!?…]$/.test(s)?s:s+".";}
 function lijst(a){return a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" en "+a[a.length-1];}
 const klein=s=>{s=(s||"").trim();return s&&!/^[A-Z]{2,}/.test(s)?s[0].toLowerCase()+s.slice(1):s;};
+const briefEN=()=>!!BJ&&(BJ.taal==="en"||BJ.plaats==="Sydney"||BJ.regio==="New South Wales");
+const SK_EN={engels:"English",nederlands:"Dutch",duits:"German",frans:"French",klantcontact:"customer service",onderhandelen:"negotiation",planning:"planning",gastvrijheid:"hospitality",leidinggeven:"leadership",secretariaat:"administrative support","data-analyse":"data analysis","wet- en regelgeving":"regulatory knowledge",projectmanagement:"project management",stakeholdermanagement:"stakeholder management",boekhouden:"bookkeeping",lesgeven:"teaching","rijbewijs b":"a driver's licence",verandermanagement:"change management",beleidsadvies:"policy advice",contracten:"contract management","juridisch advies":"legal advice",procederen:"litigation",arbeidsrecht:"employment law",heftruck:"forklift certification",koken:"cooking",kassa:"cash handling"};
+const skEN=s=>SK_EN[s.toLowerCase()]||s;
+function maakBriefEN(){
+  const j=BJ,form=P.toon==="formeel",kort=P.toon==="kort";
+  const nu=new Date().toLocaleDateString("en-AU",{day:"numeric",month:"long",year:"numeric"});
+  const RZ={missie:`${j.org}'s mission really speaks to me`,producten:`I am genuinely excited about what ${j.org} makes and delivers`,groei:`I see plenty of room to grow at ${j.org}`,
+    team:`I enjoy working in a team like yours`,impact:`I want to do work that makes a real difference`,vak:`the work of a ${j.titel} matches exactly what I enjoy`};
+  const ST={analytisch:"analytical",creatief:"creative",sociaal:"people-oriented",praktisch:"hands-on",georganiseerd:"well organised"};
+  const reds=P.redenen.map(r=>RZ[r]).filter(Boolean);
+  const eis=(j.eisen||[]).filter(e=>e.k).map(e=>e.k.toLowerCase());
+  const sk=P.skills.slice(0,4),match=sk.filter(s=>eis.includes(s.toLowerCase())).map(skEN),rest=sk.filter(s=>!eis.includes(s.toLowerCase())).map(skEN);
+  const and=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+  const opl=(P.opl||"").trim().replace(/^hotelschool$/i,"Hotel Management");
+  const p1=[],p2=[],p3=[];
+  p1.push(form?kies([`I read your vacancy for the position of ${j.titel} at ${j.org} with great interest.`,`I am pleased to apply for the role of ${j.titel} at ${j.org} in ${j.plaats}.`])
+              :kies([`When I saw your opening for a ${j.titel}, I knew straight away: this is the job I want.`,`I came across your ${j.titel} role and started writing right away.`]));
+  if(reds.length) p1.push(zin(`This role suits me well, because ${and(reds)}`));
+  if(P.eigen.trim()) p1.push(zin(P.eigen));
+  if(opl) p2.push(P.oplStatus==="bezig"?zin(`I am currently studying ${opl}`):zin(`I hold a degree in ${opl}`));
+  if(P.geenWerk) p2.push("I do not have paid work experience yet, but I bring plenty of energy and a strong willingness to learn.");
+  else if(P.functie.trim()){p2.push(zin(`In my role as ${P.functie.trim().replace(/\bassistent\b/i,"Assistant").replace(/\bmedewerker\b/i,"Associate")}${P.werkgever.trim()?` at ${P.werkgever.trim()}`:""} I have gained valuable experience`));if(P.werk.trim()&&!kort)p2.push(zin(P.werk));}
+  if(A.visum==="ja"&&(j.plaats==="Sydney"||j.regio==="New South Wales")) p2.push("I already hold a valid Australian work visa, so I have full working rights and can start without sponsorship.");
+  if(match.length) p3.push(zin(`I bring ${and(match)}, exactly what you are looking for in this role`));
+  if(rest.length) p3.push(zin(`${match.length?"In addition, I offer":"I offer"} ${and(rest)}`));
+  if((A.sterk||[]).length) p3.push(zin(`People describe me as ${and(A.sterk.map(s=>ST[s]||s))}`));
+  if(P.project.trim()) p3.push("A project I am proud of: "+zin(kort?(P.project.match(/^[^.!?]*[.!?]?/)||[P.project])[0]:P.project));
+  const slot=form?`I would welcome the opportunity to discuss in an interview what I can contribute to ${j.org}.`:kies([`I would love to tell you more in a conversation. I hope to hear from you soon!`,`Keen to meet? I look forward to hearing from you!`]);
+  let paras=kort?[p1.join(" "),[...p2,...p3].join(" "),slot]:[p1.join(" "),p2.join(" "),p3.join(" "),slot];
+  paras=paras.filter(x=>x.trim());
+  const kopRegels=[P.naam.trim(),P.woonplaats.trim()?`${P.woonplaats.trim()}, ${nu}`:nu,"",`${j.org}`,`Re: Application for ${j.titel}`,""];
+  const aanhef=form?"Dear Hiring Manager,":`Dear ${j.org} team,`;
+  const groet=form?"Kind regards,":"Best wishes,";
+  return `${kopRegels.join("\n")}\n${aanhef}\n\n${paras.join("\n\n")}\n\n${groet}\n\n${P.naam.trim()}`;
+}
 function maakBrief(){
+  if(briefEN())return maakBriefEN();
   const j=BJ,form=P.toon==="formeel",kort=P.toon==="kort",u=form?"u":"jullie",uw=form?"uw":"jullie";
   const nu=new Date().toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
   const RZ={missie:`de missie van ${j.org} spreekt me echt aan`,producten:`ik ben enthousiast over wat ${j.org} maakt en levert`,groei:`ik zie bij ${j.org} veel ruimte om te groeien`,
