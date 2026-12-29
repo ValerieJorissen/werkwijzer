@@ -340,6 +340,7 @@ textarea.letter{min-height:min(420px,52dvh);font-size:15px;line-height:1.6;backg
 .brc svg [stroke-width]{stroke-width:1.6px}
 .brz .brc{font-size:12px;padding:3px 10px 3px 3px}.brz .brc svg{width:24px;height:24px}
 .brc.weg{opacity:.3}
+.brc.sel{outline:3px solid var(--orange);outline-offset:2px}
 .brdrag{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-50%) rotate(-4deg);box-shadow:4px 4px 0 var(--ink)}
 .skeys{margin:-6px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 @media (hover:none){.skeys{display:none}}
@@ -1991,20 +1992,21 @@ const verderTekst=s=>stap===STEPS.length-1?"Toon mijn matches →":((s.custom===
 // Branchevraag (plaatjesquiz): sleep of tik branches naar 👍 of 👎; wat blijft liggen maakt niet uit
 function renderBrSort(s){
   const L=brancheVolgorde(BRANCHE_B_OPTS).filter(o=>o.v!=="any");
+  const PC=matchMedia("(hover:hover) and (pointer:fine)").matches;
   const W=(A.branche||[]).filter(v=>v!=="any"),N=A.brNietB=(A.brNietB||[]).filter(v=>!W.includes(v));
   const zone=v=>W.includes(v)?"wel":N.includes(v)?"niet":"pool";
-  const chip=o=>`<button type="button" class="brc" data-br="${o.v}" aria-label="${esc(o.l)}: ${({wel:"leuk",niet:"niks voor mij",pool:"nog niet gekozen"})[zone(o.v)]}">${pic(o.ic)}<span>${esc(o.l)}</span></button>`;
+  if(PC&&(!window.brSel||!L.some(o=>o.v===window.brSel)))window.brSel=(L.find(o=>zone(o.v)==="pool")||{}).v||null;
+  const chip=o=>`<button type="button" class="brc${PC&&window.brSel===o.v?" sel":""}" data-br="${o.v}" aria-label="${esc(o.l)}: ${({wel:"leuk",niet:"niks voor mij",pool:"nog niet gekozen"})[zone(o.v)]}">${pic(o.ic)}<span>${esc(o.l)}</span></button>`;
   const vak=(z,kop)=>`<div class="brz ${z}" data-zone="${z}"><h4>${kop}</h4>${L.filter(o=>zone(o.v)===z).map(chip).join("")||`<p class="brleeg">Sleep hier naartoe</p>`}</div>`;
   const pool=L.filter(o=>zone(o.v)==="pool");
   qcard.innerHTML=`<div class="prog" aria-hidden="true">${STEPS.map((_,k)=>`<span class="${k<stap?"done":k===stap?"now":""}"></span>`).join("")}</div>
     <div class="qtop"><span class="eyebrow">${s.kicker}</span><span class="qnum">${stap+1} / ${STEPS.length}</span></div>
-    <h3 class="qtitle">${s.titel}</h3><p class="qhint">Sleep elke branche naar links 👍 of rechts 👎. Of tik erop: 1× is 👍, 2× is 👎, 3× zet hem terug. Wat je laat liggen, maakt je niet uit.</p>
+    <h3 class="qtitle">${s.titel}</h3><p class="qhint">Sleep elke branche naar links 👍 of rechts 👎. Wat je laat liggen, maakt je niet uit.${PC?" <b>Met het toetsenbord:</b> klik op een branche en druk op ← voor 👍 of → voor 👎. Met ↓ zet je hem terug.":""}</p>
     <div class="brs">${vak("wel","👍 Leuk")}${vak("niet","👎 Niks voor mij")}</div>
     <div class="brpool" data-zone="pool">${pool.map(chip).join("")||`<p class="brleeg">Alles ingedeeld. Tik op een branche om hem te verplaatsen.</p>`}</div>
     <div class="qnav"><button type="button" class="btn ghost" id="q-terug" ${stap?"":"disabled"}>← Vorige</button><button type="button" class="btn or" id="q-verder">${stap===STEPS.length-1?"Toon mijn matches →":W.length||N.length?"Volgende →":"Overslaan →"}</button></div>`;
-  const zet=(v,z)=>{A.branche=(A.branche||[]).filter(x=>x!==v&&x!=="any");A.brNietB=(A.brNietB||[]).filter(x=>x!==v);
+  const zet=(v,z,volgende)=>{if(volgende){const nx=L.find(o=>o.v!==v&&zone(o.v)==="pool");window.brSel=nx?nx.v:v;}A.branche=(A.branche||[]).filter(x=>x!==v&&x!=="any");A.brNietB=(A.brNietB||[]).filter(x=>x!==v);
     if(z==="wel")A.branche.push(v);else if(z==="niet")A.brNietB.push(v);save();renderQuiz(false);};
-  const NX={pool:"wel",wel:"niet",niet:"pool"};
   qcard.querySelectorAll(".brc").forEach(b=>{let x0=null,y0=0,kl=null,over=null;const v=b.dataset.br;
     b.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;b.setPointerCapture(e.pointerId);});
     b.addEventListener("pointermove",e=>{if(x0===null)return;const d=Math.hypot(e.clientX-x0,e.clientY-y0);
@@ -2012,12 +2014,15 @@ function renderBrSort(s){
       if(kl){kl.style.left=e.clientX+"px";kl.style.top=e.clientY+"px";kl.style.display="none";const el=document.elementFromPoint(e.clientX,e.clientY);kl.style.display="";
         const zz=el&&el.closest("[data-zone]");if(over&&over!==zz)over.classList.remove("over");over=zz;if(zz)zz.classList.add("over");}});
     const los=e=>{if(x0===null)return;x0=null;
-      if(kl){kl.remove();kl=null;b.classList.remove("weg");if(over){over.classList.remove("over");const z=over.dataset.zone;over=null;if(z!==zone(v))zet(v,z);}}
-      else if(e.type==="pointerup")zet(v,NX[zone(v)]);};
+      if(kl){kl.remove();kl=null;b.classList.remove("weg");if(over){over.classList.remove("over");const z=over.dataset.zone;over=null;if(z!==zone(v))zet(v,z,PC&&z!=="pool");}}
+      else if(e.type==="pointerup"&&PC){window.brSel=v;qcard.querySelectorAll(".brc.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");}};
     b.addEventListener("pointerup",los);b.addEventListener("pointercancel",los);
-    b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();zet(v,NX[zone(v)]);}});
+    b.addEventListener("focus",()=>{if(!PC)return;window.brSel=v;qcard.querySelectorAll(".brc.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");});
     b.addEventListener("click",e=>e.preventDefault());});
+  window.brZet=PC?(k=>{const v=window.brSel;if(!v)return;const z={ArrowLeft:"wel",ArrowRight:"niet",ArrowDown:"pool",ArrowUp:"pool"}[k];if(z&&z!==zone(v))zet(v,z,z!=="pool");}):null;
 }
+document.addEventListener("keydown",e=>{if(!window.brZet||MODE!=="beeld"||klaar||!STEPS[stap]||STEPS[stap].custom!=="brsort")return;if(e.target.closest&&e.target.closest("input,textarea,select"))return;
+  if(["ArrowLeft","ArrowRight","ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();window.brZet(e.key);const s=qcard.querySelector(".brc.sel");if(s)s.focus({preventScroll:true});}});
 function renderQuiz(anim=true){try{renderQuiz0(anim);}catch(e){meldFout(e,"renderQuiz");
     if(!renderQuiz._h){renderQuiz._h=true;try{stap=0;klaar=false;if(MODE!=="swipe")STEPS=MODE==="beeld"&&typeof stepsB==="function"?stepsB():STEPS;renderQuiz0(false);}catch(e2){meldFout(e2,"renderQuiz herstel");
       try{A=LEEG();A.beeldKlaar=false;klaar=false;stap=0;save();if(MODE==="beeld"&&typeof stepsB==="function")STEPS=stepsB();renderQuiz0(false);}catch(e3){meldFout(e3,"renderQuiz leeg");}}renderQuiz._h=false;}}
