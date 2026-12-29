@@ -1,6 +1,6 @@
 """Nachtelijke linkcontrole. Haalt dode vacatures uit index.html en schrijft linkcheck/rapport.json.
 Draait in GitHub Actions (daar zijn de vacaturesites wel bereikbaar)."""
-import json, re, ssl, sys, datetime, urllib.request, urllib.parse, urllib.error, http.cookiejar, concurrent.futures as cf
+import json, re, ssl, sys, time, random, datetime, urllib.request, urllib.parse, urllib.error, http.cookiejar, concurrent.futures as cf
 
 PAD = "index.html"
 h = open(PAD, encoding="utf-8").read()
@@ -21,14 +21,19 @@ def check(v):
         r.update(oordeel="dood", reden="sluitingsdatum " + str(v["sluit"]) + " is voorbij"); return r
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), urllib.request.HTTPSHandler(context=ssl.create_default_context()))
     req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", "Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"})
-    body, eind = "", u
-    try:
-        with op.open(req, timeout=30) as resp:
-            st, eind = resp.status, resp.geturl(); body = resp.read(800000).decode("utf-8", "ignore")
-    except urllib.error.HTTPError as e:
-        st = e.code
-    except Exception as e:
-        r.update(oordeel="twijfel", reden="niet bereikbaar: " + type(e).__name__); return r
+    body, eind, st = "", u, 0
+    for poging in range(3):   # bij 'te veel verzoeken' (429) of een hapering even wachten en opnieuw proberen
+        try:
+            with op.open(req, timeout=30) as resp:
+                st, eind = resp.status, resp.geturl(); body = resp.read(800000).decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            st = e.code
+        except Exception as e:
+            st = -1; fout = type(e).__name__
+        if st not in (429, -1, 502, 503): break
+        time.sleep(8 + 12 * poging + random.random() * 5)
+    if st == -1:
+        r.update(oordeel="twijfel", reden="niet bereikbaar: " + fout); return r
     r["status"], r["eind"] = st, eind
     if st in (404, 410):
         r.update(oordeel="dood", reden=f"pagina bestaat niet (HTTP {st})"); return r
@@ -47,8 +52,20 @@ def check(v):
         r.update(oordeel="twijfel", reden="pagina laadt via JavaScript, inhoud niet te controleren"); return r
     r.update(oordeel="ok"); return r
 
-with cf.ThreadPoolExecutor(12) as ex:
-    R = list(ex.map(check, V))
+# per website een eigen rij, zodat één site niet tegelijk tientallen verzoeken krijgt
+from collections import defaultdict
+groep = defaultdict(list)
+for v in V: groep[urllib.parse.urlparse(v["url"]).netloc.lower()].append(v)
+def rij(vs):
+    uit = []
+    for v in vs:
+        uit.append(check(v)); time.sleep(1.5)
+    return uit
+with cf.ThreadPoolExecutor(16) as ex:
+    res = {}
+    for uit in ex.map(rij, groep.values()):
+        for x in uit: res[x["id"]] = x
+R = [res[v["id"]] for v in V]
 dood = {x["id"] for x in R if x["oordeel"] == "dood"}
 veilig = len(dood) <= max(25, len(V) * 0.3)   # noodrem: als ineens heel veel 'dood' lijkt, klopt er iets niet
 if veilig and dood:
