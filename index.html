@@ -2461,9 +2461,13 @@ function renderBrief(){
   const kop=`<div class="bhead"><div><span class="eyebrow">Motivatiebrief${bstap<BSTAPPEN.length?` · stap ${bstap+1} van ${BSTAPPEN.length}`:""}</span><h3>${bstap<BSTAPPEN.length?BSTAPPEN[bstap].t:"Je opzet staat klaar"}</h3><p>${esc(BJ.titel)} bij ${esc(BJ.org)}</p></div><button type="button" class="bx" id="b-close" aria-label="Sluiten">✕</button></div>`;
   if(bstap>=BSTAPPEN.length){
     bw.innerHTML=kop+`<div class="bnote"><b>Let op: dit is alleen een opzet.</b> Werkgevers waarderen het echt als je je brief zelf schrijft. Gebruik dit als startpunt en zet het daarna in je eigen woorden, met je eigen voorbeelden.</div><p class="btip">${briefEN()?"<b>Deze werkgever verwacht een Engelse brief, dus je opzet is in het Engels.</b> Schrijf je eigen stukken ook in het Engels. ":""}Herschrijf de opzet hieronder in je eigen woorden. Je kunt de tekst direct aanpassen.</p>
-      <textarea id="b-letter" class="text letter" aria-label="Opzet van je motivatiebrief">${esc(maakBrief())}</textarea>
+      <textarea id="b-letter" class="text letter" aria-label="Opzet van je motivatiebrief">${esc(maakBrief())}</textarea>${briefEN()?`<p class="btip" id="b-vert" hidden>Je eigen antwoorden worden naar het Engels vertaald…</p>`:""}
       <div class="qnav"><button type="button" class="btn ghost" id="b-back">← Antwoorden aanpassen</button>
       <span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="b-again">Andere versie</button><button type="button" class="btn or" id="b-copy">Kopieer opzet</button></span></div>`;
+    if(briefEN()){const ta=$("#b-letter"),start=ta.value,st=$("#b-vert");st.hidden=false;
+      vertaalBrief().then(nieuw=>{st.hidden=true;if(nieuw&&ta.isConnected&&ta.value===start)ta.value=maakBrief();
+        const nog=[P.eigen,P.werk,P.project].some(x=>x&&x.trim()&&lijktNL(x)&&!VERT[x.trim()]);
+        if(nog){st.hidden=false;st.innerHTML="<b>Vertalen lukte niet.</b> Een deel van je antwoorden staat nog in het Nederlands. Zet die zelf in het Engels.";}}).catch(()=>{st.hidden=true;});}
     return;
   }
   const s=BSTAPPEN[bstap];
@@ -2502,7 +2506,28 @@ const klein=s=>{s=(s||"").trim();return s&&!/^[A-Z]{2,}/.test(s)?s[0].toLowerCas
 const briefEN=()=>!!BJ&&(BJ.taal==="en"||BJ.plaats==="Sydney"||BJ.regio==="New South Wales");
 const SK_EN={engels:"English",nederlands:"Dutch",duits:"German",frans:"French",klantcontact:"customer service",onderhandelen:"negotiation",planning:"planning",gastvrijheid:"hospitality",leidinggeven:"leadership",secretariaat:"administrative support","data-analyse":"data analysis","wet- en regelgeving":"regulatory knowledge",projectmanagement:"project management",stakeholdermanagement:"stakeholder management",boekhouden:"bookkeeping",lesgeven:"teaching","rijbewijs b":"a driver's licence",verandermanagement:"change management",beleidsadvies:"policy advice",contracten:"contract management","juridisch advies":"legal advice",procederen:"litigation",arbeidsrecht:"employment law",heftruck:"forklift certification",koken:"cooking",kassa:"cash handling"};
 const skEN=s=>SK_EN[s.toLowerCase()]||s;
+/* Vertalen van eigen antwoorden naar Engels: eerst de vertaler in de browser (blijft op je apparaat), anders via de eigen Google-koppeling. Er wordt niets opgeslagen. */
+const VERT={};
+function lijktNL(t){t=" "+(t||"").toLowerCase()+" ";const nl=(t.match(/\s(ik|de|het|een|en|van|met|voor|bij|heb|heeft|wij|we|mijn|niet|ook|op|die|dat|deze|was|als|om|te|naar|zijn|werd|kan|wil|graag|veel|ervaring|opleiding|studie)\s/g)||[]).length;
+  const en=(t.match(/\s(i|the|a|and|of|with|for|at|have|has|my|not|also|on|that|this|was|as|to|is|are|experience)\s/g)||[]).length;return nl>0&&nl>=en;}
+async function naarEngels(t){
+  t=(t||"").trim();if(!t||VERT[t])return;
+  let en=null;
+  const tijd=(pr,ms)=>Promise.race([pr,new Promise((_,nee)=>setTimeout(()=>nee(new Error("tijd")),ms))]);
+  try{if(window.Translator){const av=await tijd(Translator.availability({sourceLanguage:"nl",targetLanguage:"en"}),3000);if(av==="available"){const tr=await tijd(Translator.create({sourceLanguage:"nl",targetLanguage:"en"}),5000);en=await tijd(tr.translate(t),8000);}}}catch(e){}
+  if(!en){try{const r=await tijd(fetch(LOG_URL+"?vertaal="+encodeURIComponent(t.slice(0,1500))),12000);const j=await r.json();en=(j&&j.en)||null;}catch(e){}}
+  if(en&&en.trim()&&en.trim()!==t)VERT[t]=en.trim();
+}
+async function vertaalBrief(){
+  const velden=[P.eigen,P.werk,P.project].filter(x=>x&&x.trim()&&lijktNL(x));
+  const kort=[P.opl,P.functie].filter(x=>x&&x.trim()&&!/^hotelschool$/i.test(x.trim())&&/[a-z]/i.test(x)&&lijktNL(" "+x+" ik "));
+  const todo=[...velden,...kort].map(x=>x.trim()).filter(x=>!VERT[x]);
+  if(!todo.length)return false;
+  for(const t of todo)await naarEngels(t);
+  return true;
+}
 function maakBriefEN(){
+  const T=s=>{s=(s||"").trim();return VERT[s]||s;};
   const j=BJ,form=P.toon==="formeel",kort=P.toon==="kort";
   const nu=new Date().toLocaleDateString("en-AU",{day:"numeric",month:"long",year:"numeric"});
   const RZ={missie:`${j.org}'s mission really speaks to me`,producten:`I am genuinely excited about what ${j.org} makes and delivers`,groei:`I see plenty of room to grow at ${j.org}`,
@@ -2512,20 +2537,20 @@ function maakBriefEN(){
   const eis=(j.eisen||[]).filter(e=>e.k).map(e=>e.k.toLowerCase());
   const sk=P.skills.slice(0,4),match=sk.filter(s=>eis.includes(s.toLowerCase())).map(skEN),rest=sk.filter(s=>!eis.includes(s.toLowerCase())).map(skEN);
   const and=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
-  const opl=(P.opl||"").trim().replace(/^hotelschool$/i,"Hotel Management");
+  const opl=(/^hotelschool$/i.test((P.opl||"").trim())?"Hotel Management":T(P.opl));
   const p1=[],p2=[],p3=[];
   p1.push(form?kies([`I read your vacancy for the position of ${j.titel} at ${j.org} with great interest.`,`I am pleased to apply for the role of ${j.titel} at ${j.org} in ${j.plaats}.`])
               :kies([`When I saw your opening for a ${j.titel}, I knew straight away: this is the job I want.`,`I came across your ${j.titel} role and started writing right away.`]));
   if(reds.length) p1.push(zin(`This role suits me well, because ${and(reds)}`));
-  if(P.eigen.trim()) p1.push(zin(P.eigen));
+  if(P.eigen.trim()) p1.push(zin(T(P.eigen)));
   if(opl) p2.push(P.oplStatus==="bezig"?zin(`I am currently studying ${opl}`):zin(`I hold a degree in ${opl}`));
   if(P.geenWerk) p2.push("I do not have paid work experience yet, but I bring plenty of energy and a strong willingness to learn.");
-  else if(P.functie.trim()){p2.push(zin(`In my role as ${P.functie.trim().replace(/\bassistent\b/i,"Assistant").replace(/\bmedewerker\b/i,"Associate")}${P.werkgever.trim()?` at ${P.werkgever.trim()}`:""} I have gained valuable experience`));if(P.werk.trim()&&!kort)p2.push(zin(P.werk));}
+  else if(P.functie.trim()){p2.push(zin(`In my role as ${T(P.functie).replace(/\bassistent\b/i,"Assistant").replace(/\bmedewerker\b/i,"Associate")}${P.werkgever.trim()?` at ${P.werkgever.trim()}`:""} I have gained valuable experience`));if(P.werk.trim()&&!kort)p2.push(zin(T(P.werk)));}
   if(A.visum==="ja"&&(j.plaats==="Sydney"||j.regio==="New South Wales")) p2.push("I already hold a valid Australian work visa, so I have full working rights and can start without sponsorship.");
   if(match.length) p3.push(zin(`I bring ${and(match)}, exactly what you are looking for in this role`));
   if(rest.length) p3.push(zin(`${match.length?"In addition, I offer":"I offer"} ${and(rest)}`));
   if((A.sterk||[]).length) p3.push(zin(`People describe me as ${and(A.sterk.map(s=>ST[s]||s))}`));
-  if(P.project.trim()) p3.push("A project I am proud of: "+zin(kort?(P.project.match(/^[^.!?]*[.!?]?/)||[P.project])[0]:P.project));
+  if(P.project.trim()) p3.push("A project I am proud of: "+(()=>{const pr=T(P.project);return zin(kort?(pr.match(/^[^.!?]*[.!?]?/)||[pr])[0]:pr);})());
   const slot=form?`I would welcome the opportunity to discuss in an interview what I can contribute to ${j.org}.`:kies([`I would love to tell you more in a conversation. I hope to hear from you soon!`,`Keen to meet? I look forward to hearing from you!`]);
   let paras=kort?[p1.join(" "),[...p2,...p3].join(" "),slot]:[p1.join(" "),p2.join(" "),p3.join(" "),slot];
   paras=paras.filter(x=>x.trim());
