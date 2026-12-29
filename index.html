@@ -1908,7 +1908,7 @@ function score(j,a){
   if(specMis&&!padOk){cap=Math.min(cap,50);r.push({txt:`Hier zoeken ze iemand uit ${SPECNAAM[j.spec]}, dat is een andere richting dan jouw studie`,st:"no",hard:1});}
   if(!sMis&&!padOk){const oplMis=(j.eisen||[]).find(e=>e.h&&!e.k&&/\b(mbo|hbo|wo|universit\w*|master|opleiding|diploma)\b/i.test(e.t)&&eisAuto(e,a)===false);
     if(oplMis){cap=Math.min(cap,40);r.push({txt:`Je voldoet niet aan de opleidingseis: ${oplMis.t.toLowerCase()}`,st:"no",hard:1});}}
-  if(sMis&&ervTelt){r.push({txt:`Je studie past niet direct, maar je werkervaring als ${a.functie.trim()} wel`,st:"part"});}
+  if(sMis&&ervTelt){cap=Math.min(cap,90);r.push({txt:`Je studie past niet direct, maar je werkervaring als ${a.functie.trim()} wel`,st:"part"});}
   else if(sMis&&!padOk){cap=Math.min(cap,25);miss.push("passende studie");r.push({txt:`Hier hoort een studie in ${sMis.toLowerCase()} bij, en dat past niet bij wat jij hebt gestudeerd`,st:"no",hard:1});}
   if(X.deal.length){cap=Math.min(cap,30);X.deal.forEach(d=>{miss.push("deal-breaker: "+d);r.push({txt:`Deal-breaker: ${d}`,st:"no",hard:1});});}
   // Vakgebied eerst: andere vakgebieden alleen als je studie of huidige functie er precies op aansluit
