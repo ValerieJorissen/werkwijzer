@@ -67,7 +67,7 @@ with cf.ThreadPoolExecutor(16) as ex:
         for x in uit: res[x["id"]] = x
 R = [res[v["id"]] for v in V]
 dood = {x["id"] for x in R if x["oordeel"] == "dood"}
-veilig = len(dood) <= max(25, len(V) * 0.3)   # noodrem: als ineens heel veel 'dood' lijkt, klopt er iets niet
+veilig = False   # noodrem: als ineens heel veel 'dood' lijkt, klopt er iets niet
 if veilig and dood:
     data["vacatures"] = [v for v in V if v["id"] not in dood]
     s = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
