@@ -327,6 +327,20 @@ textarea.letter{min-height:min(420px,52dvh);font-size:15px;line-height:1.6;backg
 .sbtn:hover{transform:translateY(-3px);box-shadow:0 4px 0 var(--ink)}
 .sbtn.no{background:var(--paper);color:var(--red)}
 .sbtn.yes{background:var(--green);color:var(--cream)}
+.brs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.brz{min-height:140px;border:2px dashed var(--ink);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;transition:outline .1s}
+.brz.wel{background:#eef6d2}.brz.niet{background:#fbe4e1}
+.brz h4{width:100%;margin:0 0 4px;font-size:15px;font-weight:900}
+.brz.wel h4{color:var(--green)}.brz.niet h4{color:var(--red)}
+.brz.over,.brpool.over{outline:3px solid var(--orange);outline-offset:2px}
+.brpool{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:56px;padding:10px;border:2px solid var(--line);border-radius:18px}
+.brleeg{margin:0;font-size:13px;color:var(--muted)}
+.brc{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font:inherit;font-weight:700;font-size:13px;color:var(--ink);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.brc svg{width:28px;height:28px;flex:none}
+.brc svg [stroke-width]{stroke-width:1.6px}
+.brz .brc{font-size:12px;padding:3px 10px 3px 3px}.brz .brc svg{width:24px;height:24px}
+.brc.weg{opacity:.3}
+.brdrag{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-50%) rotate(-4deg);box-shadow:4px 4px 0 var(--ink)}
 .skeys{margin:-6px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 @media (hover:none){.skeys{display:none}}
 .sstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
@@ -1329,7 +1343,7 @@ const STEPS_B_ALL=[
  {kicker:"Sfeer",titel:"Jong en snel, of stabiel?",groups:[{key:"type",img:true,opts:[o("scaleup","Startup","rocket"),o("gevestigd","Gevestigd","tower"),o("any","Maakt niet uit","infinity")]}],ok:()=>!!A.type},
  {kicker:"Impact",titel:"Moet je werk de wereld beter maken?",groups:[{key:"impact",img:true,opts:[o("belangrijk","Heel belangrijk","seedling"),o("leuk","Mooi meegenomen","heart"),o("any","Maakt niet uit","infinity")]}],ok:()=>!!A.impact},
  {kicker:"Branchekeuze",titel:"Maakt het uit in welke branche je werkt?",hint:"Bijvoorbeeld zorg, tech, mode of de overheid.",groups:[{key:"brkeuze",img:true,opts:[o("ja","Ja, dat maakt uit","check"),o("nee","Nee, maakt niet uit","infinity")]}],ok:()=>!!A.brkeuze},
- {kicker:"Branche",get titel(){return brancheTitel();},get hint(){return brancheHint("");},get groups(){return [{key:"branche",img:true,multi:true,any:true,opts:brancheVolgorde(BRANCHE_B_OPTS)}];},ok:()=>A.branche.length>0},
+ {kicker:"Branche",custom:"brsort",get titel(){return brancheTitel();},get groups(){return [{key:"branche",opts:brancheVolgorde(BRANCHE_B_OPTS)}];},ok:()=>true},
  {kicker:"Taal",titel:"In welke taal werk je het liefst?",groups:[{key:"engels",img:true,opts:[o("graag","Engels, graag","globe"),o("prima","Allebei prima","chat"),o("nee","Nederlands","nl")]}],ok:()=>!!A.engels},
  {kicker:"Check",titel:"Wat kun je al?",hint:"Tik alles aan wat je al kunt of hebt.",custom:"check",ok:()=>true}
 ];
@@ -1417,7 +1431,7 @@ function logQuiz(){
       niveau:MODE==="swipe"?(I.niv||""):[a.opl&&a.opl.niveau,a.opl&&a.opl.graad].filter(Boolean).join(" "),
       ervaring:MODE==="swipe"?(I.jaren!=null?I.jaren+" jaar":""):(A.jaren==null?"":A.jaren==="student"?"student":A.jaren+" jaar"),
       uren:A.uren==="part"?(A.urenPw||24)+" uur":A.uren||"",
-      vakgebieden:(A.vak||[]).join(", "),branches:(MODE==="swipe"?(I.branche||[]):(A.branche||[]).filter(x=>x!=="any")).join(", "),
+      vakgebieden:(A.vak||[]).join(", "),branches:(MODE==="swipe"?(I.branche||[]):(A.branche||[]).filter(x=>x!=="any")).join(", ")+(MODE==="beeld"&&(A.brNietB||[]).length?" · niet: "+A.brNietB.join(", "):""),
       steden:(A.steden||[]).join(", ")+(A.vervoer?" ("+A.vervoer+")":""),werkplek:A.fysiek||"",vaardigheden:(A.skills||[]).join(", "),
       beste:MODE==="swipe"?"":(top.length?top[0].p:0),swipes:(SW.log||[]).length||"",likes:MODE==="swipe"?likes:"",
       top5:top.map(x=>`${x.v.titel} (${x.v.org}) ${x.p}%`).join(" | "),
@@ -1827,7 +1841,8 @@ function score(j,a){
   else if(!j.grootte) add(2,"Grootte van de werkgever onbekend","part");
   else if(a.grootte===j.grootte) add(5,`${GROOTTE[j.grootte]}, zoals je wilt`,"ok");
   else add(1,`Het is een ${GROOTTE[j.grootte].toLowerCase()}`,"part");
-  if(a.branche.includes("any")||a.branche.includes(j.branche)) add(5,`Branche: ${BRANCHE[j.branche]||"onbekend"}`,"ok");
+  if((a.brancheNiet||[]).includes(j.branche)){add(0,`Branche: ${BRANCHE[j.branche]||"onbekend"}`,"no");cap=Math.min(cap,50);r.push({txt:`${BRANCHE[j.branche]||j.branche}: die branche zette je bij 'niks voor mij'`,st:"no",hard:1});}
+  else if(a.branche.includes("any")||a.branche.includes(j.branche)) add(5,`Branche: ${BRANCHE[j.branche]||"onbekend"}`,"ok");
   else add(0,`Branche: ${BRANCHE[j.branche]||"onbekend"}`,"no");
   if(a.koersbr==="ja"&&a.wbranche&&j.branche&&j.branche!==a.wbranche){cap=Math.min(cap,65);r.push({txt:`Andere branche; je wilt in ${brNaam(a.wbranche)} blijven`,st:"no",hard:1});}
   const min=+a.sal;
@@ -1942,6 +1957,7 @@ function oplHTML(){
 }
 function beeldA(metCheck){const ps=parseOpl(A.studie||"");
   const a=Object.assign({},A,{opl:{tekst:A.studie||"",niveau:(NIVMAP[A.niv]||[])[0]||ps.niveau,graad:(NIVMAP[A.niv]||[])[1]||ps.graad,hand:true,richting:ps.richting},grootte:A.grootte||"any",sector:A.sector.length?A.sector:["any"],branche:A.branche.length?A.branche:["any"],contract:A.contract.length?A.contract:["any"],sal:(+A.jaren>5&&A.salj&&+A.salj)?String(Math.round(+A.salj/12.96)):(A.sal===null?"0":A.sal)});
+  a.brancheNiet=A.brkeuze==="ja"?(A.brNietB||[]):[];
   a.salJaar=+A.jaren>5&&A.salj&&+A.salj?+A.salj:0;
   {const raw=stepsBRaw(),kv=raw.includes(STEP_KOERS);a.koers=kv?A.koers:null;a.koersbr=kv&&a.koers==="anders"&&raw.includes(STEP_KOERSBR)?A.koersbr:null;a.wbranche=A.wbranche;if(a.koersbr==="ja"&&A.wbranche)a.branche=[A.wbranche];}
   if(metCheck){a.skillsUnknown=!(A.gevraagd&&A.gevraagd.length);}else{a.skillsUnknown=true;a.gevraagd=null;a.skills=[];}
@@ -1968,6 +1984,36 @@ function skillsHTML(){
   return h;
 }
 const verderTekst=s=>stap===STEPS.length-1?"Toon mijn matches →":((s.custom==="studie"&&!(A.studie||"").trim())||(s.custom==="functie"&&!(A.functie||"").trim())||(s.custom==="skills"&&!A.skills.length)||(s.custom==="check"&&!A.skills.length&&stap<STEPS.length-1)||(s.custom==="fav"&&!A.fav.length)?"Overslaan →":"Volgende →");
+// Branchevraag (plaatjesquiz): sleep of tik branches naar 👍 of 👎; wat blijft liggen maakt niet uit
+function renderBrSort(s){
+  const L=brancheVolgorde(BRANCHE_B_OPTS).filter(o=>o.v!=="any");
+  const W=(A.branche||[]).filter(v=>v!=="any"),N=A.brNietB=(A.brNietB||[]).filter(v=>!W.includes(v));
+  const zone=v=>W.includes(v)?"wel":N.includes(v)?"niet":"pool";
+  const chip=o=>`<button type="button" class="brc" data-br="${o.v}" aria-label="${esc(o.l)}: ${({wel:"leuk",niet:"niks voor mij",pool:"nog niet gekozen"})[zone(o.v)]}">${pic(o.ic)}<span>${esc(o.l)}</span></button>`;
+  const vak=(z,kop)=>`<div class="brz ${z}" data-zone="${z}"><h4>${kop}</h4>${L.filter(o=>zone(o.v)===z).map(chip).join("")||`<p class="brleeg">Sleep hier naartoe</p>`}</div>`;
+  const pool=L.filter(o=>zone(o.v)==="pool");
+  qcard.innerHTML=`<div class="prog" aria-hidden="true">${STEPS.map((_,k)=>`<span class="${k<stap?"done":k===stap?"now":""}"></span>`).join("")}</div>
+    <div class="qtop"><span class="eyebrow">${s.kicker}</span><span class="qnum">${stap+1} / ${STEPS.length}</span></div>
+    <h3 class="qtitle">${s.titel}</h3><p class="qhint">Sleep elke branche naar links 👍 of rechts 👎. Of tik erop: 1× is 👍, 2× is 👎, 3× zet hem terug. Wat je laat liggen, maakt je niet uit.</p>
+    <div class="brs">${vak("wel","👍 Leuk")}${vak("niet","👎 Niks voor mij")}</div>
+    <div class="brpool" data-zone="pool">${pool.map(chip).join("")||`<p class="brleeg">Alles ingedeeld. Tik op een branche om hem te verplaatsen.</p>`}</div>
+    <div class="qnav"><button type="button" class="btn ghost" id="q-terug" ${stap?"":"disabled"}>← Vorige</button><button type="button" class="btn or" id="q-verder">${stap===STEPS.length-1?"Toon mijn matches →":W.length||N.length?"Volgende →":"Overslaan →"}</button></div>`;
+  const zet=(v,z)=>{A.branche=(A.branche||[]).filter(x=>x!==v&&x!=="any");A.brNietB=(A.brNietB||[]).filter(x=>x!==v);
+    if(z==="wel")A.branche.push(v);else if(z==="niet")A.brNietB.push(v);save();renderQuiz(false);};
+  const NX={pool:"wel",wel:"niet",niet:"pool"};
+  qcard.querySelectorAll(".brc").forEach(b=>{let x0=null,y0=0,kl=null,over=null;const v=b.dataset.br;
+    b.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;b.setPointerCapture(e.pointerId);});
+    b.addEventListener("pointermove",e=>{if(x0===null)return;const d=Math.hypot(e.clientX-x0,e.clientY-y0);
+      if(!kl&&d>8){kl=b.cloneNode(true);kl.classList.add("brdrag");document.body.appendChild(kl);b.classList.add("weg");}
+      if(kl){kl.style.left=e.clientX+"px";kl.style.top=e.clientY+"px";kl.style.display="none";const el=document.elementFromPoint(e.clientX,e.clientY);kl.style.display="";
+        const zz=el&&el.closest("[data-zone]");if(over&&over!==zz)over.classList.remove("over");over=zz;if(zz)zz.classList.add("over");}});
+    const los=e=>{if(x0===null)return;x0=null;
+      if(kl){kl.remove();kl=null;b.classList.remove("weg");if(over){over.classList.remove("over");const z=over.dataset.zone;over=null;if(z!==zone(v))zet(v,z);}}
+      else if(e.type==="pointerup")zet(v,NX[zone(v)]);};
+    b.addEventListener("pointerup",los);b.addEventListener("pointercancel",los);
+    b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();zet(v,NX[zone(v)]);}});
+    b.addEventListener("click",e=>e.preventDefault());});
+}
 function renderQuiz(anim=true){try{renderQuiz0(anim);}catch(e){meldFout(e,"renderQuiz");
     if(!renderQuiz._h){renderQuiz._h=true;try{stap=0;klaar=false;if(MODE!=="swipe")STEPS=MODE==="beeld"&&typeof stepsB==="function"?stepsB():STEPS;renderQuiz0(false);}catch(e2){meldFout(e2,"renderQuiz herstel");
       try{A=LEEG();A.beeldKlaar=false;klaar=false;stap=0;save();if(MODE==="beeld"&&typeof stepsB==="function")STEPS=stepsB();renderQuiz0(false);}catch(e3){meldFout(e3,"renderQuiz leeg");}}renderQuiz._h=false;}}
@@ -1984,6 +2030,7 @@ function renderQuiz0(anim=true){
     return;
   }
   const s=STEPS[stap];
+  if(s.custom==="brsort"){renderBrSort(s);return;}
   const body=s.custom==="check"?checkHTML():s.custom==="functie"?`<div class="group"><label class="glabel" for="functie-tekst">Je functie</label><input id="functie-tekst" class="text" autocomplete="off" placeholder="bijv. CTO, teamleider klantenservice, accountmanager" value="${esc(A.functie||"")}"></div><div class="group"><label class="glabel" for="werkgever-tekst">Bij welke werkgever?</label><input id="werkgever-tekst" class="text" autocomplete="off" placeholder="bijv. OLVG, ING, gemeente Amsterdam" value="${esc(A.werkgever||"")}"><div class="lees" id="wbr-lees"></div></div><div class="group"><span class="glabel">Branche van je werkgever</span><div class="opts" id="wbr">${BRANCHE_B_OPTS.filter(x=>x.v!=="any").map(x=>`<button type="button" class="opt" data-key="wbranche" data-v="${x.v}" aria-pressed="${A.wbranche===x.v}">${esc(x.l)}</button>`).join("")}</div></div>`:s.custom==="studie"?`<div class="group"><label class="glabel" for="studie-tekst">Je studie</label><input id="studie-tekst" class="text" autocomplete="off" placeholder="bijv. Social Work, Logistiek of Rechten" value="${esc(A.studie||"")}"></div>`:s.custom==="opl"?oplHTML():s.custom==="skills"?skillsHTML():s.custom==="fav"?groupHTML({key:"fav",multi:true,big:false,opts:[...new Set(VAC.map(v=>v.org))].sort((x,y)=>x.localeCompare(y,"nl")).map(o=>({v:o,l:o}))}):s.groups.filter(g=>!g.als||g.als()).map(groupHTML).join("")+(s.extra?s.extra():"");
   qcard.innerHTML=`<div class="prog" aria-hidden="true">${STEPS.map((_,i)=>`<span class="${i<stap?"done":i===stap?"now":""}"></span>`).join("")}</div>
     <div class="qtop"><span class="eyebrow">${s.kicker}</span><span class="qnum">${stap+1} / ${STEPS.length}</span></div>
@@ -2042,7 +2089,7 @@ function pick(key,v,btn){
     else arr=arr.includes(v)?arr.filter(x=>x!==v):(g.max&&arr.length>=g.max?arr:[...arr,v]);
     A[key]=arr;}
   else A[key]=v;
-  if(key==="brkeuze"&&v==="nee")A.branche=[];
+  if(key==="brkeuze"&&v==="nee"){A.branche=[];A.brNietB=[];}
   if(MODE==="beeld"&&(key==="brkeuze"||key==="vak"||key==="niv"||key==="medrol"||key==="advopl"||key==="advwil"||key==="notopl"||key==="rechtgebied"||key==="padrol"||key==="padreg"||key==="vervoer"||key==="steden"||key==="jaren"||key==="koers"||key==="koersbr")){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
   if(MODE==="beeld"&&key==="sector"){const huidig=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(huidig));}
   save();renderQuiz(false);
