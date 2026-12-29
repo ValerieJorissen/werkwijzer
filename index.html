@@ -659,6 +659,7 @@ body.v-swipen #view-match>.hero,body.v-swipen #view-match>.marq,body.v-swipen #v
       <div class="field"><label for="f-stad">Stad</label><select id="f-stad"></select></div>
       <div class="field"><label for="f-vak">Vakgebied</label><select id="f-vak"></select></div>
       <div class="field"><label for="f-uren">Uren</label><select id="f-uren"><option value="">Alle</option><option value="16">Tot 16 uur</option><option value="24">Tot 24 uur</option><option value="part">Parttime (tot 32 uur)</option><option value="full">Fulltime</option><option value="zzp">Freelance / zzp</option><option value="project">Op projectbasis</option></select></div>
+      <div class="field"><label for="f-sal">Salaris</label><select id="f-sal"><option value="">Alle salarissen</option><option value="30000">Vanaf € 30.000 per jaar</option><option value="40000">Vanaf € 40.000 per jaar</option><option value="50000">Vanaf € 50.000 per jaar</option><option value="60000">Vanaf € 60.000 per jaar</option><option value="70000">Vanaf € 70.000 per jaar</option><option value="80000">Vanaf € 80.000 per jaar</option><option value="90000">Vanaf € 90.000 per jaar</option><option value="100000">Vanaf € 100.000 per jaar</option></select></div>
       <div class="field"><label for="f-sector">Werkgever</label><select id="f-sector"></select></div>
       <div class="field"><label for="f-sort">Sorteren</label><select id="f-sort"></select></div>
     </form>
@@ -1964,7 +1965,8 @@ function beeldA(metCheck){const ps=parseOpl(A.studie||"");
   return a;}
 function checkHTML(){
   const a=beeldA(false);
-  const top=VAC.map(j=>({j,p:score(j,a).pct})).filter(x=>(x.j.eisen||[]).some(e=>e.k)).sort((x,y)=>y.p-x.p).slice(0,20);
+  const eigenVak=(A.vak||[]).filter(v=>VAKKEN[v]);
+  const top=VAC.filter(j=>!eigenVak.length||eigenVak.includes(j.vak)).map(j=>({j,p:score(j,a).pct})).filter(x=>(x.j.eisen||[]).some(e=>e.k)).sort((x,y)=>y.p-x.p).slice(0,20);
   const tel={};top.forEach(({j})=>(j.eisen||[]).filter(e=>e.k).forEach(e=>{tel[e.k]=(tel[e.k]||0)+(e.h?2:1);}));
   const alle=Object.keys(tel).sort((x,y)=>tel[y]-tel[x]||x.localeCompare(y,"nl")).filter(k=>k.toLowerCase()!=="nederlands").slice(0,30);
   const h=alle.length?`<div class="group"><div class="opts">${alle.map(k=>`<button type="button" class="opt" data-key="skills" data-v="${esc(k)}" aria-pressed="${A.skills.includes(k)}">${esc(k)}</button>`).join("")}</div></div>`:"";
@@ -2284,28 +2286,29 @@ function renderResults0(){
 }
 
 /* ---------- Alle vacatures ---------- */
-const F={q:"",stad:"",vak:"",uren:"",sector:"",sort:"sluit"};
+const F={q:"",stad:"",vak:"",uren:"",sal:"",sector:"",sort:"sluit"};
 function vulFilters(){
   const steden=[...new Set(VAC.map(v=>v.plaats))].sort();
   $("#f-stad").innerHTML=`<option value="">Alle steden</option>`+steden.map(s=>`<option>${esc(s)}</option>`).join("");
   const vk=[...new Set(VAC.map(v=>v.vak))];
   $("#f-vak").innerHTML=`<option value="">Alle vakgebieden</option>`+Object.entries(VAKKEN).filter(([k])=>vk.includes(k)).map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
   $("#f-sector").innerHTML=`<option value="">Alle werkgevers</option>`+Object.entries(SECTOR).map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
-  [["f-q","q"],["f-stad","stad"],["f-vak","vak"],["f-uren","uren"],["f-sector","sector"],["f-sort","sort"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{F[k]=e.target.value;renderVac();}));
+  [["f-q","q"],["f-stad","stad"],["f-vak","vak"],["f-uren","uren"],["f-sal","sal"],["f-sector","sector"],["f-sort","sort"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{F[k]=e.target.value;renderVac();}));
 }
 function renderVac(){
-  $("#f-sort").innerHTML=`<option value="sluit">Sluit binnenkort</option><option value="az">Functie A–Z</option>`+(klaar?`<option value="match">Beste match</option>`:"");
+  $("#f-sort").innerHTML=`<option value="sluit">Sluit binnenkort</option><option value="az">Functie A–Z</option><option value="sal">Hoogste salaris</option>`+(klaar?`<option value="match">Beste match</option>`:"");
   if(F.sort==="match"&&!klaar)F.sort="sluit";
   $("#f-sort").value=F.sort;
   const q=F.q.trim().toLowerCase();
   let list=VAC.filter(v=>(!q||[v.titel,v.org,v.plaats,...(v.skills||[])].join(" ").toLowerCase().includes(q))
-    &&(!F.stad||v.plaats===F.stad)&&(!F.vak||v.vak===F.vak)&&(!F.sector||v.sector===F.sector)
+    &&(!F.stad||v.plaats===F.stad)&&(!F.vak||v.vak===F.vak)&&(!F.sector||v.sector===F.sector)&&(!F.sal||(v.sal&&v.sal[1]*12.96>=+F.sal))
     &&(!F.uren||(F.uren==="zzp"?kenmerk(v).contract==="freelance":F.uren==="project"?["project","freelance"].includes(kenmerk(v).contract):v.uren&&(F.uren==="part"?v.uren[0]<=32:F.uren==="full"?v.uren[1]>=32:v.uren[0]<=+F.uren)))).map(v=>({v,m:klaar?matchFor(v):null}));
   if(F.sort==="match") list.sort((x,y)=>(y.m.pct-x.m.pct)||((y.m.raw||0)-(x.m.raw||0)));
   else if(F.sort==="az") list.sort((x,y)=>x.v.titel.localeCompare(y.v.titel,"nl"));
+  else if(F.sort==="sal") list.sort((x,y)=>((y.v.sal||[0,0])[1]-(x.v.sal||[0,0])[1]));
   else list.sort((x,y)=>(x.v.sluit||"9999").localeCompare(y.v.sluit||"9999"));
   $("#v-count").textContent=list.length;
-  $("#v-note").textContent=klaar?"Je matchscore staat bij elke vacature.":"Doe de quiz om bij elke vacature je matchscore te zien.";
+  $("#v-note").textContent=(klaar?"Je matchscore staat bij elke vacature.":"Doe de quiz om bij elke vacature je matchscore te zien.")+(F.sal?" Vacatures zonder salaris laten we bij dit salarisfilter weg.":"");
   $("#grid").innerHTML=list.length?list.map(x=>card(x.v,x.m,false)).join(""):`<div class="empty">Geen vacatures met deze filters. Probeer een andere stad of maak je zoekterm korter.</div>`;
   rings($("#grid"));
 }
