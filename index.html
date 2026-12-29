@@ -1334,7 +1334,7 @@ const STEPS_B_ALL=[
    bind:()=>{const r=$("#uren-pw");if(!r)return;if(!A.urenPw){A.urenPw=24;save();}r.addEventListener("input",()=>{A.urenPw=+r.value;const l=$("#uren-lbl");l.textContent=A.urenPw+" uur";l.classList.remove("bump");void l.offsetWidth;l.classList.add("bump");$("#uren-dag").textContent=Math.round(A.urenPw/8)+" dagen per week";save();});},
    ok:()=>!!A.uren},
  {kicker:"Werktijden",titel:"Avonden en weekenden werken?",groups:[{key:"diensten",img:true,opts:[o("ja","Geen probleem","moon"),o("soms","Af en toe","sunmoon"),o("nee","Liever overdag","sun")]}],ok:()=>!!A.diensten},
- {kicker:"Vervoer",titel:"Hoe ga je het liefst naar je werk?",groups:[{key:"vervoer",img:true,opts:[o("fiets","Op de fiets","bike"),o("trein","Met de trein of OV","train"),o("auto","Met de auto","car")]}],ok:()=>!!A.vervoer},
+ {kicker:"Vervoer",titel:"Hoe ga je het liefst naar je werk?",groups:[{key:"vervoer",img:true,opts:[o("fiets","Op de fiets","bike"),o("trein","Met de trein of OV","train"),o("auto","Met de auto","car"),o("any","Maakt niet uit","infinity")]}],ok:()=>!!A.vervoer},
  {kicker:"Locatie",titel:"In welke stad?",hint:"Kies er zoveel je wilt.",groups:[{key:"steden",img:true,multi:true,any:true,opts:[o("Amsterdam","Amsterdam","canal"),o("Rotterdam","Rotterdam","erasmus"),o("Den Haag","Den Haag","denhaag"),o("Utrecht","Utrecht","dom"),o("Haarlem","Haarlem","kerk"),o("Hoofddorp","Hoofddorp","vliegtuig"),o("Amstelveen","Amstelveen","bos"),o("Leiden","Leiden","molen"),o("Almere","Almere","almere"),o("Breda","Breda","kasteel"),o("Sydney","Sydney (Australië)","opera"),o("any","Maakt niet uit","map")]},{key:"visum",label:"Heb je al een werkvisum voor Australië?",als:()=>(A.steden||[]).includes("Sydney"),opts:[{v:"ja",l:"Ja, heb ik al"},{v:"nee",l:"Nog niet"}]}],ok:()=>A.steden.length>0},
  {kicker:"Onderweg",titel:"Ben je graag op pad?",groups:[{key:"reizen",img:true,opts:[o("graag","Graag op pad","pin"),o("soms","Af en toe","bike"),o("nee","Liever op één plek","house")]}],ok:()=>!!A.reizen},
  {kicker:"Leidinggeven",titel:"Wil je de leiding hebben?",groups:[{key:"leiding",img:true,opts:[o("ja","Ja, graag","crown"),o("later","Misschien later","seedling"),o("nee","Liever niet","person")]}],ok:()=>!!A.leiding},
@@ -1827,7 +1827,7 @@ function score(j,a){
   else if(j.vorm==="remote") add(12,"Thuiswerk, dus plaats maakt niet uit","ok");
   else if(j.plaats==="Heel Nederland") add(7,"Standplaats door heel Nederland, in overleg","part");
   else if(a.steden.includes(j.plaats)) add(12,`${j.plaats} staat in je lijst`,"ok");
-  else if((isMedTekst(a.opl&&a.opl.tekst||a.studie)||a.vervoer==="auto")&&(()=>{const d=a.steden.map(s=>[s,afstand(s,j.plaats)]).filter(x=>x[1]!=null).sort((x,y)=>x[1]-y[1])[0];if(d&&d[1]<=30){add(12,`${j.plaats} ligt ${d[1]} km van ${d[0]}`,"ok");return true;}if(d){add(0,`${j.plaats} ligt ${d[1]} km van ${d[0]}`,"no");stadCap=Math.min(stadCap,40);r.push({txt:`${j.plaats} ligt meer dan 30 km van de omgeving die je koos`,st:"no",hard:1});return true;}return false;})());
+  else if((isMedTekst(a.opl&&a.opl.tekst||a.studie)||a.vervoer==="auto"||a.vervoer==="any")&&(()=>{const d=a.steden.map(s=>[s,afstand(s,j.plaats)]).filter(x=>x[1]!=null).sort((x,y)=>x[1]-y[1])[0];if(d&&d[1]<=30){add(12,`${j.plaats} ligt ${d[1]} km van ${d[0]}`,"ok");return true;}if(d){add(0,`${j.plaats} ligt ${d[1]} km van ${d[0]}`,"no");stadCap=Math.min(stadCap,40);r.push({txt:`${j.plaats} ligt meer dan 30 km van de omgeving die je koos`,st:"no",hard:1});return true;}return false;})());
   else if(a.steden.some(s=>PROV[s]===j.regio)){add(6,`${j.plaats} ligt in de buurt (${j.regio})`,"part");if(a.vervoer==="fiets"||a.vervoer==="trein"){stadCap=Math.min(stadCap,65);r.push({txt:`${j.plaats} is niet de stad die je koos`,st:"no",hard:1});}}
   else{add(0,`${j.plaats} ligt buiten je gebied`,"no");stadCap=Math.min(stadCap,(a.vervoer==="fiets"||a.vervoer==="trein")?45:55);r.push({txt:`${j.plaats} is niet de stad die je koos`,st:"no",hard:1});}
   if(!j.vorm) add(3,"Thuiswerken staat niet in de vacature","part");
@@ -1969,7 +1969,10 @@ function checkHTML(){
   const alle=Object.keys(tel).sort((x,y)=>tel[y]-tel[x]||x.localeCompare(y,"nl")).filter(k=>k.toLowerCase()!=="nederlands").slice(0,30);
   const h=alle.length?`<div class="group"><div class="opts">${alle.map(k=>`<button type="button" class="opt" data-key="skills" data-v="${esc(k)}" aria-pressed="${A.skills.includes(k)}">${esc(k)}</button>`).join("")}</div></div>`:"";
   A.gevraagd=[...alle];save();
-  return h||`<p>Voor je beste matches hoeven we niets extra te checken.</p>`;
+  const eigen=A.skills.filter(s=>!alle.includes(s));
+  const typ=`<div class="group"><label class="glabel" for="sk-eigen">Iets anders dat je kunt?</label><div class="addrow"><input id="sk-eigen" class="text" autocomplete="off" placeholder="bijv. Excel, Spaans, rijbewijs B"><button type="button" class="btn" id="sk-add">Toevoegen</button></div>
+    ${eigen.length?`<div class="opts" style="margin-top:10px">${eigen.map(s=>`<button type="button" class="opt x" data-key="skills" data-v="${esc(s)}" aria-pressed="true" aria-label="${esc(s)} verwijderen">${esc(s)}</button>`).join("")}</div>`:""}</div>`;
+  return (h||`<p>Voor je beste matches hoeven we niets extra te checken.</p>`)+typ;
 }
 function skillsHTML(){
   const shown=new Set();const grp=(label,list)=>{list.forEach(s=>shown.add(s));
@@ -2057,7 +2060,7 @@ function renderQuiz0(anim=true){
   if(s.custom==="studie"){const inp=$("#studie-tekst"),upd=()=>{$("#q-verder").textContent=verderTekst(STEPS[stap]);};
     inp.addEventListener("input",()=>{A.studie=inp.value;save();if(MODE==="beeld"){const h=STEPS[stap];STEPS=stepsB();stap=Math.max(0,STEPS.indexOf(h));const pg=document.querySelector(".prog");if(pg)pg.innerHTML=STEPS.map((_,i)=>`<span class="${i<stap?"done":i===stap?"now":""}"></span>`).join("");const qn=document.querySelector(".qnum");if(qn)qn.textContent=`${stap+1} / ${STEPS.length}`;}upd();});upd();}
   if(s.custom==="opl"){const inp=$("#opl-tekst");inp.addEventListener("input",()=>{A.opl.tekst=inp.value;const p=parseOpl(inp.value);A.opl.richting=p.richting;if(p.niveau&&!A.opl.hand)A.opl.niveau=p.niveau;if(!inp.value.trim()&&!A.opl.hand)A.opl.niveau=null;updOpl();save();});updOpl();}
-  if(s.custom==="skills"){const inp=$("#sk-eigen");const addIt=()=>{const v=inp.value.trim();if(v&&!A.skills.some(x=>x.toLowerCase()===v.toLowerCase())){A.skills.push(v);save();renderQuiz(false);$("#sk-eigen").focus();}else inp.value="";};
+  if(s.custom==="skills"||s.custom==="check"){const inp=$("#sk-eigen");const addIt=()=>{const v=inp.value.trim();if(v&&!A.skills.some(x=>x.toLowerCase()===v.toLowerCase())){A.skills.push(v);save();renderQuiz(false);$("#sk-eigen").focus();}else inp.value="";};
     $("#sk-add").onclick=addIt;inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addIt();}});}
 }
 function updWbr(){
