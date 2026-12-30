@@ -1,1856 +1,62 @@
 {
- "datum": "2026-12-29",
- "gecontroleerd": 504,
- "verwijderd": [],
- "noodrem": true,
+ "datum": "2026-12-30",
+ "gecontroleerd": 674,
+ "verwijderd": [
+  "ams-jr-inkoopadviseur",
+  "bunq-head-of-compliance-0712",
+  "crisp-campaign-analyst",
+  "datasnipper-engineering-manager-alwin-agent-runtime",
+  "huisman-mechanical-routing-engineer-1223131"
+ ],
+ "noodrem": false,
  "dood": [
   {
-   "id": "rijks-centralist",
-   "org": "Rijksmuseum",
-   "titel": "Centralist Meldkamer",
-   "url": "https://www.rijksmuseum.nl/nl/werken-bij/vacatures/centralist-meldkamer-pp10--1208523",
-   "status": 200,
-   "eind": "https://www.rijksmuseum.nl/nl/werken-bij/niet-gevonden",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://www.rijksmuseum.nl/nl/werken-bij/niet-gevonden"
-  },
-  {
-   "id": "bunq-chargebacks",
+   "id": "bunq-head-of-compliance-0712",
    "org": "bunq",
-   "titel": "Chargebacks Expert",
-   "url": "https://careers.bunq.com/positions/chargebacks-expert",
+   "titel": "Head of Compliance",
+   "url": "https://careers.bunq.com/positions/head-of-compliance",
    "status": 404,
-   "eind": "https://careers.bunq.com/positions/chargebacks-expert",
+   "eind": "https://careers.bunq.com/positions/head-of-compliance",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   },
   {
-   "id": "okura-guest-relations",
-   "org": "Hotel Okura Amsterdam",
-   "titel": "Guest Relations Officer",
-   "url": "https://www.okurajobs.nl/nl/vacatures/367193-guest-relations-officer---front-office-afdeling-",
+   "id": "huisman-mechanical-routing-engineer-1223131",
+   "org": "Huisman",
+   "titel": "Mechanical Routing Engineer",
+   "url": "https://www.werkenbijhuisman.nl/vacatures/1223131/mechanical-routing-engineer",
+   "status": 404,
+   "eind": "https://www.werkenbijhuisman.nl/vacatures/1223131/mechanical-routing-engineer",
+   "oordeel": "dood",
+   "reden": "pagina bestaat niet (HTTP 404)"
+  },
+  {
+   "id": "ams-jr-inkoopadviseur",
+   "org": "Gemeente Amsterdam",
+   "titel": "Junior inkoopadviseur Bedrijfsvoering",
+   "url": "https://werkenbij.amsterdam.nl/vacatures/junior-inkoopadviseur-bedrijfsvoering-3060e5fd-83b3-41e8-b210-60a3847d0f45",
    "status": 200,
-   "eind": "https://www.okurajobs.nl/nl/404?aspxerrorpath=/nl/vacatures/367193-guest-relations-officer---front-office-afdeling-",
+   "eind": "https://werkenbij.amsterdam.nl/niet-gevonden",
    "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://www.okurajobs.nl/nl/404?aspxerrorpath=/nl/vacatures/367193-guest-relations-officer---front-office-afdeling-"
+   "reden": "stuurt door naar overzicht/homepage: https://werkenbij.amsterdam.nl/niet-gevonden"
   },
   {
-   "id": "ss-productdev",
-   "org": "Scotch & Soda",
-   "titel": "Product Developer Menswear & Kidswear",
-   "url": "https://scotchsoda.homerun.co/product-developer",
+   "id": "datasnipper-engineering-manager-alwin-agent-runtime",
+   "org": "DataSnipper",
+   "titel": "Engineering Manager, Alwin Agent Runtime",
+   "url": "https://jobs.ashbyhq.com/datasnipper/c56655d4-03d2-4475-ab67-50702b412cfe",
    "status": 404,
-   "eind": "https://scotchsoda.homerun.co/product-developer",
+   "eind": "https://jobs.ashbyhq.com/datasnipper/c56655d4-03d2-4475-ab67-50702b412cfe",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   },
   {
-   "id": "unstudio-interior",
-   "org": "UNStudio",
-   "titel": "Interior Designer",
-   "url": "https://unstudio.homerun.co/interior-designer-amsterdam",
+   "id": "crisp-campaign-analyst",
+   "org": "Crisp",
+   "titel": "Campaign Analyst",
+   "url": "https://jobs.ashbyhq.com/crisp/654f7c48-059a-473d-8d52-85c2b263f998",
    "status": 404,
-   "eind": "https://unstudio.homerun.co/interior-designer-amsterdam",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "unstudio-urban",
-   "org": "UNStudio",
-   "titel": "Junior Urban Designer",
-   "url": "https://unstudio.homerun.co/junior-urban-designer",
-   "status": 404,
-   "eind": "https://unstudio.homerun.co/junior-urban-designer",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "mvrdv-interior",
-   "org": "MVRDV",
-   "titel": "Interior Designer",
-   "url": "https://jobs.mvrdv.com/o/interior-designer-3",
-   "status": 404,
-   "eind": "https://jobs.mvrdv.com/o/interior-designer-3",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "3wo-bedrijfsleider",
-   "org": "3WO Horeca Groep",
-   "titel": "Overkoepelend Bedrijfsleider",
-   "url": "https://www.vacaturevia.nl/vacature/3wo-horeca-groep-overkoepelend-bedrijfsleider",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/3wo-horeca-groep-overkoepelend-bedrijfsleider",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "cs-e-learningontwikkelaar",
-   "org": "ChipSoft",
-   "titel": "E-learningontwikkelaar",
-   "url": "https://www.chipsoft.com/nl-be/werken-bij/vacatures/e-learningontwikkelaar/",
-   "status": 404,
-   "eind": "https://www.chipsoft.com/nl-be/werken-bij/vacatures/e-learningontwikkelaar/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "cb-winkelmedewerker-feestseizoe",
-   "org": "Coolblue",
-   "titel": "Winkelmedewerker Feestseizoen",
-   "url": "https://www.coolblue.nl/vacatures/winkelmedewerker-feestseizoen",
-   "status": 404,
-   "eind": "https://www.coolblue.nl/vacatures/winkelmedewerker-feestseizoen",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "bol-executive-assistant-e-comm",
-   "org": "bol",
-   "titel": "Executive Assistant E-commerce",
-   "url": "https://careers.bol.com/nl/vacatures/executive-assistant-e-commerce/8625941002/",
-   "status": 404,
-   "eind": "https://careers.bol.com/nl/vacatures/executive-assistant-e-commerce/8625941002/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "rituals-cr-german",
-   "org": "Rituals",
-   "titel": "Customer Relations & Sales Ambassador (Duits)",
-   "url": "https://careers.rituals.com/en-NL/jobs/customer-relations-and-sales-ambassador-german/R29067/",
-   "status": 404,
-   "eind": "https://careers.rituals.com/en-NL/jobs/customer-relations-and-sales-ambassador-german/R29067/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "brinkhof-informatierecht",
-   "org": "Brinkhof",
-   "titel": "(Ervaren) Medewerker informatierecht (media en platforms)",
-   "url": "https://www.brinkhof.com/vacature/ervaren-medewerker-informatierecht-media-en-platforms/",
-   "status": 404,
-   "eind": "https://www.brinkhof.com/vacature/ervaren-medewerker-informatierecht-media-en-platforms/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "npo-ios-dev",
-   "org": "NPO",
-   "titel": "Junior/Medior iOS Developer NPO Start",
-   "url": "https://npo.nl/werkenbijnpo/vacatures/383891",
-   "status": 404,
-   "eind": "https://npo.nl/werkenbijnpo/vacatures/383891",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-avg-jurist",
-   "org": "Ministerie van Defensie",
-   "titel": "AVG-jurist (Wodg)",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/avg-jurist-wodg-e82849",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/avg-jurist-wodg-e82849",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "wpp-exec-assistant",
-   "org": "WPP Media",
-   "titel": "Executive Assistant",
-   "url": "https://job-boards.greenhouse.io/wppmedia/jobs/5392479008",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/wppmedia?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/wppmedia?error=true"
-  },
-  {
-   "id": "flow-exec-assistant-ceo",
-   "org": "Flow Traders",
-   "titel": "Executive Assistant (CEO)",
-   "url": "https://job-boards.greenhouse.io/flowtraders/jobs/8305700",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/flowtraders?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/flowtraders?error=true"
-  },
-  {
-   "id": "barentskrans-stagiaire-arbeid",
-   "org": "BarentsKrans",
-   "titel": "Advocaat-stagiaire Arbeidsrecht",
-   "url": "https://www.werkenbijbarentskrans.nl/vacatures/advocaat-stagiaire-arbeidsrecht/",
-   "status": 404,
-   "eind": "https://www.werkenbijbarentskrans.nl/vacatures/advocaat-stagiaire-arbeidsrecht/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "rechtspraak-jr-gerechtsjurist-kanton",
-   "org": "Rechtbank Noord-Holland (de Rechtspraak)",
-   "titel": "Junior Gerechtsjurist Kanton",
-   "url": "https://werkenbijderechtspraak.nl/vacature/haarlem-juridisch-junior-gerechtsjurist-kanton-1355218/",
-   "status": 404,
-   "eind": "https://werkenbijderechtspraak.nl/vacature/haarlem-juridisch-junior-gerechtsjurist-kanton-1355218/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "rupa-projectarchitect-scholen",
-   "org": "Rudy Uytenhaak + Partners architecten",
-   "titel": "Projectarchitect Scholenbouw",
-   "url": "https://www.uytenhaak.nl/vacature-projectarchitect-scholenbouw/",
-   "status": 404,
-   "eind": "https://www.uytenhaak.nl/vacature-projectarchitect-scholenbouw/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-dir-bedrijfsvoering",
-   "org": "Ministerie van Defensie",
-   "titel": "Directeur Bedrijfsvoering en Veiligheid",
-   "url": "https://werkenbijdefensie.nl/vacatures/militaire-vacatures/directeur-bedrijfsvoering-en-veiligheid-e83017",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/militaire-vacatures/directeur-bedrijfsvoering-en-veiligheid-e83017",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-catering-b-harskamp",
-   "org": "Ministerie van Defensie",
-   "titel": "Cateringmedewerker B",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/cateringmedewerker-b-e82980",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/cateringmedewerker-b-e82980",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-opleidingsontwerper",
-   "org": "Ministerie van Defensie",
-   "titel": "Opleidingsontwerper",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/opleidingsontwerper-e83064",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/opleidingsontwerper-e83064",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-proces-model-manager",
-   "org": "Ministerie van Defensie",
-   "titel": "Proces Model Manager",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/proces-model-manager-e83053",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/proces-model-manager-e83053",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-sr-management-ondersteuner",
-   "org": "Ministerie van Defensie",
-   "titel": "Senior Management Ondersteuner",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/sr-management-ondersteuner-e82966",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/sr-management-ondersteuner-e82966",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-hoofd-frontoffice",
-   "org": "Ministerie van Defensie",
-   "titel": "Hoofd Frontoffice",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/hoofd-frontoffice-e83039",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/hoofd-frontoffice-e83039",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-projectleider-simulatie",
-   "org": "Ministerie van Defensie",
-   "titel": "Projectleider Simulatiecentrum OTGCo",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-simulatiecentrum-otgco-e83036",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-simulatiecentrum-otgco-e83036",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-beveiliger-247-harskamp",
-   "org": "Ministerie van Defensie",
-   "titel": "Beveiliger 24/7",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/beveiliger-247-e83050",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/beveiliger-247-e83050",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-docent-wtb-elektro",
-   "org": "Ministerie van Defensie",
-   "titel": "Docent Werktuigbouw / Elektrotechniek",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/docent-wtbelectronicahoogfrequente-technieken-of-electrotechniek-1-e83027",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/docent-wtbelectronicahoogfrequente-technieken-of-electrotechniek-1-e83027",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "aumc-fertiliteitsarts",
-   "org": "Amsterdam UMC",
-   "titel": "Fertiliteitsarts",
-   "url": "https://werkenbij.amsterdamumc.org/nl/vacatures/zorg/fertiliteitsarts",
-   "status": 404,
-   "eind": "https://werkenbij.amsterdamumc.org/nl/vacatures/zorg/fertiliteitsarts",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "olvg-hbov-duaal",
-   "org": "OLVG",
-   "titel": "Opleiding tot hbo-verpleegkundige (duaal)",
-   "url": "https://werkenbijolvg.nl/vacatures/opleiding-tot-hbo-verpleegkundige-duaal-1355906/",
-   "status": 404,
-   "eind": "https://werkenbijolvg.nl/vacatures/opleiding-tot-hbo-verpleegkundige-duaal-1355906/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "dentons-adv-public-law-energy",
-   "org": "Dentons",
-   "titel": "Advocaat(-stagiair) Public Law / Bestuursrecht (omgevings- en energierecht)",
-   "url": "https://careers.dentons.com/job/Amsterdam-Advocaat%28-stagiair%29-Public-Law/1367865357/",
-   "status": 200,
-   "eind": "https://careers.dentons.com/job/Amsterdam-Advocaat%28-stagiair%29-Public-Law/1367865357/",
-   "oordeel": "dood",
-   "reden": "pagina zegt: this position has been filled"
-  },
-  {
-   "id": "tip-sr-corporate-finance-counsel",
-   "org": "TIP Group",
-   "titel": "Senior Corporate and Finance Counsel (interim, 7 maanden)",
-   "url": "https://careers.tip-group.com/jobs/6616315-senior-corporate-and-finance-counsel-m-f-x",
-   "status": 410,
-   "eind": "https://careers.tip-group.com/jobs/6616315-senior-corporate-and-finance-counsel-m-f-x",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 410)"
-  },
-  {
-   "id": "vlisco-product-developer-buyer",
-   "org": "Vlisco",
-   "titel": "(Fashion) Product Developer/Buyer",
-   "url": "https://careers.vlisco.com/o/fashion-product-developerbuyer",
-   "status": 404,
-   "eind": "https://careers.vlisco.com/o/fashion-product-developerbuyer",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83523",
-   "org": "Ministerie van Defensie",
-   "titel": "Hoofd Bureau Bedrijfsondersteuning",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/hoofd-bureau-bedrijfsondersteuning-e83523",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/hoofd-bureau-bedrijfsondersteuning-e83523",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83534",
-   "org": "Ministerie van Defensie",
-   "titel": "Senior Medewerker Bestuursondersteuning",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-medewerker-bestuursondersteuning-e83534",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-medewerker-bestuursondersteuning-e83534",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83429",
-   "org": "Ministerie van Defensie",
-   "titel": "Senior beleidsmedewerker Industrie NAD",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-beleidsmeldewerker-industrie-nad-605805-e83429",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-beleidsmeldewerker-industrie-nad-605805-e83429",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83443",
-   "org": "Ministerie van Defensie",
-   "titel": "Teamleider Onderhoud",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/teamleider-onderhoud-e83443",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/teamleider-onderhoud-e83443",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83425",
-   "org": "Ministerie van Defensie",
-   "titel": "Campus Recruiter Defensie Helikopter Commando",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/campus-recruiter-defensie-helikopter-commando-e83425",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/campus-recruiter-defensie-helikopter-commando-e83425",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83490",
-   "org": "Ministerie van Defensie",
-   "titel": "Senior adviseur macro-economisch beleid",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-adviseur-macro-economisch-beleid-e83490",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-adviseur-macro-economisch-beleid-e83490",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83424",
-   "org": "Ministerie van Defensie",
-   "titel": "Medewerker Bedrijfsvoering & Compliance Security",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/medewerker-bedrijfsvoering-compliance-security-e83424",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/medewerker-bedrijfsvoering-compliance-security-e83424",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83436",
-   "org": "Ministerie van Defensie",
-   "titel": "Course Developer/Instructor",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/course-developerinstructor-e83436",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/course-developerinstructor-e83436",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83462",
-   "org": "Ministerie van Defensie",
-   "titel": "Cateringmedewerker B",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/cateringmedewerker-b-e83462",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/cateringmedewerker-b-e83462",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83465",
-   "org": "Ministerie van Defensie",
-   "titel": "Planner J5/J7",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/planner-j5j7-e83465",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/planner-j5j7-e83465",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "arkin-mb-jellinek-outreach",
-   "org": "Arkin",
-   "titel": "Manager Bedrijfsvoering Jellinek Outreachend Team",
-   "url": "https://www.werkenbijarkin.nl/vacature/4046/manager-bedrijfsvoering-jellinek-outreachend-team",
-   "status": 404,
-   "eind": "https://www.werkenbijarkin.nl/vacature/4046/manager-bedrijfsvoering-jellinek-outreachend-team",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "dept-assoc-design-director",
-   "org": "DEPT",
-   "titel": "Associate Design Director",
-   "url": "https://job-boards.greenhouse.io/dept/jobs/8256302",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/dept?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/dept?error=true"
-  },
-  {
-   "id": "asko-projectleider-kinderopvang",
-   "org": "ASKO Scholen",
-   "titel": "Projectleider ASKO Kinderopvang",
-   "url": "https://www.askoscholen.nl/vacatures/projectleider-kinderopvang-amsterdam-0-8",
-   "status": 200,
-   "eind": "https://www.askoscholen.nl/404",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://www.askoscholen.nl/404"
-  },
-  {
-   "id": "asko-bestuurssecretaris",
-   "org": "ASKO Scholen",
-   "titel": "Bestuurssecretaris",
-   "url": "https://www.askoscholen.nl/vacatures/bestuurssecretaris-asko-amsterdam-nieuw-sloten",
-   "status": 200,
-   "eind": "https://www.askoscholen.nl/404",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://www.askoscholen.nl/404"
-  },
-  {
-   "id": "inbo-werkstudent-architectuur",
-   "org": "INBO",
-   "titel": "Werkstudent Architectuur (visuele communicatie)",
-   "url": "https://www.vacaturevia.nl/vacature/inbo-werkstudent-architectuur",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/inbo-werkstudent-architectuur",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "skytree-interim-it-security-officer",
-   "org": "Skytree",
-   "titel": "Interim IT Security Officer (freelance)",
-   "url": "https://skytree.recruitee.com/o/interim-it-security-officer-freelance",
-   "status": 404,
-   "eind": "https://skytree.recruitee.com/o/interim-it-security-officer-freelance",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "athora-interim-accountmanager-binnendienst",
-   "org": "Athora Netherlands",
-   "titel": "Interim Accountmanager binnendienst (Pensioenen)",
-   "url": "https://athora.recruitee.com/l/en/o/interim-accountmanager-binnendienst",
-   "status": 404,
-   "eind": "https://athora.recruitee.com/l/en/o/interim-accountmanager-binnendienst",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "youz-basispsycholoog-jeugd-velsen",
-   "org": "Youz (Parnassia Groep)",
-   "titel": "Basispsycholoog Jeugd (FACT)",
-   "url": "https://www.werkenbijparnassiagroep.nl/vacature/632/basispsycholoog-jeugd-7",
-   "status": 404,
-   "eind": "https://www.werkenbijparnassiagroep.nl/vacature/632/basispsycholoog-jeugd-7",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "arkin-gz-psycholoog-schematherapie",
-   "org": "Arkin (NPI)",
-   "titel": "GZ-psycholoog Schematherapie",
-   "url": "https://www.werkenbijarkin.nl/vacature/3905/gz-psycholoog-schematherapie-1",
-   "status": 404,
-   "eind": "https://www.werkenbijarkin.nl/vacature/3905/gz-psycholoog-schematherapie-1",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "fysioholland-fysiotherapeut-amsterdam-noord",
-   "org": "FysioHolland",
-   "titel": "Algemeen fysiotherapeut Amsterdam Noord",
-   "url": "https://www.werkenbijfysioholland.nl/vacatures/algemeen-fysiotherapeut-amsterdamnoord",
-   "status": 404,
-   "eind": "https://www.werkenbijfysioholland.nl/vacatures/algemeen-fysiotherapeut-amsterdamnoord",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "cordaan-trajectcoach-ast-ams",
-   "org": "Cordaan",
-   "titel": "Traject coach complexe begeleiding/Casemanager - Ambulant Specialistisch Team",
-   "url": "https://werkenbijcordaan.nl/o/traject-coach-complexe-begeleidingcasemanager-ambulant-specialistisch-team-amsterdam/",
-   "status": 404,
-   "eind": "https://werkenbijcordaan.nl/o/traject-coach-complexe-begeleidingcasemanager-ambulant-specialistisch-team-amsterdam/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "cordaan-participatiecoach-ggz-noord-nw",
-   "org": "Cordaan",
-   "titel": "Participatiecoach GGZ Dagbesteding Amsterdam Noord & Nieuw-West",
-   "url": "https://werkenbijcordaan.nl/o/participatiecoach-ggz-dagbesteding-amsterdam-noord-nieuw-west-2-31/",
-   "status": 404,
-   "eind": "https://werkenbijcordaan.nl/o/participatiecoach-ggz-dagbesteding-amsterdam-noord-nieuw-west-2-31/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "tellent-freelance-talent-acquisition-bp",
-   "org": "Tellent",
-   "titel": "Freelance Talent Acquisition Business Partner",
-   "url": "https://careers.tellent.com/o/freelance-talent-acquisition-business-partner",
-   "status": 404,
-   "eind": "https://careers.tellent.com/o/freelance-talent-acquisition-business-partner",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "home-freelance-community-manager",
-   "org": "Home",
-   "titel": "Freelance/Part-time Community Manager",
-   "url": "https://home.homerun.co/freelance-part-time-community-manager",
-   "status": 404,
-   "eind": "https://home.homerun.co/freelance-part-time-community-manager",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "asko-onderwijsassistent-admiraal",
-   "org": "ASKO",
-   "titel": "Onderwijsassistent – Admiraal de Ruyterschool",
-   "url": "https://www.askoscholen.nl/vacatures/onderwijsassistent-b-asko-admiraal-de-ruyterschool-amsterdam-west",
-   "status": 200,
-   "eind": "https://www.askoscholen.nl/404",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://www.askoscholen.nl/404"
-  },
-  {
-   "id": "def-e83730",
-   "org": "Ministerie van Defensie",
-   "titel": "Verpleegkundige in het Centraal Militair Hospitaal",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/verpleegkundige-in-het-centraal-militair-hospitaal-e83730",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/verpleegkundige-in-het-centraal-militair-hospitaal-e83730",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83712",
-   "org": "Ministerie van Defensie",
-   "titel": "Projectondersteuner Data Lessons Learned (Voedingsketen)",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectondersteuner-data-lessons-learned-wendbare-weerbare-voedingsketen-e83712",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectondersteuner-data-lessons-learned-wendbare-weerbare-voedingsketen-e83712",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83716",
-   "org": "Ministerie van Defensie",
-   "titel": "Projectmanager Wendbare & Weerbare Voedingsketen",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectmanager-wendbare-weerbare-voedingsketen-e83716",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectmanager-wendbare-weerbare-voedingsketen-e83716",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83719",
-   "org": "Ministerie van Defensie",
-   "titel": "Projectleider Supply Chain (Voedingsketen)",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-supply-chain-wendbare-weerbare-voedingsketen-e83719",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-supply-chain-wendbare-weerbare-voedingsketen-e83719",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83721",
-   "org": "Ministerie van Defensie",
-   "titel": "Projectleider Inzicht & Gedrag (Voedingsketen)",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-inzicht-gedrag-wendbare-weerbare-voedingsketen-e83721",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-inzicht-gedrag-wendbare-weerbare-voedingsketen-e83721",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83722",
-   "org": "Ministerie van Defensie",
-   "titel": "Projectleider Assortiment (Voedingsketen)",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-assortiment-wendbare-weerbare-voedingsketen-e83722",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/projectleider-assortiment-wendbare-weerbare-voedingsketen-e83722",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83701",
-   "org": "Ministerie van Defensie",
-   "titel": "Senior Business Controller DGO",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-business-controler-dgo-e83701",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-business-controler-dgo-e83701",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83687",
-   "org": "Ministerie van Defensie",
-   "titel": "Kok",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/kok-e83687",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/kok-e83687",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "def-e83671",
-   "org": "Ministerie van Defensie",
-   "titel": "Hoofdtechnicus Torpedowerkplaats",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/hoofdtechnicus-torpedowerkplaats-e83671",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/hoofdtechnicus-torpedowerkplaats-e83671",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "dji-piw-nieuwegein-2026-9316",
-   "org": "Dienst Justitiële Inrichtingen",
-   "titel": "Penitentiair Inrichtingswerker",
-   "url": "https://www.werkenvoornederland.nl/vacatures/penitentiair-inrichtingswerker-DJI-2026-9316",
-   "status": 200,
-   "eind": "https://www.werkenvoornederland.nl/vacatures/penitentiair-inrichtingswerker-DJI-2026-9316",
-   "oordeel": "dood",
-   "reden": "pagina zegt: vacature is vervuld"
-  },
-  {
-   "id": "vandiepen-adv-sport-arbeidsrecht",
-   "org": "Van Diepen Van der Kroef Advocaten",
-   "titel": "Advocaat-medewerker sport en recht / arbeidsrecht",
-   "url": "https://vandiepen.com/en/vacature/advocaat-medewerker-sport-en-recht-arbeidsrecht-vestiging-amsterdam",
-   "status": 404,
-   "eind": "https://vandiepen.com/en/vacature/advocaat-medewerker-sport-en-recht-arbeidsrecht-vestiging-amsterdam",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "flowtraders-ai-engineering-manager",
-   "org": "Flow Traders",
-   "titel": "AI Engineering Manager",
-   "url": "https://job-boards.greenhouse.io/flowtraders/jobs/8258529",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/flowtraders?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/flowtraders?error=true"
-  },
-  {
-   "id": "hema-payroll-specialist-360698",
-   "org": "HEMA (kantoor)",
-   "titel": "Payroll Specialist",
-   "url": "https://jobs.hema.com/nl/vacatures/payroll-specialist-360698",
-   "status": 404,
-   "eind": "https://jobs.hema.com/nl/vacatures/payroll-specialist-360698",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "arkin-npi-gz-git-pd",
-   "org": "Arkin (NPI)",
-   "titel": "GZ psycholoog GIT-PD",
-   "url": "https://www.werkenbijarkin.nl/vacature/3904/gz-psycholoog-git-pd-4",
-   "status": 404,
-   "eind": "https://www.werkenbijarkin.nl/vacature/3904/gz-psycholoog-git-pd-4",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "defensie-managementassistent-heerenveen",
-   "org": "Ministerie van Defensie",
-   "titel": "Managementassistent",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/managementassistent-e83863",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/managementassistent-e83863",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "defensie-senior-stafadviseur-kennis-innovatie-den-haag",
-   "org": "Ministerie van Defensie",
-   "titel": "Senior Stafadviseur Kennis & Innovatie",
-   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-stafadviseur-kennis-innovatie-e83830",
-   "status": 404,
-   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/senior-stafadviseur-kennis-innovatie-e83830",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "lumc-aios-reumatologie",
-   "org": "LUMC",
-   "titel": "AIOS Reumatologie",
-   "url": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/b-26-mm-jh-140-aios-reumatologie/",
-   "status": 404,
-   "eind": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/b-26-mm-jh-140-aios-reumatologie/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "adyen-head-of-global-credit-risk",
-   "org": "Adyen",
-   "titel": "Head of Global Credit Risk",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7662681",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "swapfiets-group-finance-manager",
-   "org": "Swapfiets",
-   "titel": "Group Finance Manager",
-   "url": "https://jobs.swapfiets.com/jobs/group-finance-manager",
-   "status": 404,
-   "eind": "https://jobs.swapfiets.com/jobs/group-finance-manager",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "tonys-ecommerce-manager-benelux",
-   "org": "Tony's Chocolonely",
-   "titel": "E-commerce Manager, Benelux",
-   "url": "https://jobs.tonyschocolonely.com/o/e-commerce-manager-benelux",
-   "status": 404,
-   "eind": "https://jobs.tonyschocolonely.com/o/e-commerce-manager-benelux",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "vandebron-office-keuken-medewerker",
-   "org": "Vandebron",
-   "titel": "Office & Keuken Medewerker",
-   "url": "https://werkenbij.vandebron.nl/o/office-kitchen-employee",
-   "status": 404,
-   "eind": "https://werkenbij.vandebron.nl/o/office-kitchen-employee",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "swapfiets-store-associate-ceintuurbaan",
-   "org": "Swapfiets",
-   "titel": "Store Associate (part time)",
-   "url": "https://jobs.swapfiets.com/de/jobs/amsterdam-store-associate-(part-time)",
-   "status": 404,
-   "eind": "https://jobs.swapfiets.com/de/jobs/amsterdam-store-associate-(part-time)",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "ikea-interior-design-amsterdam",
-   "org": "IKEA",
-   "titel": "Interior Design Co-worker",
-   "url": "https://jobs.ikea.com/en/job/amsterda/interior-design-co-worker/24107/93769156640",
-   "status": 404,
-   "eind": "https://jobs.ikea.com/en/job/amsterda/interior-design-co-worker/24107/93769156640",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "beren-managing-openbaar-bestuur",
-   "org": "Berenschot",
-   "titel": "(Senior) Managing consultant samenwerking in het openbaar bestuur",
-   "url": "https://www.berenschot.nl/vacatures/senior-managing-consultant-samenwerking-in-het-openbaar-bestuur",
-   "status": 404,
-   "eind": "https://www.berenschot.nl/vacatures/senior-managing-consultant-samenwerking-in-het-openbaar-bestuur",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "adyen-sr-strategy-bizops",
-   "org": "Adyen",
-   "titel": "Senior Strategy & Business Operations Manager",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/8113927",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "lumc-promovendus-pheg-ouderenzorg-2711",
-   "org": "LUMC",
-   "titel": "Promovendus Public Health en Eerstelijnsgeneeskunde (ouderenzorg)",
-   "url": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/c-26-es-gv-159-promovendus-public-health-en-eerstelijnsgeneeskunde/",
-   "status": 404,
-   "eind": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/c-26-es-gv-159-promovendus-public-health-en-eerstelijnsgeneeskunde/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "lumc-promovendus-kritisch-denken-2711",
-   "org": "LUMC",
-   "titel": "Promovendus kritisch denken in medisch onderwijs",
-   "url": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/g-26-mb-wk-116-promovendus-kritisch-denken-in-medisch-onderwijs/",
-   "status": 404,
-   "eind": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/g-26-mb-wk-116-promovendus-kritisch-denken-in-medisch-onderwijs/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "ing-legal-counsel-arbeidsrecht-2711",
-   "org": "ING",
-   "titel": "Legal Counsel Arbeidsrecht & Industrial Relations",
-   "url": "https://careers.ing.com/en/job/amsterdam/legal-counsel-arbeidsrecht-and-industrial-relations/3121/42752237120",
-   "status": 404,
-   "eind": "https://careers.ing.com/en/job/amsterdam/legal-counsel-arbeidsrecht-and-industrial-relations/3121/42752237120",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "swapfiets-service-driver-flex-2711",
-   "org": "Swapfiets",
-   "titel": "Service Driver (Flex)",
-   "url": "https://jobs.swapfiets.com/jobs/5316804844683356",
-   "status": 404,
-   "eind": "https://jobs.swapfiets.com/jobs/5316804844683356",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "mvrdv-junior-designer-2711",
-   "org": "MVRDV",
-   "titel": "Junior Designer (Studio Americas)",
-   "url": "https://jobs.mvrdv.com/o/junior-designer-3",
-   "status": 404,
-   "eind": "https://jobs.mvrdv.com/o/junior-designer-3",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "ikea-visual-merchandiser-delft-2711",
-   "org": "IKEA",
-   "titel": "Visual Merchandiser, IKEA Delft Store",
-   "url": "https://jobs.ikea.com/en/job/delft/visual-merchandiser-ikea-delft-store-full-time/24107/100297614192",
-   "status": 404,
-   "eind": "https://jobs.ikea.com/en/job/delft/visual-merchandiser-ikea-delft-store-full-time/24107/100297614192",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "scotchsoda-junior-productdev-trainee-2711",
-   "org": "Scotch & Soda",
-   "titel": "Junior Product Developer (Trainee)",
-   "url": "https://scotchsoda.homerun.co/junior-product-developer-trainee",
-   "status": 404,
-   "eind": "https://scotchsoda.homerun.co/junior-product-developer-trainee",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "timon-ambulant-begeleider-woonstart",
-   "org": "Timon",
-   "titel": "Maatschappelijk Ambulant Begeleider WoonStart / Woongroepen",
-   "url": "https://www.werkenbijtimon.nl/vacature/3193/maatschappelijk-ambulant-begeleider-woonstart-woongroepen?_locale=nl",
-   "status": 200,
-   "eind": "https://www.werkenbijtimon.nl/vacature/3193/maatschappelijk-ambulant-begeleider-woonstart-woongroepen?_locale=nl",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is niet meer"
-  },
-  {
-   "id": "newground-advocaat-stagiaire-omgevings-energierecht",
-   "org": "Newground Law",
-   "titel": "Advocaat-stagiaire Omgevings- en Energierecht",
-   "url": "https://newgroundlaw.com/vacature/advocaat-stagiaire-omgevings-en-energierecht/",
-   "status": 404,
-   "eind": "https://newgroundlaw.com/vacature/advocaat-stagiaire-omgevings-en-energierecht/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "wildthings-brand-operations-manager",
-   "org": "Wildthings Collectables",
-   "titel": "Brand & Operations Manager",
-   "url": "https://www.vacaturevia.nl/vacature/wildthings-collectables-brand-operations-manager",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/wildthings-collectables-brand-operations-manager",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "wvn-kmar-logistiek-huisterheide",
-   "org": "Koninklijke Marechaussee (Defensie)",
-   "titel": "Parttime Logistiek Medewerker Materieel & Diensten Marechaussee (24 uur)",
-   "url": "https://www.werkenvoornederland.nl/vacatures/parttime-logistiek-medewerker-materieel-diensten-marechaussee-24-uur-KMAR-2026-3172",
-   "status": 404,
-   "eind": "https://www.werkenvoornederland.nl/vacatures/parttime-logistiek-medewerker-materieel-diensten-marechaussee-24-uur-KMAR-2026-3172",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "hema-data-engineer-1130",
-   "org": "HEMA (kantoor)",
-   "titel": "Data Engineer",
-   "url": "https://jobs.hema.com/nl/vacatures/data-engineer-354023",
-   "status": 404,
-   "eind": "https://jobs.hema.com/nl/vacatures/data-engineer-354023",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "lumc-anios-longziekten-1130",
-   "org": "LUMC",
-   "titel": "ANIOS Longziekten (met uitzicht op AIOS)",
-   "url": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/b-26-ro-rd-04-anios-longziekten--met-uitzicht-op-aios-/",
-   "status": 404,
-   "eind": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/b-26-ro-rd-04-anios-longziekten--met-uitzicht-op-aios-/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "adyen-head-eng-protect",
-   "org": "Adyen",
-   "titel": "Head of Engineering, Adyen Protect",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7634817",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "bunq-head-of-product",
-   "org": "bunq",
-   "titel": "Head of Product",
-   "url": "https://careers.bunq.com/positions/head-of-product-2133428",
-   "status": 404,
-   "eind": "https://careers.bunq.com/positions/head-of-product-2133428",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "hunkemoller-designer-swimwear",
-   "org": "Hunkemöller",
-   "titel": "Designer Swimwear",
-   "url": "https://jobs.hunkemoller.com/en/vacancies/designer-swimwear-hilversum-jr73600",
-   "status": 404,
-   "eind": "https://jobs.hunkemoller.com/en/vacancies/designer-swimwear-hilversum-jr73600",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "greener-freelance-pm-tooling",
-   "org": "Greener",
-   "titel": "Freelance Project Manager – Service Tooling Implementation",
-   "url": "https://greenerpowersolutions.recruitee.com/o/freelance-project-manager-service-tooling-implementation",
-   "status": 404,
-   "eind": "https://greenerpowersolutions.recruitee.com/o/freelance-project-manager-service-tooling-implementation",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "pfp-freelance-content-creator",
-   "org": "People for People",
-   "titel": "Freelance content creator & coordinator",
-   "url": "https://peopleforpeople.recruitee.com/o/freelance-content-creator-coordinator",
-   "status": 404,
-   "eind": "https://peopleforpeople.recruitee.com/o/freelance-content-creator-coordinator",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "vandebron-brand-content-ai-lead",
-   "org": "Vandebron",
-   "titel": "Brand Content & AI Innovation Lead",
-   "url": "https://werkenbij.vandebron.nl/o/brand-content-ai-innovation-lead",
-   "status": 404,
-   "eind": "https://werkenbij.vandebron.nl/o/brand-content-ai-innovation-lead",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "adyen-head-treasury-1202",
-   "org": "Adyen",
-   "titel": "Head of Treasury",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7180365",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "mollie-head-brand-1202",
-   "org": "Mollie",
-   "titel": "Head of Brand",
-   "url": "https://jobs.mollie.com/vacancies/head-of-brand",
-   "status": 404,
-   "eind": "https://jobs.mollie.com/vacancies/head-of-brand",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "mollie-head-ta-1202",
-   "org": "Mollie",
-   "titel": "Head of Talent Acquisition",
-   "url": "https://jobs.mollie.com/vacancies/head-of-talent-acquisition",
-   "status": 404,
-   "eind": "https://jobs.mollie.com/vacancies/head-of-talent-acquisition",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "tonys-head-talent-1202",
-   "org": "Tony's Chocolonely",
-   "titel": "Head of Talent Management",
-   "url": "https://jobs.tonyschocolonely.com/o/head-of-talent-management",
-   "status": 404,
-   "eind": "https://jobs.tonyschocolonely.com/o/head-of-talent-management",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "tonys-sustainability-pm-1202",
-   "org": "Tony's Chocolonely",
-   "titel": "Sustainability Project Manager",
-   "url": "https://jobs.tonyschocolonely.com/o/sustainability-project-manager",
-   "status": 404,
-   "eind": "https://jobs.tonyschocolonely.com/o/sustainability-project-manager",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "ikea-delft-interior-design-1202",
-   "org": "IKEA",
-   "titel": "Interior Design Co-worker (IKEA Delft)",
-   "url": "https://jobs.ikea.com/da/job/delft/interior-design-co-worker-ikea-delft-store-full-time/24107/94967172064",
-   "status": 404,
-   "eind": "https://jobs.ikea.com/da/job/delft/interior-design-co-worker-ikea-delft-store-full-time/24107/94967172064",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "cordaan-ergo-gehandicaptenzorg-1202",
-   "org": "Cordaan",
-   "titel": "Ergotherapeut Gehandicaptenzorg",
-   "url": "https://werkenbijcordaan.nl/o/ergotherapeut-gehandicaptenzorg-in-amsterdam-5/",
-   "status": 404,
-   "eind": "https://werkenbijcordaan.nl/o/ergotherapeut-gehandicaptenzorg-in-amsterdam-5/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "lumc-anios-neurochirurgie-1203",
-   "org": "LUMC",
-   "titel": "ANIOS Neurochirurgie",
-   "url": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/c-26-jm-sr-90-anios-neurochirurgie/",
-   "status": 404,
-   "eind": "https://www.lumc.nl/over-het-lumc/werken-bij/vacatures/c-26-jm-sr-90-anios-neurochirurgie/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "chaud-devant-customer-service-sales-specialist-1203",
-   "org": "Chaud Devant",
-   "titel": "Customer Service & Sales Specialist",
-   "url": "https://www.vacaturevia.nl/vacature/chaud-devant-customer-service-sales-specialist",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/chaud-devant-customer-service-sales-specialist",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "complexbeveiliger-pi-zwolle-1203",
-   "org": "Dienst Justitiële Inrichtingen (PI Zwolle)",
-   "titel": "Complexbeveiliger",
-   "url": "https://www.werkenvoornederland.nl/vacatures/complexbeveiliger-DJI-2026-7519",
-   "status": 404,
-   "eind": "https://www.werkenvoornederland.nl/vacatures/complexbeveiliger-DJI-2026-7519",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "thenextmoove-people-hr-1204",
-   "org": "The Next Moove",
-   "titel": "People & HR Coordinator (24 uur)",
-   "url": "https://www.vacaturevia.nl/vacature/the-next-moove-people-hr-coordinator",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/the-next-moove-people-hr-coordinator",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "adyen-head-strategy-bizops-1204",
-   "org": "Adyen",
-   "titel": "Head of Strategy & Business Operations",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7699069",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "adyen-head-reporting-1204",
-   "org": "Adyen",
-   "titel": "Head of Reporting",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7472657",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "vandebron-freelance-ld-officer-1204",
-   "org": "Vandebron",
-   "titel": "Freelance L&D Officer (Interim)",
-   "url": "https://werkenbij.vandebron.nl/l/en/o/freelance-ld-officer",
-   "status": 404,
-   "eind": "https://werkenbij.vandebron.nl/l/en/o/freelance-ld-officer",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "houthoff-advmw-finreg-1204",
-   "org": "Houthoff",
-   "titel": "Advocaat-(senior)medewerker Financial Regulatory",
-   "url": "https://werkenbij.houthoff.com/vacatures/advocaat-medewerker-financial-regulatory/",
-   "status": 404,
-   "eind": "https://werkenbij.houthoff.com/vacatures/advocaat-medewerker-financial-regulatory/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "bd-junior-privacy-officer-1206",
-   "org": "Belastingdienst",
-   "titel": "Junior Privacy Officer",
-   "url": "https://www.werkenvoornederland.nl/vacatures/junior-privacy-officer-BD-2026-6784",
-   "status": 404,
-   "eind": "https://www.werkenvoornederland.nl/vacatures/junior-privacy-officer-BD-2026-6784",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "adyen-senior-manager-digital-workplace-1206",
-   "org": "Adyen",
-   "titel": "Senior Manager, Digital Workplace",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/8333892",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "ggzingeest-ergotherapeut-kliniek-ouderen-1206",
-   "org": "GGZ inGeest",
-   "titel": "Ergotherapeut Kliniek Ouderen Open",
-   "url": "https://werkenbij.ggzingeest.nl/vacatures/ergotherapeut-kliniek-ouderen-open-amsterdam/",
-   "status": 404,
-   "eind": "https://werkenbij.ggzingeest.nl/vacatures/ergotherapeut-kliniek-ouderen-open-amsterdam/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "strandzuid-administratief-medewerker-1206",
-   "org": "Strandzuid",
-   "titel": "Administratief medewerker",
-   "url": "https://www.vacaturevia.nl/vacature/strandzuid-administratief-medewerker",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/strandzuid-administratief-medewerker",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "trustoo-freelance-people-operations-1206",
-   "org": "Trustoo",
-   "titel": "Freelance People Operations Specialist",
-   "url": "https://trustoo.homerun.co/freelance-people-operations-specialist",
-   "status": 404,
-   "eind": "https://trustoo.homerun.co/freelance-people-operations-specialist",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "sr-manager-financial-control-emea-flexport-1206",
-   "org": "Flexport",
-   "titel": "Sr. Manager, Financial Control, EMEA",
-   "url": "https://job-boards.greenhouse.io/flexport/jobs/8233801",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/flexport?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/flexport?error=true"
-  },
-  {
-   "id": "dji-jcschiphol-beveiliging-inkomst-0712",
-   "org": "Dienst Justitiële Inrichtingen",
-   "titel": "Beveiligingsmedewerker inkomstenafdeling (JC Schiphol)",
-   "url": "https://www.werkenvoornederland.nl/vacatures/beveiligingsmedewerker-inkomstenafdeling-DJI-2026-1929",
-   "status": 200,
-   "eind": "https://www.werkenvoornederland.nl/vacatures/beveiligingsmedewerker-inkomstenafdeling-DJI-2026-1929",
-   "oordeel": "dood",
-   "reden": "pagina zegt: vacature is vervuld"
-  },
-  {
-   "id": "adyen-head-travel-mobility-0712",
-   "org": "Adyen",
-   "titel": "Head of Travel & Mobility",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7838314",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "mollie-people-ops-team-lead-0712",
-   "org": "Mollie",
-   "titel": "People Operations Team Lead",
-   "url": "https://jobs.mollie.com/vacancies/people-operations-team-lead",
-   "status": 404,
-   "eind": "https://jobs.mollie.com/vacancies/people-operations-team-lead",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "picnic-ws-content-editor-0712",
-   "org": "Picnic",
-   "titel": "Working Student Content Editor",
-   "url": "https://jobs.picnic.app/en/vacancies/JM4BZ304/students/working-student-content-editor/amsterdam/north-holland/netherlands",
-   "status": 404,
-   "eind": "https://jobs.picnic.app/en/vacancies/JM4BZ304/students/working-student-content-editor/amsterdam/north-holland/netherlands",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "kpn-director-household-2141",
-   "org": "KPN",
-   "titel": "Director Household Base Value & Retain",
-   "url": "https://jobs.kpn.com/vacature/2141/director-household-base-value-retain",
-   "status": 404,
-   "eind": "https://jobs.kpn.com/vacature/2141/director-household-base-value-retain",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "daf-logistics-operations-supervisor",
-   "org": "DAF Trucks",
-   "titel": "Logistics Operations Supervisor",
-   "url": "https://www.daf.com/nl-nl/werken-bij-daf/vacatures/logistics-operations-supervisor",
-   "status": 200,
-   "eind": "https://www.daf.com/nl-nl/werken-bij-daf/vacatures",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://www.daf.com/nl-nl/werken-bij-daf/vacatures"
-  },
-  {
-   "id": "tomtom-staff-ux-designer-ai",
-   "org": "TomTom",
-   "titel": "Staff UX Designer - AI Products",
-   "url": "https://www.tomtom.com/careers/jobdetails/f0803304-1b1a-44b8-ab9b-6649de0e5f21/staff-ux-designer-ai-products/",
-   "status": 200,
-   "eind": "https://www.tomtom.com/careers/job-not-found/",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://www.tomtom.com/careers/job-not-found/"
-  },
-  {
-   "id": "uber-senior-people-partner-159438",
-   "org": "Uber",
-   "titel": "Senior People Partner",
-   "url": "https://jobs.uber.com/en/jobs/159438/",
-   "status": 404,
-   "eind": "https://jobs.uber.com/en/jobs/159438/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "uber-sr-product-manager-web-data-302142",
-   "org": "Uber",
-   "titel": "Sr Product Manager, Web Data",
-   "url": "https://jobs.uber.com/en/jobs/302142/",
-   "status": 404,
-   "eind": "https://jobs.uber.com/en/jobs/302142/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "uber-senior-account-manager-eats-302811",
-   "org": "Uber",
-   "titel": "Senior Account Manager, Uber Eats (Enterprise Partners)",
-   "url": "https://jobs.uber.com/en/jobs/302811/",
-   "status": 404,
-   "eind": "https://jobs.uber.com/en/jobs/302811/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "vanderlande-legal-counsel-jr35289",
-   "org": "Vanderlande",
-   "titel": "Legal Counsel - Central Europe",
-   "url": "https://careers.vanderlande.com/nl/all-jobs/legal-counsel-central-europe-jr35289/",
-   "status": 404,
-   "eind": "https://careers.vanderlande.com/nl/all-jobs/legal-counsel-central-europe-jr35289/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "unilever-foods-financial-accounting-manager",
-   "org": "Unilever",
-   "titel": "Foods Group Financial Accounting Manager",
-   "url": "https://careers.unilever.com/en/job/rotterdam/foods-group-financial-accounting-manager/34155/104317822160",
-   "status": 404,
-   "eind": "https://careers.unilever.com/en/job/rotterdam/foods-group-financial-accounting-manager/34155/104317822160",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "unilever-foods-public-affairs-lead",
-   "org": "Unilever",
-   "titel": "Foods: Global Issues Management and Public Affairs Lead",
-   "url": "https://careers.unilever.com/en/job/rotterdam/foods-global-issues-management-and-public-affairs-lead/34155/104308356192",
-   "status": 404,
-   "eind": "https://careers.unilever.com/en/job/rotterdam/foods-global-issues-management-and-public-affairs-lead/34155/104308356192",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "sioux-new-business-development-manager",
-   "org": "Sioux Technologies",
-   "titel": "New Business Development Manager - Software",
-   "url": "https://vacancy.sioux.eu/stellen/stelle_new_business_development_manager_software_354340_21.html",
-   "status": 404,
-   "eind": "https://vacancy.sioux.eu/stellen/stelle_new_business_development_manager_software_354340_21.html",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "nedap-ux-designer",
-   "org": "Nedap",
-   "titel": "UX Designer",
-   "url": "https://www.nedap.com/nl/werken-bij/vacatures/ux-designer-a0tsl00000fdpjgiak",
-   "status": 404,
-   "eind": "https://www.nedap.com/nl/werken-bij/vacatures/ux-designer-a0tsl00000fdpjgiak",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "nearfield-recruitment-business-partner",
-   "org": "Nearfield Instruments",
-   "titel": "Recruitment Business Partner High-Tech",
-   "url": "https://careers.nearfieldinstruments.com/o/recruitment-business-partner-high-tech",
-   "status": 404,
-   "eind": "https://careers.nearfieldinstruments.com/o/recruitment-business-partner-high-tech",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "nearfield-ait-engineer",
-   "org": "Nearfield Instruments",
-   "titel": "Assembly, Integration & Testing Engineer (Mechanical/Electrical)",
-   "url": "https://careers.nearfieldinstruments.com/l/nl/o/assembly-integration-testing-engineer-mechanicalelectrical",
-   "status": 404,
-   "eind": "https://careers.nearfieldinstruments.com/l/nl/o/assembly-integration-testing-engineer-mechanicalelectrical",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "nearfield-field-install-mechanical-engineer",
-   "org": "Nearfield Instruments",
-   "titel": "Field Install Mechanical Engineer",
-   "url": "https://careers.nearfieldinstruments.com/o/field-install-mechanical-engineer",
-   "status": 404,
-   "eind": "https://careers.nearfieldinstruments.com/o/field-install-mechanical-engineer",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "priva-legal-compliance-officer",
-   "org": "Priva",
-   "titel": "Legal Compliance Officer",
-   "url": "https://careers.priva.com/o/legal-compliance-officer",
-   "status": 404,
-   "eind": "https://careers.priva.com/o/legal-compliance-officer",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "gkn-manufacturing-engineer-product-planning",
-   "org": "GKN Fokker",
-   "titel": "Manufacturing Engineer - Product & Planning",
-   "url": "https://careers.gknaerospace.com/job/Papendrecht-Manufacturing-Engineer-Product-&-Planning/1366190333/",
-   "status": 200,
-   "eind": "https://careers.gknaerospace.com/job/Papendrecht-Manufacturing-Engineer-Product-&-Planning/1366190333/",
-   "oordeel": "dood",
-   "reden": "pagina zegt: this position has been filled"
-  },
-  {
-   "id": "gkn-director-business-development-capture",
-   "org": "GKN Fokker",
-   "titel": "Director Business Development & Capture",
-   "url": "https://careers.gknaerospace.com/job/Papendrecht-Director-Business-Development-&-Capture/1434271133/",
-   "status": 200,
-   "eind": "https://careers.gknaerospace.com/job/Papendrecht-Director-Business-Development-&-Capture/1434271133/",
-   "oordeel": "dood",
-   "reden": "pagina zegt: this position has been filled"
-  },
-  {
-   "id": "amgen-supply-chain-manager-component-103248691376",
-   "org": "Amgen",
-   "titel": "Supply Chain Manager - Component manager",
-   "url": "https://careers.amgen.com/en/job/breda/supply-chain-manager-component-manager/87/103248691376",
-   "status": 404,
-   "eind": "https://careers.amgen.com/en/job/breda/supply-chain-manager-component-manager/87/103248691376",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "amgen-regional-operations-senior-associate-104388897264",
-   "org": "Amgen",
-   "titel": "Regional Operations Senior Associate",
-   "url": "https://careers.amgen.com/en/job/breda/regional-operations-senior-associate/87/104388897264",
-   "status": 404,
-   "eind": "https://careers.amgen.com/en/job/breda/regional-operations-senior-associate/87/104388897264",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "legerdesheils-woonbegeleider-rosaburgh-1512",
-   "org": "Leger des Heils",
-   "titel": "Woonbegeleider Rosaburgh (Domus+)",
-   "url": "https://www.legerdesheils.nl/vacatures/vacature/woonbegeleider-16-24-uur-per-week-amsterdam-rosaburgh-v307",
-   "status": 404,
-   "eind": "https://www.legerdesheils.nl/vacatures/vacature/woonbegeleider-16-24-uur-per-week-amsterdam-rosaburgh-v307",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "bluewave-freelance-paid-media-1512",
-   "org": "Bluewave",
-   "titel": "Freelance Paid Media Specialist (3 maanden)",
-   "url": "https://www.vacaturevia.nl/vacature/bluewave-freelance-paid-media-specialist",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/bluewave-freelance-paid-media-specialist",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "kilokilo-allround-content-creator-1512",
-   "org": "Kilo Kilo",
-   "titel": "Allround Content Creator / Visual Creative",
-   "url": "https://www.vacaturevia.nl/vacature/kilo-kilo-allround-content-creator-visual-creative",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/kilo-kilo-allround-content-creator-visual-creative",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "yaya-graphic-designer-1512",
-   "org": "YAYA",
-   "titel": "Graphic Designer",
-   "url": "https://www.vacaturevia.nl/vacature/yaya-graphic-designer",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/yaya-graphic-designer",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "done-travel-advance-manager-1512",
-   "org": "DONE. Global",
-   "titel": "Travel & Advance Manager",
-   "url": "https://www.vacaturevia.nl/vacature/done-travel-advance-manager",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/done-travel-advance-manager",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "familyblend-social-media-redacteur-1512",
-   "org": "FamilyBlend",
-   "titel": "Social Media Redacteur (Kek Mama & Mamaplaats)",
-   "url": "https://www.vacaturevia.nl/vacature/familyblend-social-media-redacteur",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/familyblend-social-media-redacteur",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "custom95-account-manager-1512",
-   "org": "Custom95",
-   "titel": "Account Manager merchandise",
-   "url": "https://www.vacaturevia.nl/vacature/custom95-account-manager-merch",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/custom95-account-manager-merch",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "giftlabel-binnendienst-admin-1512",
-   "org": "The Gift Label",
-   "titel": "Commercieel Binnendienst & Administratief Medewerker",
-   "url": "https://www.vacaturevia.nl/vacature/the-gift-label-commercieel-binnendienst-administratief-medewerker",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/the-gift-label-commercieel-binnendienst-administratief-medewerker",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "cs-productspecialist-ai-zorg-1512",
-   "org": "ChipSoft",
-   "titel": "Productspecialist AI / Datagedreven zorg",
-   "url": "https://www.chipsoft.com/nl-nl/werken-bij/vacatures/productspecialist-aidatagedreven-zorg",
-   "status": 404,
-   "eind": "https://www.chipsoft.com/nl-nl/werken-bij/vacatures/productspecialist-aidatagedreven-zorg",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "advania-project-manager-kaapstad-1512",
-   "org": "Advania",
-   "titel": "Project Manager Managed Services",
-   "url": "https://belong.advania.co.uk/jobs/8114040-project-manager-managed-services",
-   "status": 410,
-   "eind": "https://belong.advania.co.uk/jobs/8114040-project-manager-managed-services",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 410)"
-  },
-  {
-   "id": "advania-major-incident-manager-kaapstad-1512",
-   "org": "Advania",
-   "titel": "Major Incident & Problem Manager",
-   "url": "https://belong.advania.co.uk/jobs/8511139-major-incident-problem-manager",
-   "status": 404,
-   "eind": "https://belong.advania.co.uk/jobs/8511139-major-incident-problem-manager",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "advania-service-delivery-manager-kaapstad-1512",
-   "org": "Advania",
-   "titel": "Service Delivery Manager",
-   "url": "https://belong.advania.co.uk/jobs/8233568-service-delivery-manager",
-   "status": 404,
-   "eind": "https://belong.advania.co.uk/jobs/8233568-service-delivery-manager",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "ekco-service-delivery-manager-kaapstad-1512",
-   "org": "Ekco",
-   "titel": "Service Delivery Manager",
-   "url": "https://careers.ek.co/jobs/5940905-service-delivery-manager",
-   "status": 410,
-   "eind": "https://careers.ek.co/jobs/5940905-service-delivery-manager",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 410)"
-  },
-  {
-   "id": "dz-anios-reumatologie-1512",
-   "org": "Deventer Ziekenhuis",
-   "titel": "ANIOS Reumatologie",
-   "url": "https://www.dz.nl/werken/vacatures/anios-reumatologie",
-   "status": 404,
-   "eind": "https://www.dz.nl/werken/vacatures/anios-reumatologie",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "adyen-aml-team-lead-1612",
-   "org": "Adyen",
-   "titel": "AML Monitoring Investigations Team Lead",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7610289",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "goingplaces-projectmanager-1612",
-   "org": "Going Places Management",
-   "titel": "Projectmanager influencer marketing",
-   "url": "https://www.vacaturevia.nl/vacature/going-places-management-projectmanager",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/going-places-management-projectmanager",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "brandpremiums-office-manager-1712",
-   "org": "BrandPremiums",
-   "titel": "Office Manager & Executive Assistant (24 uur)",
-   "url": "https://www.vacaturevia.nl/vacature/brandpremiums-office-manager-executive-assistant",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/brandpremiums-office-manager-executive-assistant",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "brandpremiums-account-director-1712",
-   "org": "BrandPremiums",
-   "titel": "Account Director Merkactivatie & Branded Merchandise",
-   "url": "https://www.vacaturevia.nl/vacature/brandpremiums-account-director-merkactivatie-branded-merchandise",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/brandpremiums-account-director-merkactivatie-branded-merchandise",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "ssbu-creative-producer-1712",
-   "org": "Stadsschouwburg Utrecht",
-   "titel": "Creative Producer",
-   "url": "https://www.vacaturevia.nl/vacature/stadsschouwburg-utrecht-creative-producer",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/stadsschouwburg-utrecht-creative-producer",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "debuurt-medewerker-financien-1712",
-   "org": "De Buurt",
-   "titel": "Medewerker Financiën",
-   "url": "https://www.vacaturevia.nl/vacature/de-buurt-medewerker-financien",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/de-buurt-medewerker-financien",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "explainer-junior-motion-designer-1712",
-   "org": "explainer.nl",
-   "titel": "Junior Motion Designer",
-   "url": "https://www.vacaturevia.nl/vacature/explainer-nl-junior-motion-designer",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/explainer-nl-junior-motion-designer",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "dstrezzed-junior-accountant-1712",
-   "org": "Dstrezzed",
-   "titel": "Junior Accountant",
-   "url": "https://www.vacaturevia.nl/vacature/dstrezzed-junior-accountant",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/dstrezzed-junior-accountant",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "blitsbee-brand-content-creative-1712",
-   "org": "Blitsbee",
-   "titel": "Brand & Content Creative",
-   "url": "https://www.vacaturevia.nl/vacature/blitsbee-brand-content-creative",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/blitsbee-brand-content-creative",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "yellowgrape-paid-social-1712",
-   "org": "Yellowgrape",
-   "titel": "Paid Social Specialist",
-   "url": "https://www.vacaturevia.nl/vacature/yellowgrape-paid-social-specialist",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/yellowgrape-paid-social-specialist",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "dept-global-svp-marketing-1712",
-   "org": "DEPT",
-   "titel": "Global SVP of Marketing",
-   "url": "https://job-boards.greenhouse.io/dept/jobs/8146993",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/dept?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/dept?error=true"
-  },
-  {
-   "id": "adyen-team-lead-salesforce-commercial-2012",
-   "org": "Adyen",
-   "titel": "Team Lead - Salesforce Commercial",
-   "url": "https://job-boards.greenhouse.io/adyen/jobs/7806095",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/adyen?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/adyen?error=true"
-  },
-  {
-   "id": "jnj-quality-systems-engineer-r112941",
-   "org": "Johnson & Johnson",
-   "titel": "Quality Systems Engineer",
-   "url": "https://www.careers.jnj.com/en/jobs/r-112941/quality-systems-engineer/",
-   "status": 404,
-   "eind": "https://www.careers.jnj.com/en/jobs/r-112941/quality-systems-engineer/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "jnj-postdoc-analytical-development-r112351",
-   "org": "Johnson & Johnson",
-   "titel": "Postdoc Analytical Development (2 jaar)",
-   "url": "https://www.careers.jnj.com/en/jobs/r-112351/postdoctoral-researcher-analytical-development-for-predicting-biopharmaceutical-function-2-years/",
-   "status": 404,
-   "eind": "https://www.careers.jnj.com/en/jobs/r-112351/postdoctoral-researcher-analytical-development-for-predicting-biopharmaceutical-function-2-years/",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "vondel-content-creator-social",
-   "org": "Vondel Diamonds",
-   "titel": "Content Creator & Social Media Specialist",
-   "url": "https://www.vacaturevia.nl/vacature/vondel-diamonds-content-creator-social-media-specialist",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/vondel-diamonds-content-creator-social-media-specialist",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "forz-operations-coordinator",
-   "org": "FORZ Consultancy",
-   "titel": "Operations Coordinator",
-   "url": "https://www.vacaturevia.nl/vacature/forz-consultancy-operations-coordinator",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/forz-consultancy-operations-coordinator",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "rockstar-health-bar-medewerker",
-   "org": "Rockstar Lifestyle",
-   "titel": "Health Bar Medewerker",
-   "url": "https://www.vacaturevia.nl/vacature/rockstar-lifestyle-health-bar-medewerker",
-   "status": 200,
-   "eind": "https://www.vacaturevia.nl/vacature/rockstar-lifestyle-health-bar-medewerker",
-   "oordeel": "dood",
-   "reden": "pagina zegt: Deze vacature is verlopen"
-  },
-  {
-   "id": "wppmedia-global-digital-director-4987234008",
-   "org": "WPP Media",
-   "titel": "Global Digital Director",
-   "url": "https://job-boards.greenhouse.io/wppmedia/jobs/4987234008",
-   "status": 200,
-   "eind": "https://job-boards.greenhouse.io/wppmedia?error=true",
-   "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://job-boards.greenhouse.io/wppmedia?error=true"
-  },
-  {
-   "id": "dji-casemanager-9444",
-   "org": "Dienst Justitiële Inrichtingen",
-   "titel": "Casemanager",
-   "url": "https://www.werkenvoornederland.nl/vacatures/casemanager-DJI-2026-9444",
-   "status": 200,
-   "eind": "https://www.werkenvoornederland.nl/vacatures/casemanager-DJI-2026-9444",
-   "oordeel": "dood",
-   "reden": "pagina zegt: vacature is vervuld"
-  },
-  {
-   "id": "aumc-gynaecoloog-vsa-zorgpad-2701",
-   "org": "Amsterdam UMC",
-   "titel": "Gynaecoloog transmuraal VSA-zorgpad",
-   "url": "https://werkenbij.amsterdamumc.org/nl/vacatures/zorg/gynaecoloog-specifiek-voor-de-ontwikkeling-van-het-transmurale-vsa-zorgpad",
-   "status": 404,
-   "eind": "https://werkenbij.amsterdamumc.org/nl/vacatures/zorg/gynaecoloog-specifiek-voor-de-ontwikkeling-van-het-transmurale-vsa-zorgpad",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "marriott-gme-manager-amsterdam",
-   "org": "Amsterdam Marriott Hotel",
-   "titel": "Groups, Meetings & Events Manager",
-   "url": "https://careers.marriott.com/gme-manager/job/P1-7574307-0",
-   "status": 404,
-   "eind": "https://careers.marriott.com/gme-manager/job/P1-7574307-0",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "w-amsterdam-marketing-manager",
-   "org": "W Amsterdam (Marriott)",
-   "titel": "Marketing Manager",
-   "url": "https://careers.marriott.com/marketing-manager/job/528C3145A255AFAD1B6454BB5A2C647F",
-   "status": 404,
-   "eind": "https://careers.marriott.com/marketing-manager/job/528C3145A255AFAD1B6454BB5A2C647F",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "loreal-sales-support-professional-hoofddorp",
-   "org": "L'Oréal Nederland",
-   "titel": "Sales Support Professional",
-   "url": "https://careers.loreal.com/en/job/hoofddorp/sales-support-professional/3456/45979387840",
-   "status": 404,
-   "eind": "https://careers.loreal.com/en/job/hoofddorp/sales-support-professional/3456/45979387840",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "loreal-head-advocacy-influence-benelux",
-   "org": "L'Oréal Nederland",
-   "titel": "Head of Advocacy & Influence Benelux",
-   "url": "https://careers.loreal.com/en/job/hoofddorp/head-of-advocacy-and-influence-benelux/3456/46486444800",
-   "status": 404,
-   "eind": "https://careers.loreal.com/en/job/hoofddorp/head-of-advocacy-and-influence-benelux/3456/46486444800",
+   "eind": "https://jobs.ashbyhq.com/crisp/654f7c48-059a-473d-8d52-85c2b263f998",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   }
@@ -2171,24 +377,6 @@
    "reden": "niet bereikbaar: RemoteDisconnected"
   },
   {
-   "id": "bunq-head-of-compliance-0712",
-   "org": "bunq",
-   "titel": "Head of Compliance",
-   "url": "https://careers.bunq.com/positions/head-of-compliance",
-   "oordeel": "twijfel",
-   "reden": "niet bereikbaar: URLError"
-  },
-  {
-   "id": "prodrive-supply-chain-engineer-planning",
-   "org": "Prodrive Technologies",
-   "titel": "Supply Chain Engineer Production Planning",
-   "url": "https://careers.prodrive-technologies.com/nl/vacatures/supply-chain-engineer-production-planning",
-   "status": 429,
-   "eind": "https://careers.prodrive-technologies.com/nl/vacatures/supply-chain-engineer-production-planning",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 429)"
-  },
-  {
    "id": "elsevier-graduate-program-2027",
    "org": "Elsevier (RELX)",
    "titel": "Elsevier Netherlands Graduate Program 2027",
@@ -2287,7 +475,839 @@
    "eind": "https://careers.mandarinoriental.com/jobs/groups-events-manager-amsterdam-netherlands-north-holland-netherlands",
    "oordeel": "twijfel",
    "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "abn-ds-credit-risk",
+   "org": "ABN AMRO",
+   "titel": "Data Scientist - Credit Risk Modelling",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/9695/data-scientist-credit-risk-modelling-1",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/9695/data-scientist-credit-risk-modelling-1",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "abn-sr-modelling-data",
+   "org": "ABN AMRO",
+   "titel": "Senior Modelling Data Analyst (Credit Risk)",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/2351/senior-modelling-data-analyst-credit-risk",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/2351/senior-modelling-data-analyst-credit-risk",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "abn-ds-wealth",
+   "org": "ABN AMRO",
+   "titel": "Data Scientist (Senior) Wealth Management",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/4967/data-scientist-senior",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/4967/data-scientist-senior",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "abn-ds-transaction",
+   "org": "ABN AMRO",
+   "titel": "Data Scientist Transaction Banking",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/9398/data-scientist-transaction-banking-amsterdam",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/9398/data-scientist-transaction-banking-amsterdam",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "abn-quant-dev",
+   "org": "ABN AMRO",
+   "titel": "Quantitative Developer Markets Front Office",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/4772/quantitative-developer-markets-front-office",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/4772/quantitative-developer-markets-front-office",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "booking-ds-finance",
+   "org": "Booking.com",
+   "titel": "Data Scientist II - Finance",
+   "url": "https://jobs.booking.com/booking/jobs/29927?lang=en-us",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
+   "id": "rabo2-devops-147707",
+   "org": "Rabobank",
+   "titel": "DevOps Engineer",
+   "url": "https://rabobank.jobs/en/job/devops-engineer/JR_00147707/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/devops-engineer/JR_00147707/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-devops-146513",
+   "org": "Rabobank",
+   "titel": "DevOps Engineer",
+   "url": "https://rabobank.jobs/en/job/devops-engineer/JR_00146513/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/devops-engineer/JR_00146513/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-active-directory",
+   "org": "Rabobank",
+   "titel": "Active Directory Engineer",
+   "url": "https://rabobank.jobs/en/job/active-directory-engineer/JR_00144349/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/active-directory-engineer/JR_00144349/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-bd-portfolio",
+   "org": "Rabobank",
+   "titel": "Business Developer - Portfolio Resilience",
+   "url": "https://rabobank.jobs/en/job/business-developer-portfolio-resilience/JR_00147130/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/business-developer-portfolio-resilience/JR_00147130/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-pm-quality",
+   "org": "Rabobank",
+   "titel": "Product Manager Quality Engineering",
+   "url": "https://rabobank.jobs/en/job/product-manager-quality-engineering/JR_00145682/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/product-manager-quality-engineering/JR_00145682/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-security-prof",
+   "org": "Rabobank",
+   "titel": "Security Professional",
+   "url": "https://rabobank.jobs/en/job/security-professional/JR_00145892/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/security-professional/JR_00145892/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-risk-verzekeren",
+   "org": "Rabobank",
+   "titel": "Risk Consultant Verzekeren",
+   "url": "https://rabobank.jobs/en/job/risk-consultant-verzekeren/JR_00146267/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/risk-consultant-verzekeren/JR_00146267/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-in-control",
+   "org": "Rabobank",
+   "titel": "In Control Partner",
+   "url": "https://rabobank.jobs/en/job/in-control-partner/JR_00148762/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/in-control-partner/JR_00148762/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-pm-communicatie",
+   "org": "Rabobank",
+   "titel": "Projectmanager - Communicatie & Campagnes",
+   "url": "https://rabobank.jobs/en/job/projectmanager-communicatie-and-campagnes/JR_00148250/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/projectmanager-communicatie-and-campagnes/JR_00148250/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-continuity",
+   "org": "Rabobank",
+   "titel": "Operational Continuity Expert",
+   "url": "https://rabobank.jobs/en/job/operational-continuity-expert/JR_00149271/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/operational-continuity-expert/JR_00149271/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-orm-ram",
+   "org": "Rabobank",
+   "titel": "Operational Risk Manager | Rabo Asset Management",
+   "url": "https://rabobank.jobs/en/job/operational-risk-manager-or-rabo-asset-management-or-utrecht/JR_00149365/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/operational-risk-manager-or-rabo-asset-management-or-utrecht/JR_00149365/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-conversation",
+   "org": "Rabobank",
+   "titel": "Conversation Designer",
+   "url": "https://rabobank.jobs/en/job/conversation-designer/JR_00149480/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/conversation-designer/JR_00149480/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-process-fec",
+   "org": "Rabobank",
+   "titel": "Process Manager FEC Operations",
+   "url": "https://rabobank.jobs/en/job/process-manager-fec-operations-w-en-r-ea-en-a/JR_00148552/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/process-manager-fec-operations-w-en-r-ea-en-a/JR_00148552/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-portfolio",
+   "org": "Rabobank",
+   "titel": "Portfoliomanager Hypotheken",
+   "url": "https://rabobank.jobs/en/job/portfoliomanager-hypotheken/JR_00148707/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/en/job/portfoliomanager-hypotheken/JR_00148707/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rabo2-market-data",
+   "org": "Rabobank",
+   "titel": "Market Data Analyst",
+   "url": "https://rabobank.jobs/nl/vacature/market-data-analyst/JR_00145845/",
+   "status": 403,
+   "eind": "https://rabobank.jobs/nl/vacature/market-data-analyst/JR_00145845/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "abn-it-engineer-voc",
+   "org": "ABN AMRO",
+   "titel": "Medior IT Engineer (Voice of the Customer)",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/9042/medior-it-engineer-voice-of-the-customer",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/9042/medior-it-engineer-voice-of-the-customer",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "abn-restructurer",
+   "org": "ABN AMRO",
+   "titel": "(Medior) Restructurer - Financial Restructuring & Recovery",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/3549/medior-restructurer-financial-restructuring-recovery-3",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/3549/medior-restructurer-financial-restructuring-recovery-3",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "abn-aml-expert",
+   "org": "ABN AMRO",
+   "titel": "Medior AML Expert - Transaction Monitoring",
+   "url": "https://www.werkenbijabnamro.nl/en/vacancy/8448/medior-aml-expert-transaction-monitoring-1",
+   "status": 500,
+   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/8448/medior-aml-expert-transaction-monitoring-1",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 500)"
+  },
+  {
+   "id": "elsevier-sr-ds-llm",
+   "org": "Elsevier",
+   "titel": "Senior Data Scientist I – LLMs, Agents & NLP",
+   "url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Amsterdam/Senior-Data-Scientist-I_R120692",
+   "status": 200,
+   "eind": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Amsterdam/Senior-Data-Scientist-I_R120692",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "elsevier-sr-ds-lifesci",
+   "org": "Elsevier",
+   "titel": "Senior Data Scientist I – Life Sciences",
+   "url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Amsterdam/Senior-Data-Scientist-I_R115394",
+   "status": 200,
+   "eind": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Amsterdam/Senior-Data-Scientist-I_R115394",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "elsevier-sr-ds-science",
+   "org": "Elsevier",
+   "titel": "Senior Data Scientist I – AI for Science",
+   "url": "https://relx.wd3.myworkdayjobs.com/en-US/ElsevierJobs/job/Senior-Data-Scientist-I_R117249",
+   "status": 200,
+   "eind": "https://relx.wd3.myworkdayjobs.com/en-US/ElsevierJobs/job/Senior-Data-Scientist-I_R117249",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "booking-ds-payments",
+   "org": "Booking.com",
+   "titel": "Data Scientist II - Finance Payments",
+   "url": "https://jobs.booking.com/booking/jobs/30097?lang=en-us",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
+   "id": "booking-sr-ml-accommodations",
+   "org": "Booking.com",
+   "titel": "Senior Machine Learning Scientist - Accommodations",
+   "url": "https://jobs.booking.com/booking/jobs/29369?lang=en-us",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
+   "id": "booking-analytics-eng-treasury",
+   "org": "Booking.com",
+   "titel": "Data Analytics Engineer I - Treasury",
+   "url": "https://jobs.booking.com/booking/jobs/30320?lang=en-us",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
+   "id": "mytomorrows-senior-manager-global-access",
+   "org": "myTomorrows",
+   "titel": "Senior Manager, Global Access",
+   "url": "https://jobs.ashbyhq.com/myTomorrows/aedbf00e-a716-492f-b755-0686a0291a29",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/myTomorrows/aedbf00e-a716-492f-b755-0686a0291a29",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mytomorrows-site-manager-expanded-access-programs",
+   "org": "myTomorrows",
+   "titel": "Site Manager, Expanded Access Programs",
+   "url": "https://jobs.ashbyhq.com/myTomorrows/e15d8679-6d81-445b-aa5d-a367e8096030",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/myTomorrows/e15d8679-6d81-445b-aa5d-a367e8096030",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "fidamy-insurance-operations-manager",
+   "org": "Fidamy",
+   "titel": "Insurance operations manager",
+   "url": "https://jobs.ashbyhq.com/fidamy/f45367be-e58f-40cd-83ae-4835d14b6528",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/fidamy/f45367be-e58f-40cd-83ae-4835d14b6528",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "fidamy-senior-software-engineer",
+   "org": "Fidamy",
+   "titel": "Senior Software Engineer",
+   "url": "https://jobs.ashbyhq.com/fidamy/6d176022-56e0-4cdd-819e-ea31909ea290",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/fidamy/6d176022-56e0-4cdd-819e-ea31909ea290",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "fidamy-senior-platform-engineer",
+   "org": "Fidamy",
+   "titel": "Senior Platform Engineer",
+   "url": "https://jobs.ashbyhq.com/fidamy/6fa836dd-7c6c-448b-a6ca-6c5219b45a5f",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/fidamy/6fa836dd-7c6c-448b-a6ca-6c5219b45a5f",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "fidamy-claims-lead",
+   "org": "Fidamy",
+   "titel": "Claims Lead",
+   "url": "https://jobs.ashbyhq.com/fidamy/41e84cac-ac0b-4264-9cdd-d5e1d8151bf2",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/fidamy/41e84cac-ac0b-4264-9cdd-d5e1d8151bf2",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "fidamy-claims-handler-junior-to-medior",
+   "org": "Fidamy",
+   "titel": "Claims Handler (Junior to Medior)",
+   "url": "https://jobs.ashbyhq.com/fidamy/70d34caa-484e-4576-ace4-06e97041bddf",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/fidamy/70d34caa-484e-4576-ace4-06e97041bddf",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "altura-senior-customer-success-manager",
+   "org": "Altura",
+   "titel": "Senior Customer Success Manager",
+   "url": "https://jobs.ashbyhq.com/altura/7b9706c2-ec56-4d68-9695-5dc23b73ebe0",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/altura/7b9706c2-ec56-4d68-9695-5dc23b73ebe0",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "altura-growth-lead",
+   "org": "Altura",
+   "titel": "Growth Lead",
+   "url": "https://jobs.ashbyhq.com/altura/952f5da9-775e-4048-82da-549b1ff9bb45",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/altura/952f5da9-775e-4048-82da-549b1ff9bb45",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-senior-customer-success-manager",
+   "org": "DataSnipper",
+   "titel": "Senior Customer Success Manager",
+   "url": "https://jobs.ashbyhq.com/datasnipper/30aee5c9-b999-4622-bfb3-1cf3dea050fe",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/30aee5c9-b999-4622-bfb3-1cf3dea050fe",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-senior-product-manager-client-collaborat",
+   "org": "DataSnipper",
+   "titel": "Senior Product Manager, Client Collaboration",
+   "url": "https://jobs.ashbyhq.com/datasnipper/26eb4c83-ac9b-43c4-9f37-a37f0bd840f7",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/26eb4c83-ac9b-43c4-9f37-a37f0bd840f7",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-gtm-engineer",
+   "org": "DataSnipper",
+   "titel": "GTM Engineer",
+   "url": "https://jobs.ashbyhq.com/datasnipper/5820263e-a066-4217-a0b2-6ce8eaad663d",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/5820263e-a066-4217-a0b2-6ce8eaad663d",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-partnerships-manager",
+   "org": "DataSnipper",
+   "titel": "Partnerships Manager",
+   "url": "https://jobs.ashbyhq.com/datasnipper/b7a78299-3b23-45cc-9287-ec82394e3a74",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/b7a78299-3b23-45cc-9287-ec82394e3a74",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-audit-technology-enablement-manager",
+   "org": "DataSnipper",
+   "titel": "Audit Technology Enablement Manager",
+   "url": "https://jobs.ashbyhq.com/datasnipper/f175892f-0bc4-4059-8bb0-c06315c678f6",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/f175892f-0bc4-4059-8bb0-c06315c678f6",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-senior-product-marketing-manager",
+   "org": "DataSnipper",
+   "titel": "Senior Product Marketing Manager",
+   "url": "https://jobs.ashbyhq.com/datasnipper/9180bc26-d2fd-4e3f-90a8-ec2cdffc8596",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/9180bc26-d2fd-4e3f-90a8-ec2cdffc8596",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-audit-methodology-lead",
+   "org": "DataSnipper",
+   "titel": "Audit Methodology Lead",
+   "url": "https://jobs.ashbyhq.com/datasnipper/a013258b-e896-4220-93af-69c54fa5db70",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/a013258b-e896-4220-93af-69c54fa5db70",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-staff-software-engineer-alwin",
+   "org": "DataSnipper",
+   "titel": "Staff Software Engineer - Alwin",
+   "url": "https://jobs.ashbyhq.com/datasnipper/8452cec5-3394-419b-abe6-31fe9ccc3d2c",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/8452cec5-3394-419b-abe6-31fe9ccc3d2c",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-senior-manager-account-management",
+   "org": "DataSnipper",
+   "titel": "Senior Manager Account Management",
+   "url": "https://jobs.ashbyhq.com/datasnipper/8d7c9517-0edb-435f-96fb-c04e8081de57",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/8d7c9517-0edb-435f-96fb-c04e8081de57",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-senior-growth-marketer-web-experimentati",
+   "org": "DataSnipper",
+   "titel": "Senior Growth Marketer, Web & Experimentation",
+   "url": "https://jobs.ashbyhq.com/datasnipper/77ca34ab-afb2-40cd-8915-5f689564da3c",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/77ca34ab-afb2-40cd-8915-5f689564da3c",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-senior-product-manager-financial-stateme",
+   "org": "DataSnipper",
+   "titel": "Senior Product Manager, Financial Statement Suite",
+   "url": "https://jobs.ashbyhq.com/datasnipper/38a76649-4cc4-4c96-bea4-965edc106d04",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/38a76649-4cc4-4c96-bea4-965edc106d04",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-group-product-manager-alwin-platform",
+   "org": "DataSnipper",
+   "titel": "Group Product Manager, Alwin Platform",
+   "url": "https://jobs.ashbyhq.com/datasnipper/29146895-0db6-4ab5-8c36-8ebb24eec2c9",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/29146895-0db6-4ab5-8c36-8ebb24eec2c9",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "datasnipper-senior-security-engineer-ai-application-",
+   "org": "DataSnipper",
+   "titel": "Senior Security Engineer, AI & Application Security",
+   "url": "https://jobs.ashbyhq.com/datasnipper/a3e1f5e1-80f3-4d4f-8505-dc21394a73dc",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/datasnipper/a3e1f5e1-80f3-4d4f-8505-dc21394a73dc",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "stream-it-administrator",
+   "org": "Stream",
+   "titel": "IT Administrator",
+   "url": "https://jobs.ashbyhq.com/stream/e7bdd2b3-74df-476b-95ad-3f7678b9f820",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/stream/e7bdd2b3-74df-476b-95ad-3f7678b9f820",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "stream-staff-software-engineer-infrastructure",
+   "org": "Stream",
+   "titel": "Staff Software Engineer, Infrastructure",
+   "url": "https://jobs.ashbyhq.com/stream/d86db37b-1a62-415c-91be-d7c7e5f0d36b",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/stream/d86db37b-1a62-415c-91be-d7c7e5f0d36b",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "stream-staff-backend-engineer-real-time-video",
+   "org": "Stream",
+   "titel": "Staff Backend Engineer – Real-Time Video",
+   "url": "https://jobs.ashbyhq.com/stream/82b37457-3d54-4f7a-8a0e-ae52c0b67362",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/stream/82b37457-3d54-4f7a-8a0e-ae52c0b67362",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "stream-sales-engineering-manager",
+   "org": "Stream",
+   "titel": "Sales Engineering Manager",
+   "url": "https://jobs.ashbyhq.com/stream/b5dda067-19de-4d6e-b543-0d7de19adde4",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/stream/b5dda067-19de-4d6e-b543-0d7de19adde4",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "polarsteps-growth-data-scientist",
+   "org": "Polarsteps",
+   "titel": "Growth Data Scientist",
+   "url": "https://jobs.ashbyhq.com/polarsteps/b31dfe4d-d4f1-45fa-8c86-61697142ffe9",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/polarsteps/b31dfe4d-d4f1-45fa-8c86-61697142ffe9",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "polarsteps-senior-product-designer",
+   "org": "Polarsteps",
+   "titel": "Senior Product Designer",
+   "url": "https://jobs.ashbyhq.com/polarsteps/b939ef6f-0266-4710-8c38-26c784578b3d",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/polarsteps/b939ef6f-0266-4710-8c38-26c784578b3d",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "polarsteps-senior-devops-engineer",
+   "org": "Polarsteps",
+   "titel": "Senior DevOps Engineer",
+   "url": "https://jobs.ashbyhq.com/polarsteps/69a03ebe-db33-4da8-987e-d532f46d67d3",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/polarsteps/69a03ebe-db33-4da8-987e-d532f46d67d3",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "polarsteps-backend-team-lead",
+   "org": "Polarsteps",
+   "titel": "Backend Team Lead",
+   "url": "https://jobs.ashbyhq.com/polarsteps/43ccc4ba-2faf-455d-b66d-4874bc649ea1",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/polarsteps/43ccc4ba-2faf-455d-b66d-4874bc649ea1",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "polarsteps-security-engineer",
+   "org": "Polarsteps",
+   "titel": "Security Engineer",
+   "url": "https://jobs.ashbyhq.com/polarsteps/00c087bd-18a1-4f01-ad17-3c628f4f2f61",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/polarsteps/00c087bd-18a1-4f01-ad17-3c628f4f2f61",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "polarsteps-freelance-podcast-video-producer",
+   "org": "Polarsteps",
+   "titel": "Freelance podcast & video producer",
+   "url": "https://jobs.ashbyhq.com/polarsteps/ad56ae50-ec86-4d6a-8942-2639373c2baf",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/polarsteps/ad56ae50-ec86-4d6a-8942-2639373c2baf",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-regulatory-reporting-manager",
+   "org": "Mollie",
+   "titel": "Regulatory Reporting Manager",
+   "url": "https://jobs.ashbyhq.com/mollie/4793335e-26ba-4ed1-b75e-2be9f4d9c14b",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/4793335e-26ba-4ed1-b75e-2be9f4d9c14b",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-senior-treasury-specialist",
+   "org": "Mollie",
+   "titel": "Senior Treasury Specialist",
+   "url": "https://jobs.ashbyhq.com/mollie/e496cd8f-1441-47de-bc32-e343285d04c7",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/e496cd8f-1441-47de-bc32-e343285d04c7",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-model-risk-officer",
+   "org": "Mollie",
+   "titel": "Model Risk Officer",
+   "url": "https://jobs.ashbyhq.com/mollie/d6267f64-2eaf-4efb-aab5-2200c20edf4a",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/d6267f64-2eaf-4efb-aab5-2200c20edf4a",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-sales-lead-netherlands",
+   "org": "Mollie",
+   "titel": "Sales Lead - Netherlands",
+   "url": "https://jobs.ashbyhq.com/mollie/dcd37291-91fc-44b7-89a2-b6d18e6c1f96",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/dcd37291-91fc-44b7-89a2-b6d18e6c1f96",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-regulatory-compliance-officer",
+   "org": "Mollie",
+   "titel": "Regulatory Compliance Officer",
+   "url": "https://jobs.ashbyhq.com/mollie/f5781a97-1293-40e6-bfa9-b8b2abb39999",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/f5781a97-1293-40e6-bfa9-b8b2abb39999",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-account-executive-netherlands",
+   "org": "Mollie",
+   "titel": "Account Executive - Netherlands",
+   "url": "https://jobs.ashbyhq.com/mollie/cc02d55b-1db6-4bf9-8c0e-786a446402ca",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/cc02d55b-1db6-4bf9-8c0e-786a446402ca",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-junior-employment-counsel",
+   "org": "Mollie",
+   "titel": "Junior Employment Counsel",
+   "url": "https://jobs.ashbyhq.com/mollie/538bdf21-d604-4823-9dff-93a0cd6813e3",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/538bdf21-d604-4823-9dff-93a0cd6813e3",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-brand-design-lead",
+   "org": "Mollie",
+   "titel": "Brand Design Lead",
+   "url": "https://jobs.ashbyhq.com/mollie/ee8ab8d6-36f7-42d0-980c-612089c3cadd",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/ee8ab8d6-36f7-42d0-980c-612089c3cadd",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-product-delivery-manager-ii-in-person-pa",
+   "org": "Mollie",
+   "titel": "Product Delivery Manager II - In Person Payments",
+   "url": "https://jobs.ashbyhq.com/mollie/42a2e220-2f7d-48d9-ac38-31ab269d63c9",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/42a2e220-2f7d-48d9-ac38-31ab269d63c9",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-analytics-engineer-ii",
+   "org": "Mollie",
+   "titel": "Analytics Engineer II",
+   "url": "https://jobs.ashbyhq.com/mollie/22f159f1-1b2e-4f7c-bec0-d4c7e1d42297",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/22f159f1-1b2e-4f7c-bec0-d4c7e1d42297",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-credit-risk-specialist",
+   "org": "Mollie",
+   "titel": "Credit Risk Specialist",
+   "url": "https://jobs.ashbyhq.com/mollie/b25efd69-8716-418f-8f8c-47300d5aa99d",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/b25efd69-8716-418f-8f8c-47300d5aa99d",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "mollie-platform-partner-manager",
+   "org": "Mollie",
+   "titel": "Platform Partner Manager",
+   "url": "https://jobs.ashbyhq.com/mollie/2370d8bb-396a-428b-b4c7-b43296f1870b",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/mollie/2370d8bb-396a-428b-b4c7-b43296f1870b",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "deeploy-enterprise-account-executive",
+   "org": "Deeploy",
+   "titel": "Enterprise Account Executive",
+   "url": "https://jobs.ashbyhq.com/deeploy/ef9155fe-78d8-4e0d-a988-8bc6a4913de6",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/deeploy/ef9155fe-78d8-4e0d-a988-8bc6a4913de6",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "deeploy-account-executive",
+   "org": "Deeploy",
+   "titel": "Account Executive",
+   "url": "https://jobs.ashbyhq.com/deeploy/3a967396-57b1-4c2c-a062-70e383a6e9c4",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/deeploy/3a967396-57b1-4c2c-a062-70e383a6e9c4",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "deeploy-partner-manager-ai-governance",
+   "org": "Deeploy",
+   "titel": "Partner Manager, AI Governance",
+   "url": "https://jobs.ashbyhq.com/deeploy/14d30d34-9a7f-48ba-afd6-dea5b9059788",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/deeploy/14d30d34-9a7f-48ba-afd6-dea5b9059788",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "crisp-teamleider-bezorging-amsterdam",
+   "org": "Crisp",
+   "titel": "Teamleider Bezorging Amsterdam",
+   "url": "https://jobs.ashbyhq.com/crisp/1b904562-5a60-45d6-95f6-f6b292d7ec08",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/crisp/1b904562-5a60-45d6-95f6-f6b292d7ec08",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "crisp-bezorger",
+   "org": "Crisp",
+   "titel": "Bezorger",
+   "url": "https://jobs.ashbyhq.com/crisp/76c8cfdc-c6b3-4f91-aeb7-29d54f5e72b4",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/crisp/76c8cfdc-c6b3-4f91-aeb7-29d54f5e72b4",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "crisp-teamleider-warehouse-amsterdam",
+   "org": "Crisp",
+   "titel": "Teamleider Warehouse Amsterdam",
+   "url": "https://jobs.ashbyhq.com/crisp/b9c3c501-2e88-48d3-b75f-af50a303f5c7",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/crisp/b9c3c501-2e88-48d3-b75f-af50a303f5c7",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "crisp-category-manager",
+   "org": "Crisp",
+   "titel": "Category Manager",
+   "url": "https://jobs.ashbyhq.com/crisp/4524d267-a18b-4a75-9781-c95cf1ea5f84",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/crisp/4524d267-a18b-4a75-9781-c95cf1ea5f84",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "crisp-product-manager-operations",
+   "org": "Crisp",
+   "titel": "Product Manager Operations",
+   "url": "https://jobs.ashbyhq.com/crisp/7ef42b6b-b6d4-4ede-ad4d-98f36f0c75ce",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/crisp/7ef42b6b-b6d4-4ede-ad4d-98f36f0c75ce",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "crisp-team-lead-assortment-operations",
+   "org": "Crisp",
+   "titel": "Team Lead Assortment Operations",
+   "url": "https://jobs.ashbyhq.com/crisp/911edaa1-bfad-43de-8407-f52638ee8743",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/crisp/911edaa1-bfad-43de-8407-f52638ee8743",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "crisp-restaurant-manager",
+   "org": "Crisp",
+   "titel": "Restaurant Manager",
+   "url": "https://jobs.ashbyhq.com/crisp/cc775d09-3cd4-4626-bbee-444d28ac922d",
+   "status": 200,
+   "eind": "https://jobs.ashbyhq.com/crisp/cc775d09-3cd4-4626-bbee-444d28ac922d",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
   }
  ],
- "ok": 275
+ "ok": 543
 }
