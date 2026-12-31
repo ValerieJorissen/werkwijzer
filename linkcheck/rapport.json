@@ -1,62 +1,51 @@
 {
- "datum": "2026-12-30",
- "gecontroleerd": 674,
+ "datum": "2026-12-31",
+ "gecontroleerd": 668,
  "verwijderd": [
-  "ams-jr-inkoopadviseur",
-  "bunq-head-of-compliance-0712",
-  "crisp-campaign-analyst",
-  "datasnipper-engineering-manager-alwin-agent-runtime",
-  "huisman-mechanical-routing-engineer-1223131"
+  "brandweer-aa-autotechnicus",
+  "brandweer-aa-instructeur-bocas",
+  "catharina-anios-mdl-1512",
+  "loreal-key-account-manager-etos"
  ],
  "noodrem": false,
  "dood": [
   {
-   "id": "bunq-head-of-compliance-0712",
-   "org": "bunq",
-   "titel": "Head of Compliance",
-   "url": "https://careers.bunq.com/positions/head-of-compliance",
+   "id": "brandweer-aa-instructeur-bocas",
+   "org": "Brandweer Amsterdam-Amstelland",
+   "titel": "Instructeur BOCAS",
+   "url": "https://www.brandweer.nl/vacature/medewerker-kaderstelling-iii/",
    "status": 404,
-   "eind": "https://careers.bunq.com/positions/head-of-compliance",
+   "eind": "https://www.brandweer.nl/vacature/medewerker-kaderstelling-iii/",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   },
   {
-   "id": "huisman-mechanical-routing-engineer-1223131",
-   "org": "Huisman",
-   "titel": "Mechanical Routing Engineer",
-   "url": "https://www.werkenbijhuisman.nl/vacatures/1223131/mechanical-routing-engineer",
+   "id": "brandweer-aa-autotechnicus",
+   "org": "Brandweer Amsterdam-Amstelland",
+   "titel": "Autotechnicus brandweer",
+   "url": "https://www.brandweer.nl/vacature/autotechnicus/",
    "status": 404,
-   "eind": "https://www.werkenbijhuisman.nl/vacatures/1223131/mechanical-routing-engineer",
+   "eind": "https://www.brandweer.nl/vacature/autotechnicus/",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   },
   {
-   "id": "ams-jr-inkoopadviseur",
-   "org": "Gemeente Amsterdam",
-   "titel": "Junior inkoopadviseur Bedrijfsvoering",
-   "url": "https://werkenbij.amsterdam.nl/vacatures/junior-inkoopadviseur-bedrijfsvoering-3060e5fd-83b3-41e8-b210-60a3847d0f45",
+   "id": "catharina-anios-mdl-1512",
+   "org": "Catharina Ziekenhuis (MSB)",
+   "titel": "ANIOS Maag-Darm-Leverziekten",
+   "url": "https://werkenbij.catharinaziekenhuis.nl/vacatures/anios-maag-darm-leverziekten-fulltime/",
    "status": 200,
-   "eind": "https://werkenbij.amsterdam.nl/niet-gevonden",
+   "eind": "https://werkenbij.catharinaziekenhuis.nl/helaas-deze-vacature-is-niet-meer-beschikbaar/",
    "oordeel": "dood",
-   "reden": "stuurt door naar overzicht/homepage: https://werkenbij.amsterdam.nl/niet-gevonden"
+   "reden": "pagina zegt: Helaas, deze vacature"
   },
   {
-   "id": "datasnipper-engineering-manager-alwin-agent-runtime",
-   "org": "DataSnipper",
-   "titel": "Engineering Manager, Alwin Agent Runtime",
-   "url": "https://jobs.ashbyhq.com/datasnipper/c56655d4-03d2-4475-ab67-50702b412cfe",
+   "id": "loreal-key-account-manager-etos",
+   "org": "L'Oréal Nederland",
+   "titel": "Key Account Manager Etos",
+   "url": "https://careers.loreal.com/en/job/hoofddorp/key-account-manager-etos/3456/46123268480",
    "status": 404,
-   "eind": "https://jobs.ashbyhq.com/datasnipper/c56655d4-03d2-4475-ab67-50702b412cfe",
-   "oordeel": "dood",
-   "reden": "pagina bestaat niet (HTTP 404)"
-  },
-  {
-   "id": "crisp-campaign-analyst",
-   "org": "Crisp",
-   "titel": "Campaign Analyst",
-   "url": "https://jobs.ashbyhq.com/crisp/654f7c48-059a-473d-8d52-85c2b263f998",
-   "status": 404,
-   "eind": "https://jobs.ashbyhq.com/crisp/654f7c48-059a-473d-8d52-85c2b263f998",
+   "eind": "https://careers.loreal.com/en/job/hoofddorp/key-account-manager-etos/3456/46123268480",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   }
@@ -299,6 +288,16 @@
    "url": "https://rabobank.jobs/en/job/corporate-strategy-associate/JR_00146521/",
    "status": 403,
    "eind": "https://rabobank.jobs/en/job/corporate-strategy-associate/JR_00146521/",
+   "oordeel": "twijfel",
+   "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "dijklander-anios-icl-2711",
+   "org": "Dijklander Ziekenhuis",
+   "titel": "ANIOS Cluster Interne Geneeskunde, Cardiologie, Longgeneeskunde en MDL",
+   "url": "https://www.werkenbijdijklander.nl/vacatures/anios-cluster-interne-geneeskunde-cardiologie-longgeneeskunde-en-mdl-4",
+   "status": 403,
+   "eind": "https://www.werkenbijdijklander.nl/vacatures/anios-cluster-interne-geneeskunde-cardiologie-longgeneeskunde-en-mdl-4",
    "oordeel": "twijfel",
    "reden": "site blokkeert de controle (HTTP 403)"
   },
@@ -1309,5 +1308,5 @@
    "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
   }
  ],
- "ok": 543
+ "ok": 537
 }
