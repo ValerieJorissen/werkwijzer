@@ -1,56 +1,118 @@
 {
- "datum": "2026-12-31",
- "gecontroleerd": 668,
+ "datum": "2027-01-01",
+ "gecontroleerd": 633,
  "verwijderd": [
-  "brandweer-aa-autotechnicus",
-  "brandweer-aa-instructeur-bocas",
-  "catharina-anios-mdl-1512",
-  "loreal-key-account-manager-etos"
+  "ams-teammanager-belastingen",
+  "bluewave-freelance-paid-media",
+  "debuurt-freelance-marcom",
+  "def-commandant-bergingsgroep",
+  "defensie-teamleider-logistiek-huisterheide",
+  "fin-projectmanager-rijksacademie-6548",
+  "hof-denhaag-hoofd-jo-strafrecht-1965",
+  "uwv-arbeidsdeskundige-utr"
  ],
  "noodrem": false,
  "dood": [
   {
-   "id": "brandweer-aa-instructeur-bocas",
-   "org": "Brandweer Amsterdam-Amstelland",
-   "titel": "Instructeur BOCAS",
-   "url": "https://www.brandweer.nl/vacature/medewerker-kaderstelling-iii/",
+   "id": "def-commandant-bergingsgroep",
+   "org": "Ministerie van Defensie",
+   "titel": "Commandant Bergingsgroep / Werkplaats",
+   "url": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/commandant-bergingsgroep-commandant-werkplaats-plaatsvervanger-e82982",
    "status": 404,
-   "eind": "https://www.brandweer.nl/vacature/medewerker-kaderstelling-iii/",
+   "eind": "https://werkenbijdefensie.nl/vacatures/niet-militaire-vacatures/commandant-bergingsgroep-commandant-werkplaats-plaatsvervanger-e82982",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   },
   {
-   "id": "brandweer-aa-autotechnicus",
-   "org": "Brandweer Amsterdam-Amstelland",
-   "titel": "Autotechnicus brandweer",
-   "url": "https://www.brandweer.nl/vacature/autotechnicus/",
+   "id": "defensie-teamleider-logistiek-huisterheide",
+   "org": "Ministerie van Defensie",
+   "titel": "Teamleider Logistiek",
+   "url": "https://www.werkenvoornederland.nl/vacatures/teamleider-logistiek-DEF-2026-1217",
    "status": 404,
-   "eind": "https://www.brandweer.nl/vacature/autotechnicus/",
+   "eind": "https://www.werkenvoornederland.nl/vacatures/teamleider-logistiek-DEF-2026-1217",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
   },
   {
-   "id": "catharina-anios-mdl-1512",
-   "org": "Catharina Ziekenhuis (MSB)",
-   "titel": "ANIOS Maag-Darm-Leverziekten",
-   "url": "https://werkenbij.catharinaziekenhuis.nl/vacatures/anios-maag-darm-leverziekten-fulltime/",
+   "id": "ams-teammanager-belastingen",
+   "org": "Gemeente Amsterdam",
+   "titel": "Teammanager Belastingen",
+   "url": "https://werkenbij.amsterdam.nl/vacatures/teammanager-belastingen-ac3e9116-d4d8-41a8-ba03-70f6ebbe067d",
    "status": 200,
-   "eind": "https://werkenbij.catharinaziekenhuis.nl/helaas-deze-vacature-is-niet-meer-beschikbaar/",
+   "eind": "https://werkenbij.amsterdam.nl/niet-gevonden",
    "oordeel": "dood",
-   "reden": "pagina zegt: Helaas, deze vacature"
+   "reden": "stuurt door naar overzicht/homepage: https://werkenbij.amsterdam.nl/niet-gevonden"
   },
   {
-   "id": "loreal-key-account-manager-etos",
-   "org": "L'Oréal Nederland",
-   "titel": "Key Account Manager Etos",
-   "url": "https://careers.loreal.com/en/job/hoofddorp/key-account-manager-etos/3456/46123268480",
+   "id": "uwv-arbeidsdeskundige-utr",
+   "org": "UWV",
+   "titel": "Arbeidsdeskundige",
+   "url": "https://www.uwv.nl/nl/werken-bij/vacatures/utrecht/utrecht/dienstverlening/arbeidsdeskundige/a1WSc000008CeBgMAK",
    "status": 404,
-   "eind": "https://careers.loreal.com/en/job/hoofddorp/key-account-manager-etos/3456/46123268480",
+   "eind": "https://www.uwv.nl/nl/werken-bij/vacatures/utrecht/utrecht/dienstverlening/arbeidsdeskundige/a1WSc000008CeBgMAK",
    "oordeel": "dood",
    "reden": "pagina bestaat niet (HTTP 404)"
+  },
+  {
+   "id": "fin-projectmanager-rijksacademie-6548",
+   "org": "Ministerie van Financiën",
+   "titel": "Projectmanager Rijksacademie",
+   "url": "https://www.werkenvoornederland.nl/vacatures/projectmanager-rijksacademie-FIN-2026-6548",
+   "status": 200,
+   "eind": "https://www.werkenvoornederland.nl/vacatures/projectmanager-rijksacademie-FIN-2026-6548",
+   "oordeel": "dood",
+   "reden": "pagina zegt: vacature is gesloten"
+  },
+  {
+   "id": "hof-denhaag-hoofd-jo-strafrecht-1965",
+   "org": "Gerechtshof Den Haag (de Rechtspraak)",
+   "titel": "Hoofd Juridische Ondersteuning afdeling Strafrecht",
+   "url": "https://www.werkenvoornederland.nl/vacatures/hoofd-juridische-ondersteuning-afdeling-strafrecht-RO-2026-1965",
+   "status": 200,
+   "eind": "https://www.werkenvoornederland.nl/vacatures/hoofd-juridische-ondersteuning-afdeling-strafrecht-RO-2026-1965",
+   "oordeel": "dood",
+   "reden": "pagina zegt: vacature is vervuld"
+  },
+  {
+   "id": "bluewave-freelance-paid-media",
+   "org": "Bluewave",
+   "titel": "Freelance Paid Media Specialist",
+   "url": "https://www.vacaturevia.nl/vacature/bluewave-freelance-paid-media-specialist",
+   "status": 200,
+   "eind": "https://www.vacaturevia.nl/vacature/bluewave-freelance-paid-media-specialist",
+   "oordeel": "dood",
+   "reden": "pagina zegt: Deze vacature is verlopen"
+  },
+  {
+   "id": "debuurt-freelance-marcom",
+   "org": "De Buurt",
+   "titel": "Freelance Marketing- en Communicatiespecialist",
+   "url": "https://www.vacaturevia.nl/vacature/de-buurt-freelance-marketing-communicatiespecialist",
+   "status": 200,
+   "eind": "https://www.vacaturevia.nl/vacature/de-buurt-freelance-marketing-communicatiespecialist",
+   "oordeel": "dood",
+   "reden": "pagina zegt: Deze vacature is verlopen"
   }
  ],
  "twijfel": [
+  {
+   "id": "vdkooij-advocaat",
+   "org": "Van der Kooij Advocaten",
+   "titel": "Advocaat-medewerker of gevorderd advocaat-stagiair vastgoedrecht",
+   "url": "https://vanderkooijadvocaten.nl/advocaat-medewerker-en-of-gevorderd-advocaat-stagiair-m-v/",
+   "status": 200,
+   "eind": "https://vanderkooijadvocaten.nl/advocaat-medewerker-en-of-gevorderd-advocaat-stagiair-m-v/",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "hd-interieur",
+   "org": "Hofman Dujardin",
+   "titel": "Senior Interieurarchitect",
+   "url": "https://hofmandujardin.nl/careers",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
+  },
   {
    "id": "breda-verkeer",
    "org": "Gemeente Breda",
@@ -62,6 +124,22 @@
    "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
+   "id": "ggzig-gz-fact-nw",
+   "org": "GGZ inGeest",
+   "titel": "Gz-psycholoog FACT Amsterdam Nieuw-West",
+   "url": "https://werkenbij.ggzingeest.nl/vacatures/gz-psycholoog-fact-amsterdam-regio-nieuw-west/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
+  },
+  {
+   "id": "ggzig-opl-vs-ggz",
+   "org": "GGZ inGeest",
+   "titel": "Opleiding tot verpleegkundig specialist GGZ",
+   "url": "https://werkenbij.ggzingeest.nl/vacatures/opleiding-tot-verpleegkundig-specialist-ggz-2-3/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
+  },
+  {
    "id": "rsm-assistent-accountant",
    "org": "RSM Netherlands",
    "titel": "Assistent Accountant Audit",
@@ -70,6 +148,22 @@
    "eind": "https://www.werkenbijrsm.nl/vacatures/assistent-accountant-ra-amsterdam-ZVJBDOVj6ekGvSBC/",
    "oordeel": "twijfel",
    "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "rupa-junior-architect",
+   "org": "Rudy Uytenhaak + Partners architecten",
+   "titel": "Junior Architect",
+   "url": "https://www.uytenhaak.nl/vacature-junior-architect-3/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
+   "id": "rupa-medior-architect",
+   "org": "Rudy Uytenhaak + Partners architecten",
+   "titel": "Medior Architect",
+   "url": "https://www.uytenhaak.nl/vacature-medior-architect/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
   },
   {
    "id": "ah-backend-stores",
@@ -236,10 +330,10 @@
    "org": "Dijklander Ziekenhuis",
    "titel": "Apothekersassistent FPZ",
    "url": "https://www.werkenbijdijklander.nl/vacatures/apothekersassistent-fpz-2",
-   "status": 403,
+   "status": 200,
    "eind": "https://www.werkenbijdijklander.nl/vacatures/apothekersassistent-fpz-2",
    "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
   },
   {
    "id": "ah-technical-integration-consultant",
@@ -276,10 +370,18 @@
    "org": "Sanquin",
    "titel": "PhD Position: Immunology & Hematology",
    "url": "https://www.sanquin.nl/en/working-at/vacancies/phd-position-immunology-hematology",
-   "status": 403,
+   "status": 200,
    "eind": "https://www.sanquin.nl/en/working-at/vacancies/phd-position-immunology-hematology",
    "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "ggzingeest-basisarts-crisisdienst-haarlem",
+   "org": "GGZ inGeest",
+   "titel": "Basisarts Crisisdienst/IHT Haarlem",
+   "url": "https://werkenbij.ggzingeest.nl/vacatures/basisarts-crisisdienstiht-haarlem/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
   },
   {
    "id": "rabobank-corporate-strategy-associate",
@@ -296,26 +398,38 @@
    "org": "Dijklander Ziekenhuis",
    "titel": "ANIOS Cluster Interne Geneeskunde, Cardiologie, Longgeneeskunde en MDL",
    "url": "https://www.werkenbijdijklander.nl/vacatures/anios-cluster-interne-geneeskunde-cardiologie-longgeneeskunde-en-mdl-4",
-   "status": 403,
+   "status": 200,
    "eind": "https://www.werkenbijdijklander.nl/vacatures/anios-cluster-interne-geneeskunde-cardiologie-longgeneeskunde-en-mdl-4",
    "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "odnzkg-jurist-omgevingsrecht-2711",
+   "org": "Omgevingsdienst Noordzeekanaalgebied",
+   "titel": "Jurist Omgevingsrecht",
+   "url": "https://werkenbij.odnzkg.nl/vacatures/jurist-omgevingsrecht/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
   },
   {
    "id": "esdege-reigersdaal-logopedist",
    "org": "Esdégé-Reigersdaal",
    "titel": "Logopedist",
    "url": "https://werkenbijesdege-reigersdaal.nl/vacatures/logopedist-1290919/",
+   "status": 202,
+   "eind": "https://werkenbijesdege-reigersdaal.nl/vacatures/logopedist-1290919/",
    "oordeel": "twijfel",
-   "reden": "niet bereikbaar: RemoteDisconnected"
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
   },
   {
    "id": "esdege-reigersdaal-verpleegkundig-specialist",
    "org": "Esdégé-Reigersdaal",
    "titel": "Verpleegkundig Specialist",
    "url": "https://werkenbijesdege-reigersdaal.nl/vacatures/verpleegkundig-specialist-1061311/",
+   "status": 202,
+   "eind": "https://werkenbijesdege-reigersdaal.nl/vacatures/verpleegkundig-specialist-1061311/",
    "oordeel": "twijfel",
-   "reden": "niet bereikbaar: RemoteDisconnected"
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
   },
   {
    "id": "ah-junior-data-scientist-merchandising-sourcing",
@@ -348,6 +462,24 @@
    "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
+   "id": "nauta-stagiair-financial-law-1130",
+   "org": "NautaDutilh",
+   "titel": "Advocaat-stagiair(e) Financial Law",
+   "url": "https://careers.nautadutilh.com/nl/the-netherlands/our-jobs/advocaat-stagiaire-financial-law-1/",
+   "status": 200,
+   "eind": "https://careers.nautadutilh.com/nl/the-netherlands/our-jobs/advocaat-stagiaire-financial-law-1/",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "gt-senior-assistent-fs-audit-1130",
+   "org": "Grant Thornton",
+   "titel": "Senior Assistent Financial Services Audit",
+   "url": "https://www.werkenbijgrantthornton.nl/vacature/senior-assistent-financial-services-audit-in-amsterdam/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
    "id": "altrecht-gz-psychosomatiek-1202",
    "org": "Altrecht",
    "titel": "GZ-psycholoog Psychosomatiek Eikenboom (TopGGz)",
@@ -356,6 +488,14 @@
    "eind": "https://www.werkenbijaltrecht.nl/vacatures/gz-psycholoog/",
    "oordeel": "twijfel",
    "reden": "site blokkeert de controle (HTTP 403)"
+  },
+  {
+   "id": "ggz-ingeest-basisarts-spoedeisende-psychiatrie-amsterdam-1203",
+   "org": "GGZ inGeest",
+   "titel": "Basisarts Spoedeisende Psychiatrie Amsterdam-Amstelland",
+   "url": "https://werkenbij.ggzingeest.nl/vacatures/basisarts-spoedeisende-psychiatrie/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
   },
   {
    "id": "amsta-basisarts-ouderenzorg-jan-bonga-1203",
@@ -368,10 +508,62 @@
    "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
+   "id": "nautadutilh-advocaat-medewerker-real-estate-1203",
+   "org": "NautaDutilh",
+   "titel": "Advocaat-medewerker Real Estate",
+   "url": "https://careers.nautadutilh.com/nl/the-netherlands/our-jobs/advocaat-medewerker-real-estate-1/",
+   "status": 200,
+   "eind": "https://careers.nautadutilh.com/nl/the-netherlands/our-jobs/advocaat-medewerker-real-estate-1/",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "de-zwarte-hond-mid-level-architect-groningen-1203",
+   "org": "De Zwarte Hond",
+   "titel": "Mid-level architect",
+   "url": "https://dezwartehond.nl/en/vacatures/mid-level-architect-groningen-32-40-hours/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
+   "id": "ggdnog-forensisch-arts-1206",
+   "org": "GGD Noord- en Oost-Gelderland",
+   "titel": "Forensisch arts (uren in overleg)",
+   "url": "https://www.ggdghorkennisnet.nl/vacatures/vacature/16991",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
+  },
+  {
    "id": "ivh-head-of-atelier-0712",
    "org": "Iris van Herpen",
    "titel": "Head of Atelier – Iris van Herpen Haute Couture",
    "url": "https://www.irisvanherpen.com/careers",
+   "status": 202,
+   "eind": "https://www.irisvanherpen.com/careers",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "prodrive-supply-chain-engineer-planning",
+   "org": "Prodrive Technologies",
+   "titel": "Supply Chain Engineer Production Planning",
+   "url": "https://careers.prodrive-technologies.com/nl/vacatures/supply-chain-engineer-production-planning",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
+  },
+  {
+   "id": "prodrive-manufacturing-engineer-assembly",
+   "org": "Prodrive Technologies",
+   "titel": "Manufacturing Engineer Assembly",
+   "url": "https://careers.prodrive-technologies.com/vacancies/manufacturing-engineer-assembly",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: RemoteDisconnected"
+  },
+  {
+   "id": "prodrive-process-engineer-demand-planning",
+   "org": "Prodrive Technologies",
+   "titel": "Process Engineer – Demand Planning",
+   "url": "https://careers.prodrive-technologies.com/vacancies/process-engineer-demand-planning",
    "oordeel": "twijfel",
    "reden": "niet bereikbaar: RemoteDisconnected"
   },
@@ -446,6 +638,26 @@
    "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
+   "id": "huisman-proposal-lead-1223136",
+   "org": "Huisman",
+   "titel": "Proposal Lead",
+   "url": "https://www.werkenbijhuisman.nl/vacatures/1223136/proposal-lead",
+   "status": 200,
+   "eind": "https://www.werkenbijhuisman.nl/vacatures/1223136/proposal-lead",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "huisman-principal-engineer-mechanical-1223133",
+   "org": "Huisman",
+   "titel": "Principal Engineer Mechanical",
+   "url": "https://www.werkenbijhuisman.nl/vacatures/1223133/principal-engineer-mechanical",
+   "status": 200,
+   "eind": "https://www.werkenbijhuisman.nl/vacatures/1223133/principal-engineer-mechanical",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
    "id": "novartis-brand-manager-immunology-10089283",
    "org": "Novartis",
    "titel": "Brand Manager Immunology",
@@ -476,6 +688,24 @@
    "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
+   "id": "jb-am-it-events",
+   "org": "Jaarbeurs",
+   "titel": "Accountmanager IT Media & Events",
+   "url": "https://werkenbij.jaarbeurs.nl/o/accountmanager-it-media-events-1",
+   "status": 200,
+   "eind": "https://werkenbij.jaarbeurs.nl/o/accountmanager-it-media-events-1",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "dh-bestuurswoordvoerder",
+   "org": "Gemeente Den Haag",
+   "titel": "Bestuurswoordvoerder",
+   "url": "https://werkenvoor.denhaag.nl/vacature/bestuurswoordvoerder/",
+   "oordeel": "twijfel",
+   "reden": "niet bereikbaar: URLError"
+  },
+  {
    "id": "abn-ds-credit-risk",
    "org": "ABN AMRO",
    "titel": "Data Scientist - Credit Risk Modelling",
@@ -484,84 +714,6 @@
    "eind": "https://www.werkenbijabnamro.nl/en/vacancy/9695/data-scientist-credit-risk-modelling-1",
    "oordeel": "twijfel",
    "reden": "site blokkeert de controle (HTTP 500)"
-  },
-  {
-   "id": "abn-sr-modelling-data",
-   "org": "ABN AMRO",
-   "titel": "Senior Modelling Data Analyst (Credit Risk)",
-   "url": "https://www.werkenbijabnamro.nl/en/vacancy/2351/senior-modelling-data-analyst-credit-risk",
-   "status": 500,
-   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/2351/senior-modelling-data-analyst-credit-risk",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 500)"
-  },
-  {
-   "id": "abn-ds-wealth",
-   "org": "ABN AMRO",
-   "titel": "Data Scientist (Senior) Wealth Management",
-   "url": "https://www.werkenbijabnamro.nl/en/vacancy/4967/data-scientist-senior",
-   "status": 500,
-   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/4967/data-scientist-senior",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 500)"
-  },
-  {
-   "id": "abn-ds-transaction",
-   "org": "ABN AMRO",
-   "titel": "Data Scientist Transaction Banking",
-   "url": "https://www.werkenbijabnamro.nl/en/vacancy/9398/data-scientist-transaction-banking-amsterdam",
-   "status": 500,
-   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/9398/data-scientist-transaction-banking-amsterdam",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 500)"
-  },
-  {
-   "id": "abn-quant-dev",
-   "org": "ABN AMRO",
-   "titel": "Quantitative Developer Markets Front Office",
-   "url": "https://www.werkenbijabnamro.nl/en/vacancy/4772/quantitative-developer-markets-front-office",
-   "status": 500,
-   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/4772/quantitative-developer-markets-front-office",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 500)"
-  },
-  {
-   "id": "booking-ds-finance",
-   "org": "Booking.com",
-   "titel": "Data Scientist II - Finance",
-   "url": "https://jobs.booking.com/booking/jobs/29927?lang=en-us",
-   "oordeel": "twijfel",
-   "reden": "niet bereikbaar: URLError"
-  },
-  {
-   "id": "rabo2-devops-147707",
-   "org": "Rabobank",
-   "titel": "DevOps Engineer",
-   "url": "https://rabobank.jobs/en/job/devops-engineer/JR_00147707/",
-   "status": 403,
-   "eind": "https://rabobank.jobs/en/job/devops-engineer/JR_00147707/",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
-  },
-  {
-   "id": "rabo2-devops-146513",
-   "org": "Rabobank",
-   "titel": "DevOps Engineer",
-   "url": "https://rabobank.jobs/en/job/devops-engineer/JR_00146513/",
-   "status": 403,
-   "eind": "https://rabobank.jobs/en/job/devops-engineer/JR_00146513/",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
-  },
-  {
-   "id": "rabo2-active-directory",
-   "org": "Rabobank",
-   "titel": "Active Directory Engineer",
-   "url": "https://rabobank.jobs/en/job/active-directory-engineer/JR_00144349/",
-   "status": 403,
-   "eind": "https://rabobank.jobs/en/job/active-directory-engineer/JR_00144349/",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
    "id": "rabo2-bd-portfolio",
@@ -574,42 +726,12 @@
    "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
-   "id": "rabo2-pm-quality",
-   "org": "Rabobank",
-   "titel": "Product Manager Quality Engineering",
-   "url": "https://rabobank.jobs/en/job/product-manager-quality-engineering/JR_00145682/",
-   "status": 403,
-   "eind": "https://rabobank.jobs/en/job/product-manager-quality-engineering/JR_00145682/",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
-  },
-  {
-   "id": "rabo2-security-prof",
-   "org": "Rabobank",
-   "titel": "Security Professional",
-   "url": "https://rabobank.jobs/en/job/security-professional/JR_00145892/",
-   "status": 403,
-   "eind": "https://rabobank.jobs/en/job/security-professional/JR_00145892/",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
-  },
-  {
    "id": "rabo2-risk-verzekeren",
    "org": "Rabobank",
    "titel": "Risk Consultant Verzekeren",
    "url": "https://rabobank.jobs/en/job/risk-consultant-verzekeren/JR_00146267/",
    "status": 403,
    "eind": "https://rabobank.jobs/en/job/risk-consultant-verzekeren/JR_00146267/",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
-  },
-  {
-   "id": "rabo2-in-control",
-   "org": "Rabobank",
-   "titel": "In Control Partner",
-   "url": "https://rabobank.jobs/en/job/in-control-partner/JR_00148762/",
-   "status": 403,
-   "eind": "https://rabobank.jobs/en/job/in-control-partner/JR_00148762/",
    "oordeel": "twijfel",
    "reden": "site blokkeert de controle (HTTP 403)"
   },
@@ -674,26 +796,6 @@
    "reden": "site blokkeert de controle (HTTP 403)"
   },
   {
-   "id": "rabo2-market-data",
-   "org": "Rabobank",
-   "titel": "Market Data Analyst",
-   "url": "https://rabobank.jobs/nl/vacature/market-data-analyst/JR_00145845/",
-   "status": 403,
-   "eind": "https://rabobank.jobs/nl/vacature/market-data-analyst/JR_00145845/",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 403)"
-  },
-  {
-   "id": "abn-it-engineer-voc",
-   "org": "ABN AMRO",
-   "titel": "Medior IT Engineer (Voice of the Customer)",
-   "url": "https://www.werkenbijabnamro.nl/en/vacancy/9042/medior-it-engineer-voice-of-the-customer",
-   "status": 500,
-   "eind": "https://www.werkenbijabnamro.nl/en/vacancy/9042/medior-it-engineer-voice-of-the-customer",
-   "oordeel": "twijfel",
-   "reden": "site blokkeert de controle (HTTP 500)"
-  },
-  {
    "id": "abn-restructurer",
    "org": "ABN AMRO",
    "titel": "(Medior) Restructurer - Financial Restructuring & Recovery",
@@ -712,16 +814,6 @@
    "eind": "https://www.werkenbijabnamro.nl/en/vacancy/8448/medior-aml-expert-transaction-monitoring-1",
    "oordeel": "twijfel",
    "reden": "site blokkeert de controle (HTTP 500)"
-  },
-  {
-   "id": "elsevier-sr-ds-llm",
-   "org": "Elsevier",
-   "titel": "Senior Data Scientist I – LLMs, Agents & NLP",
-   "url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Amsterdam/Senior-Data-Scientist-I_R120692",
-   "status": 200,
-   "eind": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Amsterdam/Senior-Data-Scientist-I_R120692",
-   "oordeel": "twijfel",
-   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
   },
   {
    "id": "elsevier-sr-ds-lifesci",
@@ -1306,7 +1398,17 @@
    "eind": "https://jobs.ashbyhq.com/crisp/cc775d09-3cd4-4626-bbee-444d28ac922d",
    "oordeel": "twijfel",
    "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
+  },
+  {
+   "id": "awin-head-of-engineering-devex",
+   "org": "Awin",
+   "titel": "Head of Engineering - Developer Experience & Platform",
+   "url": "https://job-boards.greenhouse.io/awin/jobs/7806826003",
+   "status": 302,
+   "eind": "https://job-boards.greenhouse.io/awin/jobs/7806826003",
+   "oordeel": "twijfel",
+   "reden": "pagina laadt via JavaScript, inhoud niet te controleren"
   }
  ],
- "ok": 537
+ "ok": 490
 }
